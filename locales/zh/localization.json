@@ -15,7 +15,8 @@
     "sessionTypes": {
       "group": "小组赛",
       "semifinal": "半决赛",
-      "final": "决赛"
+      "final": "决赛",
+      "unknown": "轮次待公布"
     },
     "schedule": {
       "day1": "第1天",
@@ -30,7 +31,8 @@
       "day10": "第10天",
       "group": "小组赛",
       "semifinal": "半决赛",
-      "final": "决赛"
+      "final": "决赛",
+      "day11": "第11天"
     },
     "badminton": {
       "title": "羽毛球赛程日历",
@@ -85,7 +87,12 @@
       "canada-open": "加拿大羽毛球公开赛",
       "abu-dhabi-masters": "阿布扎比羽毛球大师赛",
       "kumamoto-japan-masters": "日本熊本羽毛球大师赛",
-      "kaohsiung-masters": "高雄羽毛球大师赛"
+      "kaohsiung-masters": "高雄羽毛球大师赛",
+      "philippine-open": "菲律宾羽毛球公开赛",
+      "china-super-100": "中国羽毛球超级100赛",
+      "malaysia-super-100": "马来西亚羽毛球超级100赛",
+      "indonesia-super-100-1": "印度尼西亚羽毛球超级100赛（一）",
+      "indonesia-super-100-2": "印度尼西亚羽毛球超级100赛（二）"
     },
     "eventTypes": {
       "open": "公开赛",
@@ -95,11 +102,11 @@
       "asiangames": "亚运会"
     },
     "categories": {
-      "1000": "1000分",
-      "750": "750分",
-      "500": "500分",
-      "300": "300分",
       "100": "100分",
+      "300": "300分",
+      "500": "500分",
+      "750": "750分",
+      "1000": "1000分",
       "series": "巡回赛",
       "all": "全部"
     },
@@ -159,7 +166,8 @@
       "alarm": "比赛前提醒",
       "alarmMinutes": "分钟",
       "button": "生成日历",
-      "nonOptionsSelected": "请至少选择一种赛事类型"
+      "nonOptionsSelected": "请至少选择一种赛事类型",
+      "includeUnknown": "包含轮次尚未公布的比赛日"
     },
     "download": {
       "title": "下载日历",
@@ -178,7 +186,9 @@
       "event": "即将开始",
       "description": "赛事",
       "location": "地点",
-      "alarm": "即将开始"
-    }
+      "alarm": "即将开始",
+      "dateOnlyNotice": "目前仅公布赛事日期，轮次和具体开赛时间待定。日历采用全天事件，不生成比赛开赛提醒。"
+    },
+    "calendar2027Coverage": "2027 年已收录 BWF《2027–2028 赛历》的 36 项世界巡回赛及超级100赛事。大型锦标赛需另行公布；尚未核实此版本之后的赛历调整。"
   }
 }

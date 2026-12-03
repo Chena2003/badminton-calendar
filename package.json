@@ -12,7 +12,9 @@
     "start": "next start",
     "setPublicAssets": "node build/public-assets.js",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "data:2027": "node build/generate-2027-data.js",
+    "validate:2027": "node build/validate-2027.cjs"
   },
   "repository": {
     "type": "git",

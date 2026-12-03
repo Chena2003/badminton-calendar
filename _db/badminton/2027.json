@@ -1,0 +1,1391 @@
+{
+  "year": 2027,
+  "source": {
+    "title": "BWF World Tour Calendar 2027-2028",
+    "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+    "retrievedOn": "2026-12-03",
+    "scope": "2027 World Tour and Super 100 only; excludes separately announced major and continental championships",
+    "note": "2027 rows from pages 1-2; repeated second-week rows of Super 1000 events merged; dates normalized to ISO. Live calendar inaccessible; subsequent revisions not verified."
+  },
+  "races": [
+    {
+      "name": "马来西亚羽毛球公开赛",
+      "englishName": "Malaysia Open",
+      "location": "吉隆坡",
+      "englishLocation": "Kuala Lumpur",
+      "type": "open",
+      "category": "1000",
+      "isMajor": true,
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-31",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-01-21",
+        "day2": "2027-01-22",
+        "day3": "2027-01-23",
+        "day4": "2027-01-24",
+        "day5": "2027-01-25",
+        "day6": "2027-01-26",
+        "day7": "2027-01-27",
+        "day8": "2027-01-28",
+        "day9": "2027-01-29",
+        "day10": "2027-01-30",
+        "day11": "2027-01-31"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown",
+        "day7": "unknown",
+        "day8": "unknown",
+        "day9": "unknown",
+        "day10": "unknown",
+        "day11": "unknown"
+      },
+      "slug": "malaysia-open-2027",
+      "localeKey": "malaysia-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "印度羽毛球公开赛",
+      "englishName": "India Open",
+      "location": "德里",
+      "englishLocation": "Delhi",
+      "type": "open",
+      "category": "750",
+      "isMajor": false,
+      "startDate": "2027-02-02",
+      "endDate": "2027-02-07",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-02-02",
+        "day2": "2027-02-03",
+        "day3": "2027-02-04",
+        "day4": "2027-02-05",
+        "day5": "2027-02-06",
+        "day6": "2027-02-07"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "india-open-2027",
+      "localeKey": "india-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "印度尼西亚羽毛球大师赛",
+      "englishName": "Indonesia Masters",
+      "location": "雅加达",
+      "englishLocation": "Jakarta",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-02-09",
+      "endDate": "2027-02-14",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-02-09",
+        "day2": "2027-02-10",
+        "day3": "2027-02-11",
+        "day4": "2027-02-12",
+        "day5": "2027-02-13",
+        "day6": "2027-02-14"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "indonesia-masters-2027",
+      "localeKey": "indonesia-masters",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "泰国羽毛球大师赛",
+      "englishName": "Thailand Masters",
+      "location": "曼谷",
+      "englishLocation": "Bangkok",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-02-16",
+      "endDate": "2027-02-21",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-02-16",
+        "day2": "2027-02-17",
+        "day3": "2027-02-18",
+        "day4": "2027-02-19",
+        "day5": "2027-02-20",
+        "day6": "2027-02-21"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "thailand-masters-2027",
+      "localeKey": "thailand-masters",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "德国羽毛球公开赛",
+      "englishName": "German Open",
+      "location": "鲁尔河畔米尔海姆",
+      "englishLocation": "Mulheim",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-02-23",
+      "endDate": "2027-02-28",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-02-23",
+        "day2": "2027-02-24",
+        "day3": "2027-02-25",
+        "day4": "2027-02-26",
+        "day5": "2027-02-27",
+        "day6": "2027-02-28"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "german-open-2027",
+      "localeKey": "german-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "全英羽毛球公开赛",
+      "englishName": "All England Open",
+      "location": "伯明翰",
+      "englishLocation": "Birmingham",
+      "type": "open",
+      "category": "1000",
+      "isMajor": true,
+      "startDate": "2027-03-04",
+      "endDate": "2027-03-14",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-03-04",
+        "day2": "2027-03-05",
+        "day3": "2027-03-06",
+        "day4": "2027-03-07",
+        "day5": "2027-03-08",
+        "day6": "2027-03-09",
+        "day7": "2027-03-10",
+        "day8": "2027-03-11",
+        "day9": "2027-03-12",
+        "day10": "2027-03-13",
+        "day11": "2027-03-14"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown",
+        "day7": "unknown",
+        "day8": "unknown",
+        "day9": "unknown",
+        "day10": "unknown",
+        "day11": "unknown"
+      },
+      "slug": "all-england-open-2027",
+      "localeKey": "all-england-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "瑞士羽毛球公开赛",
+      "englishName": "Swiss Open",
+      "location": "巴塞尔",
+      "englishLocation": "Basel",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-03-16",
+      "endDate": "2027-03-21",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-03-16",
+        "day2": "2027-03-17",
+        "day3": "2027-03-18",
+        "day4": "2027-03-19",
+        "day5": "2027-03-20",
+        "day6": "2027-03-21"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "swiss-open-2027",
+      "localeKey": "swiss-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "奥尔良羽毛球大师赛",
+      "englishName": "Orleans Masters",
+      "location": "奥尔良",
+      "englishLocation": "Orleans",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-03-23",
+      "endDate": "2027-03-28",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-03-23",
+        "day2": "2027-03-24",
+        "day3": "2027-03-25",
+        "day4": "2027-03-26",
+        "day5": "2027-03-27",
+        "day6": "2027-03-28"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "orleans-masters-2027",
+      "localeKey": "orleans-masters",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "菲律宾羽毛球公开赛",
+      "englishName": "Philippine Open",
+      "location": "马尼拉",
+      "englishLocation": "Manila",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-04-13",
+      "endDate": "2027-04-18",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-04-13",
+        "day2": "2027-04-14",
+        "day3": "2027-04-15",
+        "day4": "2027-04-16",
+        "day5": "2027-04-17",
+        "day6": "2027-04-18"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "philippine-open-2027",
+      "localeKey": "philippine-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "台北羽毛球公开赛",
+      "englishName": "Chinese Taipei Open",
+      "location": "台北",
+      "englishLocation": "Taipei",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-05-04",
+      "endDate": "2027-05-09",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-05-04",
+        "day2": "2027-05-05",
+        "day3": "2027-05-06",
+        "day4": "2027-05-07",
+        "day5": "2027-05-08",
+        "day6": "2027-05-09"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "chinese-taipei-open-2027",
+      "localeKey": "chinese-taipei-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "韩国羽毛球公开赛",
+      "englishName": "Korea Open",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-05-11",
+      "endDate": "2027-05-16",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-05-11",
+        "day2": "2027-05-12",
+        "day3": "2027-05-13",
+        "day4": "2027-05-14",
+        "day5": "2027-05-15",
+        "day6": "2027-05-16"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "korea-open-2027",
+      "localeKey": "korea-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "香港羽毛球公开赛",
+      "englishName": "Hong Kong Open",
+      "location": "香港",
+      "englishLocation": "Hong Kong",
+      "type": "open",
+      "category": "750",
+      "isMajor": false,
+      "startDate": "2027-05-18",
+      "endDate": "2027-05-23",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-05-18",
+        "day2": "2027-05-19",
+        "day3": "2027-05-20",
+        "day4": "2027-05-21",
+        "day5": "2027-05-22",
+        "day6": "2027-05-23"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "hong-kong-open-2027",
+      "localeKey": "hong-kong-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "印度尼西亚羽毛球公开赛",
+      "englishName": "Indonesia Open",
+      "location": "雅加达",
+      "englishLocation": "Jakarta",
+      "type": "open",
+      "category": "1000",
+      "isMajor": true,
+      "startDate": "2027-05-27",
+      "endDate": "2027-06-06",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-05-27",
+        "day2": "2027-05-28",
+        "day3": "2027-05-29",
+        "day4": "2027-05-30",
+        "day5": "2027-05-31",
+        "day6": "2027-06-01",
+        "day7": "2027-06-02",
+        "day8": "2027-06-03",
+        "day9": "2027-06-04",
+        "day10": "2027-06-05",
+        "day11": "2027-06-06"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown",
+        "day7": "unknown",
+        "day8": "unknown",
+        "day9": "unknown",
+        "day10": "unknown",
+        "day11": "unknown"
+      },
+      "slug": "indonesia-open-2027",
+      "localeKey": "indonesia-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "新加坡羽毛球公开赛",
+      "englishName": "Singapore Open",
+      "location": "新加坡",
+      "englishLocation": "Singapore",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-06-08",
+      "endDate": "2027-06-13",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-06-08",
+        "day2": "2027-06-09",
+        "day3": "2027-06-10",
+        "day4": "2027-06-11",
+        "day5": "2027-06-12",
+        "day6": "2027-06-13"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "singapore-open-2027",
+      "localeKey": "singapore-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "越南羽毛球公开赛",
+      "englishName": "Vietnam Open",
+      "location": "胡志明市",
+      "englishLocation": "Ho Chi Minh City",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-06-15",
+      "endDate": "2027-06-20",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-06-15",
+        "day2": "2027-06-16",
+        "day3": "2027-06-17",
+        "day4": "2027-06-18",
+        "day5": "2027-06-19",
+        "day6": "2027-06-20"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "vietnam-open-2027",
+      "localeKey": "vietnam-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "中国羽毛球超级100赛",
+      "englishName": "China Super 100",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-06-22",
+      "endDate": "2027-06-27",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-06-22",
+        "day2": "2027-06-23",
+        "day3": "2027-06-24",
+        "day4": "2027-06-25",
+        "day5": "2027-06-26",
+        "day6": "2027-06-27"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "china-super-100-2027",
+      "localeKey": "china-super-100",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "加拿大羽毛球公开赛",
+      "englishName": "Canada Open",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-06-29",
+      "endDate": "2027-07-04",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-06-29",
+        "day2": "2027-06-30",
+        "day3": "2027-07-01",
+        "day4": "2027-07-02",
+        "day5": "2027-07-03",
+        "day6": "2027-07-04"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "canada-open-2027",
+      "localeKey": "canada-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 1,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "美国羽毛球公开赛",
+      "englishName": "US Open",
+      "location": "洛杉矶",
+      "englishLocation": "Los Angeles",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-07-06",
+      "endDate": "2027-07-11",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-07-06",
+        "day2": "2027-07-07",
+        "day3": "2027-07-08",
+        "day4": "2027-07-09",
+        "day5": "2027-07-10",
+        "day6": "2027-07-11"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "us-open-2027",
+      "localeKey": "us-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "赛义德·莫迪羽毛球国际赛",
+      "englishName": "Syed Modi International",
+      "location": "勒克瑙",
+      "englishLocation": "Lucknow",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-07-27",
+      "endDate": "2027-08-01",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-07-27",
+        "day2": "2027-07-28",
+        "day3": "2027-07-29",
+        "day4": "2027-07-30",
+        "day5": "2027-07-31",
+        "day6": "2027-08-01"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "syed-modi-international-2027",
+      "localeKey": "syed-modi-international",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "泰国羽毛球公开赛",
+      "englishName": "Thailand Open",
+      "location": "曼谷",
+      "englishLocation": "Bangkok",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-08-10",
+      "endDate": "2027-08-15",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-08-10",
+        "day2": "2027-08-11",
+        "day3": "2027-08-12",
+        "day4": "2027-08-13",
+        "day5": "2027-08-14",
+        "day6": "2027-08-15"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "thailand-open-2027",
+      "localeKey": "thailand-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "马来西亚羽毛球大师赛",
+      "englishName": "Malaysia Masters",
+      "location": "吉隆坡",
+      "englishLocation": "Kuala Lumpur",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-08-17",
+      "endDate": "2027-08-22",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-08-17",
+        "day2": "2027-08-18",
+        "day3": "2027-08-19",
+        "day4": "2027-08-20",
+        "day5": "2027-08-21",
+        "day6": "2027-08-22"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "malaysia-masters-2027",
+      "localeKey": "malaysia-masters",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "日本羽毛球公开赛",
+      "englishName": "Japan Open",
+      "location": "东京",
+      "englishLocation": "Tokyo",
+      "type": "open",
+      "category": "750",
+      "isMajor": false,
+      "startDate": "2027-08-24",
+      "endDate": "2027-08-29",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-08-24",
+        "day2": "2027-08-25",
+        "day3": "2027-08-26",
+        "day4": "2027-08-27",
+        "day5": "2027-08-28",
+        "day6": "2027-08-29"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "japan-open-2027",
+      "localeKey": "japan-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "中国羽毛球公开赛",
+      "englishName": "China Open",
+      "location": "成都",
+      "englishLocation": "Chengdu",
+      "type": "open",
+      "category": "1000",
+      "isMajor": true,
+      "startDate": "2027-09-02",
+      "endDate": "2027-09-12",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-09-02",
+        "day2": "2027-09-03",
+        "day3": "2027-09-04",
+        "day4": "2027-09-05",
+        "day5": "2027-09-06",
+        "day6": "2027-09-07",
+        "day7": "2027-09-08",
+        "day8": "2027-09-09",
+        "day9": "2027-09-10",
+        "day10": "2027-09-11",
+        "day11": "2027-09-12"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown",
+        "day7": "unknown",
+        "day8": "unknown",
+        "day9": "unknown",
+        "day10": "unknown",
+        "day11": "unknown"
+      },
+      "slug": "china-open-2027",
+      "localeKey": "china-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "高雄羽毛球大师赛",
+      "englishName": "Kaohsiung Masters",
+      "location": "高雄",
+      "englishLocation": "Kaohsiung",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-09-14",
+      "endDate": "2027-09-19",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-09-14",
+        "day2": "2027-09-15",
+        "day3": "2027-09-16",
+        "day4": "2027-09-17",
+        "day5": "2027-09-18",
+        "day6": "2027-09-19"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "kaohsiung-masters-2027",
+      "localeKey": "kaohsiung-masters",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "北极羽毛球公开赛",
+      "englishName": "Arctic Open",
+      "location": "万塔",
+      "englishLocation": "Vantaa",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-09-28",
+      "endDate": "2027-10-03",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-09-28",
+        "day2": "2027-09-29",
+        "day3": "2027-09-30",
+        "day4": "2027-10-01",
+        "day5": "2027-10-02",
+        "day6": "2027-10-03"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "arctic-open-2027",
+      "localeKey": "arctic-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "法国羽毛球公开赛",
+      "englishName": "French Open",
+      "location": "巴黎",
+      "englishLocation": "Paris",
+      "type": "open",
+      "category": "750",
+      "isMajor": false,
+      "startDate": "2027-10-05",
+      "endDate": "2027-10-10",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-10-05",
+        "day2": "2027-10-06",
+        "day3": "2027-10-07",
+        "day4": "2027-10-08",
+        "day5": "2027-10-09",
+        "day6": "2027-10-10"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "french-open-2027",
+      "localeKey": "french-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "丹麦羽毛球公开赛",
+      "englishName": "Denmark Open",
+      "location": "欧登塞",
+      "englishLocation": "Odense",
+      "type": "open",
+      "category": "1000",
+      "isMajor": true,
+      "startDate": "2027-10-14",
+      "endDate": "2027-10-24",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-10-14",
+        "day2": "2027-10-15",
+        "day3": "2027-10-16",
+        "day4": "2027-10-17",
+        "day5": "2027-10-18",
+        "day6": "2027-10-19",
+        "day7": "2027-10-20",
+        "day8": "2027-10-21",
+        "day9": "2027-10-22",
+        "day10": "2027-10-23",
+        "day11": "2027-10-24"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown",
+        "day7": "unknown",
+        "day8": "unknown",
+        "day9": "unknown",
+        "day10": "unknown",
+        "day11": "unknown"
+      },
+      "slug": "denmark-open-2027",
+      "localeKey": "denmark-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "马来西亚羽毛球超级100赛",
+      "englishName": "Malaysia Super 100",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-10-19",
+      "endDate": "2027-10-24",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-10-19",
+        "day2": "2027-10-20",
+        "day3": "2027-10-21",
+        "day4": "2027-10-22",
+        "day5": "2027-10-23",
+        "day6": "2027-10-24"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "malaysia-super-100-2027",
+      "localeKey": "malaysia-super-100",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "海洛羽毛球公开赛",
+      "englishName": "Hylo Open",
+      "location": "萨尔布吕肯",
+      "englishLocation": "Saarbrucken",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-10-26",
+      "endDate": "2027-10-31",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-10-26",
+        "day2": "2027-10-27",
+        "day3": "2027-10-28",
+        "day4": "2027-10-29",
+        "day5": "2027-10-30",
+        "day6": "2027-10-31"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "hylo-open-2027",
+      "localeKey": "hylo-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "中国羽毛球大师赛",
+      "englishName": "China Masters",
+      "location": "深圳",
+      "englishLocation": "Shenzhen",
+      "type": "open",
+      "category": "750",
+      "isMajor": false,
+      "startDate": "2027-11-02",
+      "endDate": "2027-11-07",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-11-02",
+        "day2": "2027-11-03",
+        "day3": "2027-11-04",
+        "day4": "2027-11-05",
+        "day5": "2027-11-06",
+        "day6": "2027-11-07"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "china-masters-2027",
+      "localeKey": "china-masters",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "日本熊本羽毛球大师赛",
+      "englishName": "Kumamoto Japan Masters",
+      "location": "熊本",
+      "englishLocation": "Kumamoto",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-11-09",
+      "endDate": "2027-11-14",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-11-09",
+        "day2": "2027-11-10",
+        "day3": "2027-11-11",
+        "day4": "2027-11-12",
+        "day5": "2027-11-13",
+        "day6": "2027-11-14"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "kumamoto-japan-masters-2027",
+      "localeKey": "kumamoto-japan-masters",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "澳大利亚羽毛球公开赛",
+      "englishName": "Australia Open",
+      "location": "悉尼",
+      "englishLocation": "Sydney",
+      "type": "open",
+      "category": "500",
+      "isMajor": false,
+      "startDate": "2027-11-16",
+      "endDate": "2027-11-21",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-11-16",
+        "day2": "2027-11-17",
+        "day3": "2027-11-18",
+        "day4": "2027-11-19",
+        "day5": "2027-11-20",
+        "day6": "2027-11-21"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "australia-open-2027",
+      "localeKey": "australia-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "澳门羽毛球公开赛",
+      "englishName": "Macau Open",
+      "location": "澳门",
+      "englishLocation": "Macau",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-11-23",
+      "endDate": "2027-11-28",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-11-23",
+        "day2": "2027-11-24",
+        "day3": "2027-11-25",
+        "day4": "2027-11-26",
+        "day5": "2027-11-27",
+        "day6": "2027-11-28"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "macau-open-2027",
+      "localeKey": "macau-open",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "印度尼西亚羽毛球超级100赛（一）",
+      "englishName": "Indonesia Super 100 (1)",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-11-30",
+      "endDate": "2027-12-05",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-11-30",
+        "day2": "2027-12-01",
+        "day3": "2027-12-02",
+        "day4": "2027-12-03",
+        "day5": "2027-12-04",
+        "day6": "2027-12-05"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "indonesia-super-100-1-2027",
+      "localeKey": "indonesia-super-100-1",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "世界羽联世界巡回赛总决赛",
+      "englishName": "World Tour Finals",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "finals",
+      "isMajor": true,
+      "startDate": "2027-12-01",
+      "endDate": "2027-12-05",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-12-01",
+        "day2": "2027-12-02",
+        "day3": "2027-12-03",
+        "day4": "2027-12-04",
+        "day5": "2027-12-05"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown"
+      },
+      "slug": "world-tour-finals-2027",
+      "localeKey": "world-tour-finals",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    },
+    {
+      "name": "印度尼西亚羽毛球超级100赛（二）",
+      "englishName": "Indonesia Super 100 (2)",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-12-07",
+      "endDate": "2027-12-12",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-12-07",
+        "day2": "2027-12-08",
+        "day3": "2027-12-09",
+        "day4": "2027-12-10",
+        "day5": "2027-12-11",
+        "day6": "2027-12-12"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "indonesia-super-100-2-2027",
+      "localeKey": "indonesia-super-100-2",
+      "source": {
+        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
+        "page": 2,
+        "retrievedOn": "2026-12-03"
+      }
+    }
+  ]
+}

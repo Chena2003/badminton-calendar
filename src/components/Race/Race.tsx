@@ -1,6 +1,7 @@
 'use client';
 
 import dayjs from 'dayjs';
+import { calendarDate, sessionEnd } from '../../utils/calendar-date';
 import dayjstimezone from 'dayjs/plugin/timezone';
 import dayjsutc from 'dayjs/plugin/utc';
 import { useTranslations, useLocale } from 'next-intl';
@@ -82,7 +83,7 @@ const Race = ({
   const race: RaceRow = {
     isNextRace,
     hasOccured: lastEventSessionKey
-      ? dayjs(item.sessions[lastEventSessionKey]).isBefore(dayjs(currentTime))
+      ? sessionEnd(item.sessions[lastEventSessionKey]).isBefore(dayjs(currentTime))
       : false,
     shouldCollapsePastRaces,
     index,
@@ -128,7 +129,7 @@ const Race = ({
           {isNextRace && !item.tbc && !item.canceled && <NextBadge />}
           {item.isMajor && !item.canceled && <MajorEventBadge />}
 
-          {item.tbc && <TBCBadge />}
+          {(item.tbc || item.locationTbc) && <TBCBadge />}
 
           {item.canceled && <CanceledBadge />}
         </th>
@@ -142,8 +143,7 @@ const Race = ({
                 {collapsed &&
                   item.sessions &&
                   item.sessions[config.featuredSessions[0]] &&
-                  dayjs(item.sessions[config.featuredSessions[0]])
-                    .tz(timezone)
+                  calendarDate(item.sessions[config.featuredSessions[0]], timezone)
                     .format(dateFormat)}
               </span>
             </td>
@@ -156,8 +156,7 @@ const Race = ({
                   {collapsed &&
                     item.sessions &&
                     item.sessions[config.featuredSessions[0]] &&
-                    dayjs(item.sessions[config.featuredSessions[0]])
-                      .tz(timezone)
+                    calendarDate(item.sessions[config.featuredSessions[0]], timezone)
                       .format(timeFormat == 12 ? 'h:mm A' : 'HH:mm')}
                 </span>
               </div>
@@ -168,21 +167,14 @@ const Race = ({
             <div className="text-right pr-2 md:pr-4">
               <span className={titleRowTextClasses(race)}>
                 {item.sessions &&
-                dayjs(item.sessions[firstEventSessionKey])
-                  .tz(timezone)
+                calendarDate(item.sessions[firstEventSessionKey], timezone)
                   .format(dateFormat) !=
-                  dayjs(item.sessions[lastEventSessionKey])
-                    .tz(timezone)
+                  calendarDate(item.sessions[lastEventSessionKey], timezone)
                     .format(dateFormat)
-                  ? `${dayjs(item.sessions[firstEventSessionKey])
-                      .tz(timezone)
-                      .format(dateFormat)} - ${dayjs(
-                      item.sessions[lastEventSessionKey],
-                    )
-                      .tz(timezone)
+                  ? `${calendarDate(item.sessions[firstEventSessionKey], timezone)
+                      .format(dateFormat)} - ${calendarDate(item.sessions[lastEventSessionKey], timezone)
                       .format(dateFormat)}`
-                  : `${dayjs(item.sessions[lastEventSessionKey])
-                      .tz(timezone)
+                  : `${calendarDate(item.sessions[lastEventSessionKey], timezone)
                       .format(dateFormat)}`}
               </span>
             </div>
@@ -208,8 +200,7 @@ const Race = ({
             ? t(`schedule.${sessionKey}`)
             : sessionKey.replace(/./, (x) => x.toUpperCase());
 
-        const hasOccured = dayjs(props.item.sessions[sessionKey])
-          .add(2, 'hours')
+        const hasOccured = sessionEnd(props.item.sessions[sessionKey])
           .isBefore(dayjs(props.currentTime));
 
         rows.push(
@@ -290,8 +281,7 @@ const Race = ({
     if (
       props.item.sessions &&
       lastEventSessionKey &&
-      !dayjs(props.item.sessions[lastEventSessionKey])
-        .add(2, 'hours')
+      !sessionEnd(props.item.sessions[lastEventSessionKey])
         .isBefore(dayjs(props.currentTime)) &&
       !props.item.canceled
     ) {

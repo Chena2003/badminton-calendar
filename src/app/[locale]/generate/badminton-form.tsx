@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import Card from 'components/Card/Card';
 import { usePlausible } from 'next-plausible';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 export default function BadmintonForm() {
   const t = useTranslations('All');
+  const locale = useLocale();
   const plausible = usePlausible();
 
   const [form, setForm] = useState({
@@ -20,6 +21,7 @@ export default function BadmintonForm() {
     includeGroup: true,
     includeSemifinal: true,
     includeFinal: true,
+    includeUnknown: true,
     alarmMinutes: 30,
     submitted: false,
   });
@@ -46,7 +48,8 @@ export default function BadmintonForm() {
     params.set('ss', form.includeSemifinal ? '1' : '0');
     params.set('sf', form.includeFinal ? '1' : '0');
     params.set('a', form.alarmMinutes.toString());
-    params.set('lang', 'zh');
+    params.set('lang', locale);
+    params.set('su', form.includeUnknown ? '1' : '0');
 
     const baseURL = '/api/badminton-calendar';
 
@@ -201,6 +204,15 @@ export default function BadmintonForm() {
                   {t('form.includeFinal')}
                 </label>
               </div>
+            </fieldset>
+
+            <fieldset className="mb-6">
+              <label className="flex items-center">
+                <input type="checkbox" className="mr-2" checked={form.includeUnknown}
+                  onChange={(e) => setForm({...form, includeUnknown: e.target.checked})} />
+                {t('form.includeUnknown')}
+              </label>
+              <p className="text-sm text-muted mt-2">{t('calendar.dateOnlyNotice')}</p>
             </fieldset>
 
             <fieldset className="mb-6">

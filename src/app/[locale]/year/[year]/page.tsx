@@ -9,7 +9,7 @@ import path from 'path';
 import fs from 'fs';
 
 export interface Props {
-  params: { year: string; locale: string };
+  params: Promise<{ year: string; locale: string }>;
 }
 
 export async function generateMetadata({
@@ -47,7 +47,7 @@ export default async function Year({ params }: Props) {
   const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
 
   let availableYears = config.availableYears;
-  if (!availableYears.includes(parseInt(year))) {
+  if (!/^\d{4}$/.test(year) || !availableYears.includes(Number(year))) {
     notFound();
   }
 

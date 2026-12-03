@@ -7,8 +7,8 @@ This file contains guidelines for agentic coding agents working in this reposito
 This is a **badminton tournament calendar** web application built with Next.js 15 (App Router) and React 19. It generates customizable ICS calendar files for BWF (Badminton World Federation) tournaments, supporting multi-language, timezone detection, and PWA features.
 
 - **Site key**: `badminton`
-- **Current year**: 2026
-- **Available years**: 2025, 2026
+- **Current year**: 2027
+- **Available years**: 2025, 2026, 2027
 - **Repository**: https://github.com/Chena2003/badminton-calendar
 
 ## Build and Development Commands
@@ -302,7 +302,7 @@ badminton-calendar/
 
 Required:
 - `NEXT_PUBLIC_SITE_KEY` - Site identifier (always `badminton`)
-- `NEXT_PUBLIC_CURRENT_YEAR` - Current calendar year (2026)
+- `NEXT_PUBLIC_CURRENT_YEAR` - Legacy variable; next.config.js derives the year from calendarOutputYear
 
 Optional:
 - `EDGEONE_PAGES_PROJECT_NAME` - EdgeOne deployment project name
@@ -416,6 +416,10 @@ ICS calendar files are deployed via the `ics.yml` GitHub workflow to Cloudflare 
 1. **Custom Domain** - Bind domain in EdgeOne console
 2. **Environment Variables** - Configure in EdgeOne console:
    - `NEXT_PUBLIC_SITE_KEY=badminton`
-   - `NEXT_PUBLIC_CURRENT_YEAR=2026`
+   - `NEXT_PUBLIC_CURRENT_YEAR=2027`
    - Optional: Firebase, Postmark, Novu credentials
 3. **Monitoring** - Check deployment logs in EdgeOne console
+
+## 2027 source and rollover
+
+Read `docs/2027-upgrade.md` before changing 2027 data. The current dataset is a versioned BWF World Tour PDF snapshot, not the full live BWF calendar. Preserve source provenance and unpublished rounds/times. `calendarOutputYear`, `availableYears`, and `subscriptionYears` in config.json control pages and subscriptions. Run `npm run validate:2027`, `npm test`, static calendar generation and `npm run build` after changes. Queue generation writes to Firebase; it is not a local validation command.

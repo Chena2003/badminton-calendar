@@ -15,7 +15,8 @@
     "sessionTypes": {
       "group": "Group Stage",
       "semifinal": "Semifinals",
-      "final": "Finals"
+      "final": "Finals",
+      "unknown": "Round not announced"
     },
     "schedule": {
       "day1": "Day 1",
@@ -30,7 +31,8 @@
       "day10": "Day 10",
       "group": "Group Stage",
       "semifinal": "Semifinals",
-      "final": "Finals"
+      "final": "Finals",
+      "day11": "Day 11"
     },
     "badminton": {
       "title": "Badminton Schedule Calendar",
@@ -85,7 +87,12 @@
       "canada-open": "Canada Open",
       "abu-dhabi-masters": "Abu Dhabi Masters",
       "kumamoto-japan-masters": "Kumamoto Japan Masters",
-      "kaohsiung-masters": "Kaohsiung Masters"
+      "kaohsiung-masters": "Kaohsiung Masters",
+      "philippine-open": "Philippine Open",
+      "china-super-100": "China Super 100",
+      "malaysia-super-100": "Malaysia Super 100",
+      "indonesia-super-100-1": "Indonesia Super 100 (1)",
+      "indonesia-super-100-2": "Indonesia Super 100 (2)"
     },
     "eventTypes": {
       "open": "Open",
@@ -95,11 +102,11 @@
       "asiangames": "Asian Games"
     },
     "categories": {
-      "1000": "1000 Points",
-      "750": "750 Points",
-      "500": "500 Points",
-      "300": "300 Points",
       "100": "100 Points",
+      "300": "300 Points",
+      "500": "500 Points",
+      "750": "750 Points",
+      "1000": "1000 Points",
       "series": "Tour",
       "all": "All"
     },
@@ -159,7 +166,8 @@
       "alarm": "Reminder before match",
       "alarmMinutes": "minutes",
       "button": "Generate Calendar",
-      "nonOptionsSelected": "Please select at least one event type"
+      "nonOptionsSelected": "Please select at least one event type",
+      "includeUnknown": "Include dates with rounds not yet announced"
     },
     "download": {
       "title": "Download Calendar",
@@ -178,7 +186,9 @@
       "event": "Upcoming",
       "description": "Event",
       "location": "Location",
-      "alarm": "Starting soon"
-    }
+      "alarm": "Starting soon",
+      "dateOnlyNotice": "Dates only: rounds and start times have not been announced. Calendar entries are all-day; match-time alarms are not generated."
+    },
+    "calendar2027Coverage": "2027 coverage: 36 World Tour and Super 100 events from the BWF 2027–2028 calendar. Major championships are published separately; later calendar revisions have not been verified."
   }
 }

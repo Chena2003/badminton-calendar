@@ -1,3 +1,8 @@
+// One source of truth for page defaults, metadata and client-side year selection.
+const calendarConfig = require('./_db/badminton/config.json');
+process.env.NEXT_PUBLIC_SITE_KEY = calendarConfig.siteKey;
+process.env.NEXT_PUBLIC_CURRENT_YEAR = String(calendarConfig.calendarOutputYear);
+
 const withPWA = require('@ducanh2912/next-pwa').default({
   dest: 'public',
   skipWaiting: true,
@@ -23,6 +28,10 @@ module.exports = (phase) => {
 
   return withNextIntl(
     withPWA({
+      env: {
+        NEXT_PUBLIC_SITE_KEY: calendarConfig.siteKey,
+        NEXT_PUBLIC_CURRENT_YEAR: String(calendarConfig.calendarOutputYear),
+      },
       typescript: {
         ignoreBuildErrors: true,
       },
