@@ -28,6 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node build/validate-2027.cjs
+      - run: npm run setPublicAssets
       - run: npm test
       - run: node build/generate-calendars.js badminton
       - name: Check static subscriptions
