@@ -32,7 +32,8 @@
       "group": "Group Stage",
       "semifinal": "Semifinals",
       "final": "Finals",
-      "day11": "Day 11"
+      "day11": "Day 11",
+      "day12": "Day 12"
     },
     "badminton": {
       "title": "Badminton Schedule Calendar",
@@ -92,7 +93,17 @@
       "china-super-100": "China Super 100",
       "malaysia-super-100": "Malaysia Super 100",
       "indonesia-super-100-1": "Indonesia Super 100 (1)",
-      "indonesia-super-100-2": "Indonesia Super 100 (2)"
+      "indonesia-super-100-2": "Indonesia Super 100 (2)",
+      "european-mixed-team-championships": "European Mixed Team Championships",
+      "african-mixed-team-championships": "All Africa Mixed Team Championships",
+      "asian-mixed-team-championships": "Badminton Asia Mixed Team Championship",
+      "african-championships": "All Africa Individual Championships",
+      "pan-am-championships": "Pan Am Individual Championships",
+      "sudirman-cup": "BWF Sudirman Cup Finals",
+      "india-super-100-2": "India Super 100 (2)",
+      "oceania-team-championships": "Oceania Men’s and Women’s Team Championships",
+      "oceania-championships": "Oceania Championships",
+      "pan-am-team-cup": "Pan Am Male & Female Cup"
     },
     "eventTypes": {
       "open": "Open",
@@ -189,6 +200,6 @@
       "alarm": "Starting soon",
       "dateOnlyNotice": "Dates only: rounds and start times have not been announced. Calendar entries are all-day; match-time alarms are not generated."
     },
-    "calendar2027Coverage": "2027 coverage: 36 World Tour and Super 100 events from the BWF 2027–2028 calendar. Major championships are published separately; later calendar revisions have not been verified."
+    "calendar2027Coverage": "2027 coverage: 48 tournaments from the official BWF calendar, including the World Tour, Super 100, the Sudirman Cup, the World Championships and continental championships."
   }
 }

@@ -1,13 +1,145 @@
 {
   "year": 2027,
   "source": {
-    "title": "BWF World Tour Calendar 2027-2028",
-    "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-    "retrievedOn": "2026-12-03",
-    "scope": "2027 World Tour and Super 100 only; excludes separately announced major and continental championships",
-    "note": "2027 rows from pages 1-2; repeated second-week rows of Super 1000 events merged; dates normalized to ISO. Live calendar inaccessible; subsequent revisions not verified."
+    "title": "BWF Tournament Calendar – 2027",
+    "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+    "retrievedOn": "2026-12-05",
+    "scope": "World Tour, Super 100, BWF world individual and mixed team championships, and senior continental championships",
+    "note": "Official calendar rows and tournament detail dates, normalized to ISO. Tournament IDs are from BWF; names and cities are localized for display."
   },
   "races": [
+    {
+      "name": "欧洲羽毛球混合团体锦标赛",
+      "englishName": "European Mixed Team Championships",
+      "location": "塔林",
+      "englishLocation": "Tallinn",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-01-06",
+      "endDate": "2027-01-10",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-01-06",
+        "day2": "2027-01-07",
+        "day3": "2027-01-08",
+        "day4": "2027-01-09",
+        "day5": "2027-01-10"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown"
+      },
+      "slug": "european-mixed-team-championships-2027",
+      "localeKey": "european-mixed-team-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6032,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "非洲羽毛球混合团体锦标赛",
+      "englishName": "All Africa Mixed Team Championships",
+      "location": "阿尔及尔",
+      "englishLocation": "Algiers",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-01-11",
+      "endDate": "2027-01-14",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-01-11",
+        "day2": "2027-01-12",
+        "day3": "2027-01-13",
+        "day4": "2027-01-14"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown"
+      },
+      "slug": "african-mixed-team-championships-2027",
+      "localeKey": "african-mixed-team-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6031,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "亚洲羽毛球混合团体锦标赛",
+      "englishName": "Badminton Asia Mixed Team Championship",
+      "location": "青岛",
+      "englishLocation": "Qingdao",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-01-12",
+      "endDate": "2027-01-17",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-01-12",
+        "day2": "2027-01-13",
+        "day3": "2027-01-14",
+        "day4": "2027-01-15",
+        "day5": "2027-01-16",
+        "day6": "2027-01-17"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "asian-mixed-team-championships-2027",
+      "localeKey": "asian-mixed-team-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6029,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "非洲羽毛球单项锦标赛",
+      "englishName": "All Africa Individual Championships",
+      "location": "阿尔及尔",
+      "englishLocation": "Algiers",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-01-15",
+      "endDate": "2027-01-17",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-01-15",
+        "day2": "2027-01-16",
+        "day3": "2027-01-17"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown"
+      },
+      "slug": "african-championships-2027",
+      "localeKey": "african-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6030,
+        "retrievedOn": "2026-12-05"
+      }
+    },
     {
       "name": "马来西亚羽毛球公开赛",
       "englishName": "Malaysia Open",
@@ -50,16 +182,16 @@
       "slug": "malaysia-open-2027",
       "localeKey": "malaysia-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5945,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
       "name": "印度羽毛球公开赛",
       "englishName": "India Open",
-      "location": "德里",
-      "englishLocation": "Delhi",
+      "location": "新德里",
+      "englishLocation": "New Delhi",
       "type": "open",
       "category": "750",
       "isMajor": false,
@@ -87,9 +219,9 @@
       "slug": "india-open-2027",
       "localeKey": "india-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5947,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -124,9 +256,9 @@
       "slug": "indonesia-masters-2027",
       "localeKey": "indonesia-masters",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5944,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -161,9 +293,9 @@
       "slug": "thailand-masters-2027",
       "localeKey": "thailand-masters",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5993,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -198,9 +330,9 @@
       "slug": "german-open-2027",
       "localeKey": "german-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5971,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -245,9 +377,9 @@
       "slug": "all-england-open-2027",
       "localeKey": "all-england-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5966,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -282,9 +414,9 @@
       "slug": "swiss-open-2027",
       "localeKey": "swiss-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5967,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -319,9 +451,79 @@
       "slug": "orleans-masters-2027",
       "localeKey": "orleans-masters",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5963,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "亚洲羽毛球锦标赛",
+      "englishName": "Badminton Asia Championships",
+      "location": "宁波",
+      "englishLocation": "Ningbo",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-04-06",
+      "endDate": "2027-04-11",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-04-06",
+        "day2": "2027-04-07",
+        "day3": "2027-04-08",
+        "day4": "2027-04-09",
+        "day5": "2027-04-10",
+        "day6": "2027-04-11"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "asian-championships-2027",
+      "localeKey": "asian-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6035,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "泛美羽毛球单项锦标赛",
+      "englishName": "Pan Am Individual Championships",
+      "location": "危地马拉城",
+      "englishLocation": "Guatemala City",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-04-06",
+      "endDate": "2027-04-10",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-04-06",
+        "day2": "2027-04-07",
+        "day3": "2027-04-08",
+        "day4": "2027-04-09",
+        "day5": "2027-04-10"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown"
+      },
+      "slug": "pan-am-championships-2027",
+      "localeKey": "pan-am-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6079,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -356,9 +558,57 @@
       "slug": "philippine-open-2027",
       "localeKey": "philippine-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5965,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "苏迪曼杯",
+      "englishName": "BWF Sudirman Cup Finals",
+      "location": "北京",
+      "englishLocation": "Beijing",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-04-21",
+      "endDate": "2027-05-02",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-04-21",
+        "day2": "2027-04-22",
+        "day3": "2027-04-23",
+        "day4": "2027-04-24",
+        "day5": "2027-04-25",
+        "day6": "2027-04-26",
+        "day7": "2027-04-27",
+        "day8": "2027-04-28",
+        "day9": "2027-04-29",
+        "day10": "2027-04-30",
+        "day11": "2027-05-01",
+        "day12": "2027-05-02"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown",
+        "day7": "unknown",
+        "day8": "unknown",
+        "day9": "unknown",
+        "day10": "unknown",
+        "day11": "unknown",
+        "day12": "unknown"
+      },
+      "slug": "sudirman-cup-2027",
+      "localeKey": "sudirman-cup",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6091,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -393,9 +643,9 @@
       "slug": "chinese-taipei-open-2027",
       "localeKey": "chinese-taipei-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5970,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -430,9 +680,9 @@
       "slug": "korea-open-2027",
       "localeKey": "korea-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5961,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -467,9 +717,9 @@
       "slug": "hong-kong-open-2027",
       "localeKey": "hong-kong-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5962,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -514,9 +764,9 @@
       "slug": "indonesia-open-2027",
       "localeKey": "indonesia-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5968,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -551,9 +801,9 @@
       "slug": "singapore-open-2027",
       "localeKey": "singapore-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5959,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -588,9 +838,9 @@
       "slug": "vietnam-open-2027",
       "localeKey": "vietnam-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5960,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -625,9 +875,9 @@
       "slug": "china-super-100-2027",
       "localeKey": "china-super-100",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5957,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -662,9 +912,9 @@
       "slug": "canada-open-2027",
       "localeKey": "canada-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 1,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5958,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -699,31 +949,79 @@
       "slug": "us-open-2027",
       "localeKey": "us-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5964,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
-      "name": "赛义德·莫迪羽毛球国际赛",
-      "englishName": "Syed Modi International",
-      "location": "勒克瑙",
-      "englishLocation": "Lucknow",
-      "type": "open",
-      "category": "100",
-      "isMajor": false,
-      "startDate": "2027-07-27",
-      "endDate": "2027-08-01",
+      "name": "世界羽毛球锦标赛",
+      "englishName": "BWF World Championships",
+      "location": "密西沙加",
+      "englishLocation": "Mississauga",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-07-14",
+      "endDate": "2027-07-25",
       "dateOnly": true,
       "locationTbc": false,
       "stageStatus": "unpublished",
       "sessions": {
-        "day1": "2027-07-27",
-        "day2": "2027-07-28",
-        "day3": "2027-07-29",
-        "day4": "2027-07-30",
-        "day5": "2027-07-31",
-        "day6": "2027-08-01"
+        "day1": "2027-07-14",
+        "day2": "2027-07-15",
+        "day3": "2027-07-16",
+        "day4": "2027-07-17",
+        "day5": "2027-07-18",
+        "day6": "2027-07-19",
+        "day7": "2027-07-20",
+        "day8": "2027-07-21",
+        "day9": "2027-07-22",
+        "day10": "2027-07-23",
+        "day11": "2027-07-24",
+        "day12": "2027-07-25"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown",
+        "day7": "unknown",
+        "day8": "unknown",
+        "day9": "unknown",
+        "day10": "unknown",
+        "day11": "unknown",
+        "day12": "unknown"
+      },
+      "slug": "world-championships-2027",
+      "localeKey": "world-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6144,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "澳门羽毛球公开赛",
+      "englishName": "Macau Open",
+      "location": "澳门",
+      "englishLocation": "Macau",
+      "type": "open",
+      "category": "300",
+      "isMajor": false,
+      "startDate": "2027-08-03",
+      "endDate": "2027-08-08",
+      "dateOnly": true,
+      "locationTbc": false,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-08-03",
+        "day2": "2027-08-04",
+        "day3": "2027-08-05",
+        "day4": "2027-08-06",
+        "day5": "2027-08-07",
+        "day6": "2027-08-08"
       },
       "sessionTypes": {
         "day1": "unknown",
@@ -733,12 +1031,12 @@
         "day5": "unknown",
         "day6": "unknown"
       },
-      "slug": "syed-modi-international-2027",
-      "localeKey": "syed-modi-international",
+      "slug": "macau-open-2027",
+      "localeKey": "macau-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5977,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -773,9 +1071,9 @@
       "slug": "thailand-open-2027",
       "localeKey": "thailand-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5988,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -810,9 +1108,9 @@
       "slug": "malaysia-masters-2027",
       "localeKey": "malaysia-masters",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5986,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -847,9 +1145,9 @@
       "slug": "japan-open-2027",
       "localeKey": "japan-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5985,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -894,9 +1192,9 @@
       "slug": "china-open-2027",
       "localeKey": "china-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5983,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -931,9 +1229,46 @@
       "slug": "kaohsiung-masters-2027",
       "localeKey": "kaohsiung-masters",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5982,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "印度尼西亚羽毛球超级100赛（二）",
+      "englishName": "Indonesia Super 100 (2)",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-09-21",
+      "endDate": "2027-09-26",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-09-21",
+        "day2": "2027-09-22",
+        "day3": "2027-09-23",
+        "day4": "2027-09-24",
+        "day5": "2027-09-25",
+        "day6": "2027-09-26"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "indonesia-super-100-2-2027",
+      "localeKey": "indonesia-super-100-2",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5987,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -968,9 +1303,9 @@
       "slug": "arctic-open-2027",
       "localeKey": "arctic-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5980,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1005,9 +1340,46 @@
       "slug": "french-open-2027",
       "localeKey": "french-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5969,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "印度尼西亚羽毛球超级100赛（一）",
+      "englishName": "Indonesia Super 100 (1)",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "open",
+      "category": "100",
+      "isMajor": false,
+      "startDate": "2027-10-12",
+      "endDate": "2027-10-17",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-10-12",
+        "day2": "2027-10-13",
+        "day3": "2027-10-14",
+        "day4": "2027-10-15",
+        "day5": "2027-10-16",
+        "day6": "2027-10-17"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown",
+        "day6": "unknown"
+      },
+      "slug": "indonesia-super-100-1-2027",
+      "localeKey": "indonesia-super-100-1",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5981,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1052,9 +1424,9 @@
       "slug": "denmark-open-2027",
       "localeKey": "denmark-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5979,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1089,9 +1461,9 @@
       "slug": "malaysia-super-100-2027",
       "localeKey": "malaysia-super-100",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5974,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1126,9 +1498,9 @@
       "slug": "hylo-open-2027",
       "localeKey": "hylo-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5976,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1163,9 +1535,9 @@
       "slug": "china-masters-2027",
       "localeKey": "china-masters",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5973,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1200,9 +1572,9 @@
       "slug": "kumamoto-japan-masters-2027",
       "localeKey": "kumamoto-japan-masters",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5972,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1237,60 +1609,23 @@
       "slug": "australia-open-2027",
       "localeKey": "australia-open",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5975,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
-      "name": "澳门羽毛球公开赛",
-      "englishName": "Macau Open",
-      "location": "澳门",
-      "englishLocation": "Macau",
-      "type": "open",
-      "category": "300",
-      "isMajor": false,
-      "startDate": "2027-11-23",
-      "endDate": "2027-11-28",
-      "dateOnly": true,
-      "locationTbc": false,
-      "stageStatus": "unpublished",
-      "sessions": {
-        "day1": "2027-11-23",
-        "day2": "2027-11-24",
-        "day3": "2027-11-25",
-        "day4": "2027-11-26",
-        "day5": "2027-11-27",
-        "day6": "2027-11-28"
-      },
-      "sessionTypes": {
-        "day1": "unknown",
-        "day2": "unknown",
-        "day3": "unknown",
-        "day4": "unknown",
-        "day5": "unknown",
-        "day6": "unknown"
-      },
-      "slug": "macau-open-2027",
-      "localeKey": "macau-open",
-      "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
-      }
-    },
-    {
-      "name": "印度尼西亚羽毛球超级100赛（一）",
-      "englishName": "Indonesia Super 100 (1)",
-      "location": "举办城市待定",
-      "englishLocation": "City TBC",
+      "name": "赛义德·莫迪羽毛球国际赛",
+      "englishName": "Syed Modi International",
+      "location": "勒克瑙",
+      "englishLocation": "Lucknow",
       "type": "open",
       "category": "100",
       "isMajor": false,
       "startDate": "2027-11-30",
       "endDate": "2027-12-05",
       "dateOnly": true,
-      "locationTbc": true,
+      "locationTbc": false,
       "stageStatus": "unpublished",
       "sessions": {
         "day1": "2027-11-30",
@@ -1308,12 +1643,12 @@
         "day5": "unknown",
         "day6": "unknown"
       },
-      "slug": "indonesia-super-100-1-2027",
-      "localeKey": "indonesia-super-100-1",
+      "slug": "syed-modi-international-2027",
+      "localeKey": "syed-modi-international",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5989,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
@@ -1345,23 +1680,23 @@
       "slug": "world-tour-finals-2027",
       "localeKey": "world-tour-finals",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 5984,
+        "retrievedOn": "2026-12-05"
       }
     },
     {
-      "name": "印度尼西亚羽毛球超级100赛（二）",
-      "englishName": "Indonesia Super 100 (2)",
-      "location": "举办城市待定",
-      "englishLocation": "City TBC",
+      "name": "印度羽毛球超级100赛（第二站）",
+      "englishName": "India Super 100 (2)",
+      "location": "奥迪沙邦",
+      "englishLocation": "Odisha",
       "type": "open",
       "category": "100",
       "isMajor": false,
       "startDate": "2027-12-07",
       "endDate": "2027-12-12",
       "dateOnly": true,
-      "locationTbc": true,
+      "locationTbc": false,
       "stageStatus": "unpublished",
       "sessions": {
         "day1": "2027-12-07",
@@ -1379,12 +1714,110 @@
         "day5": "unknown",
         "day6": "unknown"
       },
-      "slug": "indonesia-super-100-2-2027",
-      "localeKey": "indonesia-super-100-2",
+      "slug": "india-super-100-2-2027",
+      "localeKey": "india-super-100-2",
       "source": {
-        "url": "https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf",
-        "page": 2,
-        "retrievedOn": "2026-12-03"
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6179,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "大洋洲羽毛球男女团体锦标赛",
+      "englishName": "Oceania Men’s and Women’s Team Championships",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-12-12",
+      "endDate": "2027-12-14",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-12-12",
+        "day2": "2027-12-13",
+        "day3": "2027-12-14"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown"
+      },
+      "slug": "oceania-team-championships-2027",
+      "localeKey": "oceania-team-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6081,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "大洋洲羽毛球锦标赛",
+      "englishName": "Oceania Championships",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-12-15",
+      "endDate": "2027-12-19",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-12-15",
+        "day2": "2027-12-16",
+        "day3": "2027-12-17",
+        "day4": "2027-12-18",
+        "day5": "2027-12-19"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown"
+      },
+      "slug": "oceania-championships-2027",
+      "localeKey": "oceania-championships",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6084,
+        "retrievedOn": "2026-12-05"
+      }
+    },
+    {
+      "name": "泛美羽毛球男女团体杯",
+      "englishName": "Pan Am Male & Female Cup",
+      "location": "举办城市待定",
+      "englishLocation": "City TBC",
+      "type": "championship",
+      "isMajor": true,
+      "startDate": "2027-12-15",
+      "endDate": "2027-12-19",
+      "dateOnly": true,
+      "locationTbc": true,
+      "stageStatus": "unpublished",
+      "sessions": {
+        "day1": "2027-12-15",
+        "day2": "2027-12-16",
+        "day3": "2027-12-17",
+        "day4": "2027-12-18",
+        "day5": "2027-12-19"
+      },
+      "sessionTypes": {
+        "day1": "unknown",
+        "day2": "unknown",
+        "day3": "unknown",
+        "day4": "unknown",
+        "day5": "unknown"
+      },
+      "slug": "pan-am-team-cup-2027",
+      "localeKey": "pan-am-team-cup",
+      "source": {
+        "url": "https://corporate.bwfbadminton.com/events/calendar/2027/remaining",
+        "tournamentId": 6172,
+        "retrievedOn": "2026-12-05"
       }
     }
   ]

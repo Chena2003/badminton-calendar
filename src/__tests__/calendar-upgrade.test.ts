@@ -21,14 +21,16 @@ describe('2027 calendar upgrade', () => {
     expect(ics).toContain('UID:2026-world-tour-finals-2026-day1');
   });
 
-  it('exports exactly 240 all-day entries without inventing match alarms', async () => {
+  it('exports all 312 dates as all-day entries without match alarms', async () => {
     const response = await request(all + '&year=2027&a=30');
     expect(response.status).toBe(200);
     const ics = unfold(await response.text());
-    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(240);
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(312);
     expect(ics).toContain('DTSTART;VALUE=DATE:20270531');
     expect(ics).toContain('DTEND;VALUE=DATE:20270601');
     expect(ics).toContain('DTSTART;VALUE=DATE:20270606');
+    expect(ics).toContain('UID:2027-sudirman-cup-2027-day12');
+    expect(ics).toContain('UID:2027-world-championships-2027-day12');
     expect(ics).not.toContain('BEGIN:VALARM');
     expect(ics).not.toContain('UID:2026-');
     expect(ics).toContain('Round not announced');
@@ -41,11 +43,12 @@ describe('2027 calendar upgrade', () => {
     expect(await response.text()).not.toContain('BEGIN:VEVENT');
   });
 
-  it('keeps only five Super 1000 events and the finals for the major filter', async () => {
+  it('keeps championships, Super 1000 events and the finals for the major filter', async () => {
     const response = await request(all + '&year=2027&m=1');
     const ics = unfold(await response.text());
-    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(60);
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(126);
     expect(ics).toContain('denmark-open-2027');
+    expect(ics).toContain('sudirman-cup-2027');
     expect(ics).not.toContain('japan-open-2027');
   });
 
@@ -58,9 +61,9 @@ describe('2027 calendar upgrade', () => {
   });
 
   it.each(['en', 'zh', 'zh-HK'])('supports %s on the new data', async lang => {
-    const response = await request('o=1&f=1&lc=all&year=2027&lang=' + lang);
+    const response = await request('o=1&c=1&f=1&lc=all&year=2027&lang=' + lang);
     expect(response.status).toBe(200);
-    expect((await response.text()).match(/BEGIN:VEVENT/g)).toHaveLength(240);
+    expect((await response.text()).match(/BEGIN:VEVENT/g)).toHaveLength(312);
   });
 
   it.each(['America/Los_Angeles', 'Asia/Tokyo', 'Pacific/Honolulu'])('does not shift all-day dates in %s', zone => {

@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const source = require('../_db/badminton/sources/bwf-world-tour-2027.json');
+const source = require('../_db/badminton/sources/bwf-calendar-2027.json');
 
 function generateData(source) {
   const races = source.events.map((event) => {
@@ -18,7 +18,7 @@ function generateData(source) {
       // The annual calendar does not publish rounds or match times.
       sessionTypes[key] = 'unknown';
     }
-    const type = event.level === 'finals' ? 'finals' : 'open';
+    const type = ['finals', 'championship'].includes(event.level) ? event.level : 'open';
     return {
       name: event.name,
       englishName: event.englishName,
@@ -26,7 +26,7 @@ function generateData(source) {
       englishLocation: event.englishLocation,
       type,
       ...(type === 'open' ? {category: event.level} : {}),
-      isMajor: type === 'finals' || event.level === '1000',
+      isMajor: type !== 'open' || event.level === '1000',
       startDate: event.startDate,
       endDate: event.endDate,
       dateOnly: true,
@@ -36,7 +36,7 @@ function generateData(source) {
       sessionTypes,
       slug: event.key + '-2027',
       localeKey: event.key,
-      source: {url: source.url, page: event.page, retrievedOn: source.retrievedOn},
+      source: {url: source.url, tournamentId: event.tournamentId, retrievedOn: source.retrievedOn},
     };
   }).sort((a, b) => a.startDate.localeCompare(b.startDate) || a.slug.localeCompare(b.slug));
   if (new Set(races.map(r => r.slug)).size !== races.length) throw new Error('Duplicate slugs');

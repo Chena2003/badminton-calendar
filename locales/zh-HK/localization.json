@@ -32,7 +32,8 @@
       "group": "小組賽",
       "semifinal": "半決賽",
       "final": "決賽",
-      "day11": "第11天"
+      "day11": "第11天",
+      "day12": "第12天"
     },
     "badminton": {
       "title": "羽毛球賽程日曆",
@@ -92,7 +93,17 @@
       "china-super-100": "中國羽毛球超級100賽",
       "malaysia-super-100": "馬來西亞羽毛球超級100賽",
       "indonesia-super-100-1": "印度尼西亞羽毛球超級100賽（一）",
-      "indonesia-super-100-2": "印度尼西亞羽毛球超級100賽（二）"
+      "indonesia-super-100-2": "印度尼西亞羽毛球超級100賽（二）",
+      "european-mixed-team-championships": "歐洲羽毛球混合團體錦標賽",
+      "african-mixed-team-championships": "非洲羽毛球混合團體錦標賽",
+      "asian-mixed-team-championships": "亞洲羽毛球混合團體錦標賽",
+      "african-championships": "非洲羽毛球單項錦標賽",
+      "pan-am-championships": "泛美羽毛球單項錦標賽",
+      "sudirman-cup": "蘇迪曼盃",
+      "india-super-100-2": "印度羽毛球超級100賽（第二站）",
+      "oceania-team-championships": "大洋洲羽毛球男女團體錦標賽",
+      "oceania-championships": "大洋洲羽毛球錦標賽",
+      "pan-am-team-cup": "泛美羽毛球男女團體盃"
     },
     "eventTypes": {
       "open": "公開賽",
@@ -189,6 +200,6 @@
       "alarm": "即將開始",
       "dateOnlyNotice": "目前僅公布賽事日期，輪次及具體開賽時間待定。日曆採用全天事件，不產生比賽開賽提醒。"
     },
-    "calendar2027Coverage": "2027 年已收錄 BWF《2027–2028 賽曆》的 36 項世界巡迴賽及超級100賽事。大型錦標賽需另行公布；尚未核實此版本之後的賽曆調整。"
+    "calendar2027Coverage": "2027 年收錄 BWF 官方賽曆中的 48 項賽事，涵蓋世界巡迴賽、超級 100 賽、蘇迪曼盃、世錦賽及洲際錦標賽。"
   }
 }

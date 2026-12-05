@@ -2,26 +2,18 @@
 
 ## 数据来源与范围
 
-直接读取 BWF 官方资源 CDN 上的《BWF World Tour Calendar 2027-2028》：
-https://res.cloudinary.com/badminton/images/v1782784055/wordpress_assets_test/BWF-World-Tour-Calendar-2027-2028/BWF-World-Tour-Calendar-2027-2028.pdf
+2026-12-05 读取 [BWF 2027 官方赛历](https://corporate.bwfbadminton.com/events/calendar/2027/remaining)。共收录 48 项赛事、312 个比赛日，涵盖 37 项世界巡回赛及 Super 100、苏迪曼杯、世锦赛和 9 项洲际锦标赛。国际挑战赛、青年组、老将组及残疾人赛事不在覆盖范围内。
 
-关联官方公告：
-https://bwfworldtour.bwfbadminton.com/news-single/2026/06/30/bwf-world-tour-calendar-2027-2028-announced
+按官方赛历更新了澳门公开赛、印尼 Super 100 两站和赛义德·莫迪国际赛的日期，并加入印度 Super 100 第二站。官网个别赛事的报名截止时间与赛期分别显示，日历使用赛事详情标题下的比赛日期。
 
-读取日期：2026-12-03。提取 PDF 第 1–2 页，合并 Super 1000 重复的第二周行，共 36 项赛事、240 个比赛日。数据不是从 2026 年平移得到。
-
-**这是该 PDF 版本的世界巡回赛及 Super 100 快照，不是完整 BWF 全级别赛历。** 苏迪曼杯、世锦赛、洲际锦标赛及其他级别赛事不在此 PDF 内，本次没有据第三方报道补入。实时赛历和官方公告页面访问受阻，未核实 PDF 发布之后的修订。特别是印尼 Super 100 第二站，本数据保留 PDF 的 2027-12-07 至 2027-12-12；部分第三方列表为 9 月，需再次访问 BWF 实时赛历核实，不能将本快照视为截至读取日的最终赛程。
-
-- `_db/badminton/sources/bwf-world-tour-2027.json`：PDF 行的结构化转录，包含原文名称、城市、页码、ISO 日期以及来源说明；中文名称、城市为本项目展示翻译。
+- `_db/badminton/sources/bwf-calendar-2027.json`：官方赛历快照，包含赛事编号、原文名称、城市、ISO 日期和本地化名称。
 - `_db/badminton/2027.json`：兼容现有应用的赛程文件，每项赛事保留来源。
 - `npm run data:2027`：从已核实的快照重新生成 JSON，**不是在线爬取命令**。
 - `npm run validate:2027`：检查日期连续性、跨月结束日期、唯一标识、级别、重大赛事标记、三语键和配置一致性。
 
-原 PDF 包含 2028 年，补丁只启用用户要求的 2027 年。
-
 ## 不推测比赛细节
 
-所有新赛事都是日期级数据。每个比赛日的轮次标为 unknown，不推测半决赛/决赛，不固定为六天赛制。五站 Super 1000 保留各 11 天。7 项城市 TBC 不沿用上一年城市，也不填虚构的经纬度。
+所有新赛事都是日期级数据。每个比赛日的轮次标为 unknown，五站 Super 1000 各 11 天，苏迪曼杯及世锦赛各 12 天。官方标记为 TBC 的城市显示为待定。
 
 - 2027 ICS 使用 VALUE=DATE 全天事件，DTEND 为次日（不含）。
 - 页面显示日期，不将日期当 UTC 时间进行跨时区换算。
@@ -52,11 +44,9 @@ Next.js 配置把该默认年份注入现有页面；部署环境遗留的 NEXT_
 
 检测数据变化的工作流匹配所有年份 JSON 和配置。未来年份仍需录入并核实数据，然后修改这三个配置值；不会自动猜测尚未发布的赛程。
 
-## 验证与交付
+## 构建与验证
 
-本次执行环境启动失败，无法本地运行 npm、Vitest 或 Next.js 构建。准备补丁时完成了结构化数据/翻译/日期检查和 JavaScript 语法解析；这些检查不能替代应用测试。
-
-新增 calendar-validation.yml，在 PR 上依次运行：
+PR 验证工作流依次检查以下项目：
 
 1. npm ci
 2. npm run validate:2027
@@ -64,4 +54,4 @@ Next.js 配置把该默认年份注入现有页面；部署环境遗留的 NEXT_
 4. 静态 ICS 生成及跨年内容检查
 5. npm run build
 
-没有执行生产部署、Cloudflare 发布或 Firebase 队列写入。合并前检查 CI，并核实官方实时赛历的最新修订；补齐未覆盖的大赛后，再将覆盖范围提示相应更新。
+Cloudflare Workers Builds 设置的 `WORKERS_CI=1` 会让 `npm run build` 调用 OpenNext，生成 `.open-next/worker.js` 和 `.open-next/assets`。本地可运行 `npm run build:worker` 验证相同产物，再运行 `npx wrangler dev` 在 Workers 运行时检查页面和 ICS API。
