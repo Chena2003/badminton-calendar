@@ -47,7 +47,7 @@ Collapsed past races default to hidden for new visitors. Keep the `UserContext` 
 Calendar generation has two paths:
 
 - `src/app/api/badminton-calendar/route.ts` dynamically returns an ICS file from query parameters (`o`, `lc`, `c`, `f`, `y`, `g`, `m`, `sg`, `ss`, `sf`, `a`, `lang`). It reads `_db/badminton/config.json`, the configured output year, and the selected locale file.
-- `build/generate-calendars.js` generates static ICS permutations into `public/download/` when `NEXT_PUBLIC_SITE_KEY` is set, otherwise into `static/`. This script expects older config fields such as `sessionMap`, `sessions`, and optional `sessionLengths`; check compatibility with `_db/badminton/config.json` before relying on it.
+- `build/generate-calendars.js` creates the legacy `/download/` feeds during the Vercel build. Preserve their event UIDs, language paths and alarm settings. New subscriptions use the calendar API.
 
 Build utilities are in `build/`: `public-assets.js` copies files from `_public/$NEXT_PUBLIC_SITE_KEY`; `generate-icons.js` derives icon files from `logo.png`.
 
