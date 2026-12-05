@@ -15,8 +15,7 @@ import {
 } from 'next-intl/server';
 import i18nConfig from '../../i18nConfig.js';
 
-import path from 'path';
-import fs from 'fs';
+import { calendarConfig as config } from '../../utils/calendar-data';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -26,9 +25,6 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations('All');
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
-
-  const configPath = path.join(process.cwd(), `_db/${process.env.NEXT_PUBLIC_SITE_KEY}/config.json`);
-  const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
 
   const { locales } = i18nConfig;
 

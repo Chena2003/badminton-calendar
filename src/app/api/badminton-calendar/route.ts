@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createEvents, EventAttributes } from 'ics';
 import dayjs from 'dayjs';
-import path from 'path';
-import fs from 'fs';
 import { getSubscriptionYears } from '../../../../build/calendar-years';
+import { calendarConfig, loadCalendarYear } from '../../../utils/calendar-data';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -63,8 +62,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({error: 'Invalid category'}, {status: 400});
     }
 
-    const config: CalendarConfig = JSON.parse(fs.readFileSync(
-      path.join(process.cwd(), '_db/badminton/config.json'), 'utf-8'));
+    const config: CalendarConfig = calendarConfig;
     const requestedYear = searchParams.get('year');
     if (requestedYear !== null &&
         (!/^\d{4}$/.test(requestedYear) || !config.availableYears.includes(Number(requestedYear)))) {
@@ -72,8 +70,7 @@ export async function GET(request: NextRequest) {
     }
     // No year means a rolling subscription; explicit year means a fixed-year export.
     const years = requestedYear === null ? getSubscriptionYears(config) : [Number(requestedYear)];
-    const i18n = JSON.parse(fs.readFileSync(
-      path.join(process.cwd(), 'locales', language, 'localization.json'), 'utf-8'));
+    const i18n = (await import(`../../../../locales/${language}/localization.json`)).default;
     const strings = i18n.All;
     const events: EventAttributes[] = [];
     const sessionFilters: Record<string, boolean> = {
@@ -84,8 +81,7 @@ export async function GET(request: NextRequest) {
     };
 
     for (const year of years) {
-      const yearData: {races: Tournament[]} = JSON.parse(fs.readFileSync(
-        path.join(process.cwd(), '_db/badminton', year + '.json'), 'utf-8'));
+      const yearData: {races: Tournament[]} = await loadCalendarYear(year);
       for (const race of yearData.races) {
         const typeMatch =
           (race.type === 'open' && filters.includeOpen) ||
