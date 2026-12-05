@@ -8,64 +8,62 @@ on:
         description: Which site?
         options:
           - badminton
+      dry_run:
+        description: Validate without deploying
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       site:
         required: true
         type: string
+      dry_run:
+        type: boolean
+        default: false
     secrets:
       CF_API_TOKEN:
-        required: true
-      CF_ZONE_ID:
-        required: true
+        required: false
       CF_ACCOUNT_ID:
-        required: true
+        required: false
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     env:
-      SITE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.site || inputs.site }}
-
+      SITE: ${{ inputs.site }}
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v2
-        with:
-          node-version: '22'
-
-      - name: Site Selection
+      - name: Check publishing credentials
+        if: ${{ !inputs.dry_run }}
         run: |
-          echo "Selected Site: ${{ env.SITE }}"
-
-      - name: Cache node modules
-        uses: actions/cache@v4
-        env:
-          cache-name: cache-node-modules
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
-
-      - name: Install Dependencies
-        run: |
-          npm i wrangler
-          npm i ics
-          npm i dayjs
-
-      - name: Generate Specific Calendars
-        run: |
-          sudo node build/generate-calendars.js ${{env.SITE}}
-
-      - name: Publish to Cloudflare Workers Sites
-        run: |
-          mkdir -p ~/.wrangler/config/
-          echo "api_token=\"${CF_API_TOKEN}\"" > ~/.wrangler/config/default.toml
-          yarn wrangler deploy --env ${{env.SITE}}
+          : "${CLOUDFLARE_API_TOKEN:?Set the CF_API_TOKEN Actions secret}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the CF_ACCOUNT_ID Actions secret}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CLOUDFLARE_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+
+      - name: Generate calendars
+        run: node build/generate-calendars.js "$SITE"
+
+      - name: Validate static Worker package
+        if: inputs.dry_run
+        run: |
+          echo "Generated $(find static -name '*.ics' | wc -l) calendar files"
+          grep -q '^BEGIN:VEVENT' static/"$SITE"-calendar_*.ics
+          npx --no-install wrangler deploy --config wrangler.ics.jsonc --dry-run
+
+      - name: Deploy calendar files
+        if: ${{ !inputs.dry_run }}
+        run: npx --no-install wrangler deploy --config wrangler.ics.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}

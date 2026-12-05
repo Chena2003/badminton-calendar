@@ -6,7 +6,7 @@ import calendarYears from './calendar-years.js';
 async function generateQueue(siteKey) {
   console.log('Generating queue! ' + siteKey);
 
-  var debug = false;
+  const entries = [];
 
   let rawConfig = fs.readFileSync(`_db/${siteKey}/config.json`);
   let config = JSON.parse(rawConfig);
@@ -15,26 +15,6 @@ async function generateQueue(siteKey) {
   const data = {races: calendarYears.getSubscriptionYears(config).flatMap(year =>
     JSON.parse(fs.readFileSync(`_db/${siteKey}/${year}.json`)).races,
   )};
-
-  // Remove all items from the collection...
-  if (!admin.apps.length) {
-    admin.initializeApp({
-      credential: admin.credential.cert(
-        JSON.parse(process.env.FIREBASE_CREDENTIALS),
-      ),
-    });
-  }
-
-  const db = admin.firestore();
-  const collectionRef = db.collection(`${siteKey}-queue`);
-
-  await collectionRef.get().then((snapshot) => {
-    return Promise.all(snapshot.docs.map(doc => doc.ref.delete()));
-  });
-
-  // Create new items...
-
-
 
   // Localization Strings
   let i18nStrings = fs.readFileSync(`locales/en/localization.json`);
@@ -46,14 +26,10 @@ async function generateQueue(siteKey) {
   for (const race of races) {
     // Date-only schedules do not contain an actual notification time.
     if (race.dateOnly || race.canceled || !Object.keys(race.sessions || {}).length) continue;
-    // Figure out the first and last sessions.
+    // Figure out the first session.
     let firstEventSessionKey = Object.keys(race.sessions)[0];
-    let lastEventSessionKey = Object.keys(race.sessions)[
-      Object.keys(race.sessions).length - 1
-    ];
 
     const firstSession = dayjs(race.sessions[firstEventSessionKey]);
-    const lastSession = dayjs(race.sessions[lastEventSessionKey]);
 
     const hourBeforeFirstSession = firstSession.subtract(1, 'hour');
 
@@ -70,15 +46,12 @@ async function generateQueue(siteKey) {
     if (dayjs(hourBeforeFirstSession).isAfter(Date())) {
       const ref = `${hourBeforeFirstSession.unix()}-${race.slug}-email`;
 
-      if (debug) {
-      } else {
-        await collectionRef.doc(ref).set({
-          scheduledAt: hourBeforeFirstSession.toDate(),
-          title: title,
-          type: 'email',
-          topic: `${siteKey}-reminder`,
-        });
-      }
+      entries.push([ref, {
+        scheduledAt: hourBeforeFirstSession.toDate(),
+        title,
+        type: 'email',
+        topic: `${siteKey}-reminder`,
+      }]);
     }
 
     // Schedule session notifications...
@@ -97,28 +70,38 @@ async function generateQueue(siteKey) {
         );
 
         const ref = `${scheduledAt.unix()}-${race.slug}-${session}`;
-        var topic = `${siteKey}-${session}`;
-
-        if (debug) {
-          console.log({
-            scheduledAt: scheduledAt.toDate(),
-            title: title,
-            body: body,
-            type: 'push',
-            topic: topic,
-          });
-        } else {
-          await collectionRef.doc(ref).set({
-            scheduledAt: scheduledAt.toDate(),
-            title: title,
-            body: body,
-            type: 'push',
-            topic: `${siteKey}-${session}`,
-          });
-
-        }
+        entries.push([ref, {
+          scheduledAt: scheduledAt.toDate(),
+          title,
+          body,
+          type: 'push',
+          topic: `${siteKey}-${session}`,
+        }]);
       }
     }
+  }
+
+  console.log(`Prepared ${entries.length} notifications for ${siteKey}`);
+  if (process.argv.includes('--dry-run')) return;
+
+  // Remove all items from the collection...
+  if (!admin.apps.length) {
+    admin.initializeApp({
+      credential: admin.credential.cert(
+        JSON.parse(process.env.FIREBASE_CREDENTIALS),
+      ),
+    });
+  }
+
+  const db = admin.firestore();
+  const collectionRef = db.collection(`${siteKey}-queue`);
+
+  await collectionRef.get().then((snapshot) => {
+    return Promise.all(snapshot.docs.map(doc => doc.ref.delete()));
+  });
+
+  for (const [ref, notification] of entries) {
+    await collectionRef.doc(ref).set(notification);
   }
 }
 
