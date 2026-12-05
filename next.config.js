@@ -5,6 +5,7 @@ process.env.NEXT_PUBLIC_CURRENT_YEAR = String(calendarConfig.calendarOutputYear)
 
 const withPWA = require('@ducanh2912/next-pwa').default({
   dest: 'public',
+  publicExcludes: ['!noprecache/**/*', '!download/**/*'],
   skipWaiting: true,
   register: true,
 });
@@ -34,11 +35,11 @@ module.exports = () => {
         return cfg;
       },
       redirects: async function redirects() {
-        return [{
+        return process.env.WORKERS_CI === '1' ? [{
           source: '/download/:file*',
-          destination: 'https://files-badminton.laijiachen2003.workers.dev/:file*',
+          destination: 'https://badmintoncalendar.vercel.app/download/:file*',
           permanent: true,
-        }];
+        }] : [];
       },
     }),
   );

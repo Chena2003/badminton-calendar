@@ -30,11 +30,10 @@ jobs:
       - run: node build/validate-2027.cjs
       - run: npm run setPublicAssets
       - run: npm test
-      - run: node build/generate-calendars.js badminton
+      - run: npm run build
       - name: Check static subscriptions
         run: |
           test -f public/download/badminton-calendar_group_semifinal_final.ics
           grep -q '2026' public/download/badminton-calendar_group_semifinal_final.ics
           grep -q '2027' public/download/badminton-calendar_group_semifinal_final.ics
           grep -q 'DTSTART;VALUE=DATE:20270121' public/download/badminton-calendar_group_semifinal_final.ics
-      - run: npm run build

@@ -65,10 +65,6 @@ function generateCalendars(siteKey) {
   let fileNames = [];
   let localizedFilenames = [];
 
-  const legacyAlarmOptions = [
-    0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90,
-    95, 100, 105, 110, 115, 120,
-  ];
   const alarmOptions = [0, 30, 60, 90, 120];
 
   // Generate Filenames
@@ -91,23 +87,10 @@ function generateCalendars(siteKey) {
     }
   }
 
-  if (process.env.NEXT_PUBLIC_SITE_KEY) {
-    let downloadDir = `public/download`;
-    if (!fs.existsSync(downloadDir)) {
-      fs.mkdirSync(downloadDir, {recursive: true});
-    }
-  }
-
   // For each filename, create a ics file.
   for (const language of i18n.locales) {
-    // Create the folder in public...
-    let dir = `./static/${language}`;
-
-    if (process.env.NEXT_PUBLIC_SITE_KEY) {
-      dir = `public/download/${language}`;
-    }
-
-    fs.mkdirSync(dir, {recursive: true});
+    const folder = language === 'en' ? 'public/download' : `public/download/${language}`;
+    fs.mkdirSync(folder, {recursive: true});
 
     let i18nStrings = fs.readFileSync(`locales/${language}/localization.json`);
     let localizedStrings = JSON.parse(i18nStrings)['All'];
@@ -277,18 +260,7 @@ function generateCalendars(siteKey) {
             // TODO: Handle an error...
             throw new Error('Calendar Error: ' + JSON.stringify(error));
           } else {
-            let folder =
-              language === 'en' ? `./static/` : `./static/${language}/`;
-
-            if (process.env.NEXT_PUBLIC_SITE_KEY) {
-              folder =
-                language === 'en'
-                  ? `public/download/`
-                  : `public/download/${language}/`;
-            }
-
-            let path = `${folder}${siteKey}-calendar_${request}.ics`;
-
+            const path = `${folder}/${siteKey}-calendar_${request}.ics`;
             console.log('Writing Calendar to ' + path);
 
             fs.writeFileSync(path, value);

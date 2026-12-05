@@ -57,8 +57,8 @@ jobs:
       - name: Validate static Worker package
         if: inputs.dry_run
         run: |
-          echo "Generated $(find static -name '*.ics' | wc -l) calendar files"
-          grep -q '^BEGIN:VEVENT' static/"$SITE"-calendar_*.ics
+          echo "Generated $(find public/download -name '*.ics' | wc -l) calendar files"
+          grep -q '^BEGIN:VEVENT' public/download/"$SITE"-calendar_*.ics
           npx --no-install wrangler deploy --config wrangler.ics.jsonc --dry-run
 
       - name: Deploy calendar files
