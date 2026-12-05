@@ -28,7 +28,6 @@ export default function BadmintonForm() {
 
   const [urls, setUrls] = useState({
     webcalURL: '',
-    googleURL: '',
     downloadURL: '',
   });
 
@@ -54,8 +53,7 @@ export default function BadmintonForm() {
     const baseURL = '/api/badminton-calendar';
 
     setUrls({
-      webcalURL: `webcal://badminton-calendar.com${baseURL}?${params.toString()}`,
-      googleURL: `https://badminton-calendar.com${baseURL}?${params.toString()}`,
+      webcalURL: `webcal://${window.location.host}${baseURL}?${params.toString()}`,
       downloadURL: `${baseURL}?${params.toString()}`,
     });
 

@@ -7,7 +7,6 @@
     "badges": {
       "tbc": "TBC",
       "tbc_title": "To Be Confirmed",
-      "tickets": "Tickets",
       "canceled": "Canceled",
       "next": "Coming Up",
       "major": "Major Event"
@@ -146,13 +145,7 @@
     "contribute": "Add Language",
     "javascript": "Badminton Calendar requires JavaScript enabled for the best experience.",
     "footer": {
-      "coffee": "Support this project, buy us a coffee",
-      "twitter": "Follow us on Twitter",
-      "github": "Open source on GitHub",
-      "privacy": "Privacy Policy",
-      "terms": "Terms of Service",
-      "homescreen": "To add this website to your home screen, tap the share icon and select \"Add to Home Screen\".",
-      "gotIt": "Got it"
+      "coffee": "Support this project, buy us a coffee"
     },
     "header": {
       "title": "Badminton Schedule Calendar",

@@ -1,9 +1,6 @@
-import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import React from 'react';
 import Layout from 'components/Layout/Layout';
-import Card from 'components/Card/Card';
-import { usePlausible } from 'next-plausible';
 import BadmintonForm from './badminton-form';
 
 export async function generateMetadata() {
@@ -23,7 +20,7 @@ export async function generateStaticParams() {
   return [];
 }
 
-export default async function Generate({ children, params }) {
+export default async function Generate({ params }) {
   const locale = (await params).locale;
 
   setRequestLocale(locale);

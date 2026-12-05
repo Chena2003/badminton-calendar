@@ -7,22 +7,10 @@ const withPWA = require('@ducanh2912/next-pwa').default({
   dest: 'public',
   skipWaiting: true,
   register: true,
-  importScripts: ['firebase-messaging-sw.js'],
 });
 const withNextIntl = require('next-intl/plugin')();
 
-const {
-  PHASE_DEVELOPMENT_SERVER,
-  PHASE_PRODUCTION_BUILD,
-} = require('next/constants');
-
-module.exports = (phase) => {
-  const isDev = phase === PHASE_DEVELOPMENT_SERVER;
-  const isProd =
-    phase === PHASE_PRODUCTION_BUILD && process.env.STAGING !== '1';
-  const isStaging =
-    phase === PHASE_PRODUCTION_BUILD && process.env.STAGING === '1';
-
+module.exports = () => {
   // Move _public/:site_key to public
   require('./build/public-assets');
 
@@ -46,15 +34,11 @@ module.exports = (phase) => {
         return cfg;
       },
       redirects: async function redirects() {
-        const rules = [];
-
-        rules.push({
+        return [{
           source: '/download/:file*',
-          destination: `https://files-${process.env.NEXT_PUBLIC_SITE_KEY}.badminton-calendar.com/:file*`,
+          destination: 'https://files-badminton.laijiachen2003.workers.dev/:file*',
           permanent: true,
-        });
-
-        return rules;
+        }];
       },
     }),
   );

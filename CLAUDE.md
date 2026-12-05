@@ -17,7 +17,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npx eslint --fix src/` — auto-fix lint issues.
 - `npx tsc --noEmit` — type-check without emitting files.
 - `node build/generate-calendars.js badminton` — generate static ICS files for the badminton site.
-- `node build/generate-queues.mjs badminton` — generate notification queue data in Firebase; requires Firebase credentials in the environment.
 - `node build/generate-icons.js` — generate app icons from the root `logo.png`.
 
 Common local environment values:
@@ -27,7 +26,7 @@ NEXT_PUBLIC_SITE_KEY=badminton
 NEXT_PUBLIC_CURRENT_YEAR=2026
 ```
 
-Optional environment variables used by the app include `NEXT_PUBLIC_PLAUSIBLE_KEY`, `NEXT_PUBLIC_GOOGLE_VERIFICATION`, Firebase public config, Postmark, Novu, and `EDGEONE_PAGES_PROJECT_NAME`.
+Optional environment variables used by the app include `NEXT_PUBLIC_PLAUSIBLE_KEY`, `NEXT_PUBLIC_GOOGLE_VERIFICATION`, and `EDGEONE_PAGES_PROJECT_NAME`.
 
 Vercel currently has `NEXT_PUBLIC_SITE_KEY` and `NEXT_PUBLIC_CURRENT_YEAR` configured for Production only. Use production deploys, or add the same variables to Preview before relying on preview deployments.
 
@@ -50,7 +49,7 @@ Calendar generation has two paths:
 - `src/app/api/badminton-calendar/route.ts` dynamically returns an ICS file from query parameters (`o`, `lc`, `c`, `f`, `y`, `g`, `m`, `sg`, `ss`, `sf`, `a`, `lang`). It reads `_db/badminton/config.json`, the configured output year, and the selected locale file.
 - `build/generate-calendars.js` generates static ICS permutations into `public/download/` when `NEXT_PUBLIC_SITE_KEY` is set, otherwise into `static/`. This script expects older config fields such as `sessionMap`, `sessions`, and optional `sessionLengths`; check compatibility with `_db/badminton/config.json` before relying on it.
 
-Build utilities are in `build/`: `public-assets.js` copies files from `_public/$NEXT_PUBLIC_SITE_KEY`; `generate-icons.js` derives icon files from `logo.png`; `generate-queues.mjs` writes upcoming email/push notifications to a Firestore collection named `${siteKey}-queue`.
+Build utilities are in `build/`: `public-assets.js` copies files from `_public/$NEXT_PUBLIC_SITE_KEY`; `generate-icons.js` derives icon files from `logo.png`.
 
 ## Data and translation rules
 

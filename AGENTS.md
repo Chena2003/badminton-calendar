@@ -35,7 +35,6 @@ npx eslint --fix src/   # Auto-fix linting issues
 
 # Calendar generation (CI/CD)
 node build/generate-calendars.js badminton  # Generate ICS calendar files
-node build/generate-queues.mjs badminton    # Generate notification queues
 
 # Deployment
 # Deploy to EdgeOne Pages (fullstack Next.js project)
@@ -52,7 +51,6 @@ node build/generate-queues.mjs badminton    # Generate notification queues
 - **Calendar generation**: ics 3.4.0
 - **Testing**: Vitest 4.0.18 + jsdom
 - **PWA**: @ducanh2912/next-pwa 10.2.5
-- **Backend services**: Firebase (Firestore, Cloud Messaging), Postmark (email), Novu (notifications)
 - **Analytics**: Plausible (next-plausible)
 - **Deployment**: EdgeOne Pages (app), Cloudflare Workers (ICS files)
 
@@ -210,22 +208,16 @@ badminton-calendar/
 ├── public/                       # Static assets (copied from _public/)
 ├── build/                        # Build & CI scripts
 │   ├── generate-calendars.js    # ICS calendar file generator
-│   ├── generate-queues.mjs      # Notification queue generator
 │   ├── generate-icons.js        # Icon generator from logo.png
 │   └── public-assets.js         # Copy _public/ assets to public/
-├── config/
-│   └── firebase.ts              # Firebase client configuration
 ├── src/
 │   ├── app/                     # Next.js App Router
 │   │   ├── [locale]/            # Internationalized pages
 │   │   │   ├── page.tsx         # Main schedule page
 │   │   │   ├── layout.tsx       # Locale layout
 │   │   │   ├── generate/        # Calendar generation page
-│   │   │   ├── subscribe/       # Email subscription page
-│   │   │   ├── notifications/   # Push notification settings
 │   │   │   ├── timezone/        # Timezone selection
-│   │   │   ├── year/            # Year selection
-│   │   │   └── email/           # Email confirmation/unsubscribe
+│   │   │   └── year/            # Year selection
 │   │   ├── api/
 │   │   │   └── badminton-calendar/route.ts  # Dynamic calendar API
 │   │   ├── layout.tsx           # Root layout
@@ -233,15 +225,14 @@ badminton-calendar/
 │   │   ├── robots.ts            # SEO robots.txt
 │   │   └── sitemap.ts           # SEO sitemap
 │   ├── components/              # React components (one per directory)
-│   │   ├── Badges/              # CanceledBadge, NextBadge, TBCBadge, TicketsBadge
-│   │   ├── Banner/
+│   │   ├── Badges/              # CanceledBadge, NextBadge, TBCBadge
 │   │   ├── Card/
 │   │   ├── CTABar/
 │   │   ├── Footer/
 │   │   ├── Header/
 │   │   ├── Icons/               # SVG icon components
 │   │   ├── LanguageSelector/
-│   │   ├── Layout/              # Layout, FullWidthLayout
+│   │   ├── Layout/              # Layout
 │   │   ├── Logo/
 │   │   ├── Notice/
 │   │   ├── OptionsBar/
@@ -249,8 +240,6 @@ badminton-calendar/
 │   │   ├── Races/
 │   │   ├── RaceSchema/
 │   │   ├── RaceSchemas/
-│   │   ├── SiteSelector/
-│   │   ├── SupportButton/
 │   │   ├── ThemeToggle/
 │   │   ├── Toggle/
 │   │   ├── TopBar/
@@ -268,8 +257,7 @@ badminton-calendar/
 ├── .github/
 │   ├── workflows/
 │   │   ├── detect-db-changes.yml  # Auto-trigger on DB changes
-│   │   ├── ics.yml                # Deploy ICS to Cloudflare Workers
-│   │   └── queues.yml             # Generate notification queues
+│   │   └── ics.yml                # Deploy ICS to Cloudflare Workers
 │   └── dependabot.yml
 ├── vitest.config.ts              # Vitest test configuration
 ├── next.config.js                # Next.js configuration
@@ -308,8 +296,6 @@ Optional:
 - `EDGEONE_PAGES_PROJECT_NAME` - EdgeOne deployment project name
 - `NEXT_PUBLIC_GOOGLE_VERIFICATION` - Google site verification
 - `NEXT_PUBLIC_PLAUSIBLE_KEY` - Plausible analytics key
-- `NEXT_PUBLIC_FIREBASE_*` - Firebase configuration (API key, auth domain, project ID, etc.)
-- `NEXT_PUBLIC_NOVU_API` - Novu notification API key
 
 ### Data Loading
 
@@ -383,13 +369,10 @@ npm run setPublicAssets
 ## CI/CD Workflows
 
 ### detect-db-changes.yml
-Triggers on push to `main` when `_db/**/2025.json` or `_db/**/2026.json` changes. Detects the changed site (badminton) and triggers `ics.yml` and `queues.yml` workflows.
+Publishes static ICS calendars when badminton JSON data changes on `main`. Manual runs default to a dry run.
 
 ### ics.yml
-Generates ICS calendar files and deploys to Cloudflare Workers. Requires secrets: `CF_API_TOKEN`, `CF_ZONE_ID`, `CF_ACCOUNT_ID`.
-
-### queues.yml
-Generates email/push notification queues and stores in Firebase Firestore. Requires secret: `FIREBASE_CREDENTIALS`.
+Generates ICS calendar files and deploys to Cloudflare Workers. Requires secrets: `CF_API_TOKEN`, `CF_ACCOUNT_ID`.
 
 ## Deployment
 
@@ -417,9 +400,8 @@ ICS calendar files are deployed via the `ics.yml` GitHub workflow to Cloudflare 
 2. **Environment Variables** - Configure in EdgeOne console:
    - `NEXT_PUBLIC_SITE_KEY=badminton`
    - `NEXT_PUBLIC_CURRENT_YEAR=2027`
-   - Optional: Firebase, Postmark, Novu credentials
 3. **Monitoring** - Check deployment logs in EdgeOne console
 
 ## 2027 source and rollover
 
-Read `docs/2027-upgrade.md` before changing 2027 data. The current dataset is a versioned BWF World Tour PDF snapshot, not the full live BWF calendar. Preserve source provenance and unpublished rounds/times. `calendarOutputYear`, `availableYears`, and `subscriptionYears` in config.json control pages and subscriptions. Run `npm run validate:2027`, `npm test`, static calendar generation and `npm run build` after changes. Queue generation writes to Firebase; it is not a local validation command.
+Read `docs/2027-upgrade.md` before changing 2027 data. The current dataset is a versioned BWF World Tour PDF snapshot, not the full live BWF calendar. Preserve source provenance and unpublished rounds/times. `calendarOutputYear`, `availableYears`, and `subscriptionYears` in config.json control pages and subscriptions. Run `npm run validate:2027`, `npm test`, static calendar generation and `npm run build` after changes.

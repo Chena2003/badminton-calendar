@@ -7,7 +7,6 @@
     "badges": {
       "tbc": "TBC",
       "tbc_title": "待確認",
-      "tickets": "門票",
       "canceled": "已取消",
       "next": "即將開始",
       "major": "重點賽事"
@@ -146,13 +145,7 @@
     "contribute": "添加語言",
     "javascript": "羽毛球日曆需要啟用 JavaScript 以獲得最佳體驗。",
     "footer": {
-      "coffee": "支持這個項目，給我們買杯咖啡吧",
-      "twitter": "我們在 Twitter",
-      "github": "在 GitHub 上開源",
-      "privacy": "隱私政策",
-      "terms": "使用條款",
-      "homescreen": "要將此網站添加到您的主屏幕，請按分享圖標，然後選擇\"添加到主屏幕\"。",
-      "gotIt": "知道了"
+      "coffee": "支持這個項目，給我們買杯咖啡吧"
     },
     "header": {
       "title": "羽毛球賽程日曆",
