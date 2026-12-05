@@ -75,4 +75,4 @@ The codebase supports multiple sports. The active sport is defined by `NEXT_PUBL
 
 ## 📦 Deployment
 *   **Application:** Standard Next.js deployment (Vercel, Docker, etc.).
-*   **Static Files:** The `wrangler.toml` suggests a component is deployed to Cloudflare Workers for serving static calendar files efficiently.
+*   **Legacy feeds:** Vercel serves `/download/`. The old Cloudflare hostname forwards calendar requests to Vercel.

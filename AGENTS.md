@@ -52,7 +52,7 @@ node build/generate-calendars.js badminton  # Generate ICS calendar files
 - **Testing**: Vitest 4.0.18 + jsdom
 - **PWA**: @ducanh2912/next-pwa 10.2.5
 - **Analytics**: Plausible (next-plausible)
-- **Deployment**: EdgeOne Pages (app), Cloudflare Workers (ICS files)
+- **Deployment**: Vercel (app and calendar feeds), Cloudflare Worker (legacy hostname)
 
 ## Code Style Guidelines
 
@@ -256,8 +256,7 @@ badminton-calendar/
 │   └── i18nConfig.js            # i18n locale definitions
 ├── .github/
 │   ├── workflows/
-│   │   ├── detect-db-changes.yml  # Auto-trigger on DB changes
-│   │   └── ics.yml                # Deploy ICS to Cloudflare Workers
+│   │   └── calendar-validation.yml # Validate calendar data, tests and build
 │   └── dependabot.yml
 ├── vitest.config.ts              # Vitest test configuration
 ├── next.config.js                # Next.js configuration
@@ -368,11 +367,8 @@ npm run setPublicAssets
 
 ## CI/CD Workflows
 
-### detect-db-changes.yml
-Publishes static ICS calendars when badminton JSON data changes on `main`. Manual runs default to a dry run.
-
-### ics.yml
-Generates ICS calendar files and deploys to Cloudflare Workers. Requires secrets: `CF_API_TOKEN`, `CF_ACCOUNT_ID`.
+### calendar-validation.yml
+Checks the tournament data, test suite and production build, including legacy subscriptions.
 
 ## Deployment
 
@@ -390,9 +386,9 @@ npm run build
 # 4. Return deployment URL
 ```
 
-### Cloudflare Workers (ICS Files)
+### Legacy calendar subscriptions
 
-ICS calendar files are deployed via the `ics.yml` GitHub workflow to Cloudflare Workers for efficient static file serving.
+Vercel builds the legacy English and Chinese ICS feeds into `public/download/`. The `files-badminton` Worker forwards requests from its old hostname to Vercel. Data releases need no Cloudflare deployment. If the forwarding code changes, deploy it with `npx wrangler deploy --config wrangler.ics.jsonc`.
 
 ### Post-Deployment
 
