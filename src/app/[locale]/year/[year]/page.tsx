@@ -5,11 +5,10 @@ import Layout from 'components/Layout/Layout';
 import Card from 'components/Card/Card';
 import OptionsBar from 'components/OptionsBar/OptionsBar';
 import Races from 'components/Races/Races';
-import path from 'path';
-import fs from 'fs';
+import { calendarConfig as config, loadCalendarYear } from '../../../../utils/calendar-data';
 
 export interface Props {
-  params: { year: string; locale: string };
+  params: Promise<{ year: string; locale: string }>;
 }
 
 export async function generateMetadata({
@@ -41,18 +40,12 @@ export default async function Year({ params }: Props) {
 
   setRequestLocale(locale);
 
-  const t = await getTranslations('All');
 
-  const configPath = path.join(process.cwd(), `_db/${process.env.NEXT_PUBLIC_SITE_KEY}/config.json`);
-  const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
-
-  let availableYears = config.availableYears;
-  if (!availableYears.includes(parseInt(year))) {
+  if (!/^\d{4}$/.test(year) || !config.availableYears.includes(Number(year))) {
     notFound();
   }
 
-  const dataPath = path.join(process.cwd(), `_db/${process.env.NEXT_PUBLIC_SITE_KEY}/${year}.json`);
-  const data = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+  const data = await loadCalendarYear(Number(year));
 
   if (data.races) {
     return (

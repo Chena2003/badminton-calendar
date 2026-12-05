@@ -3,6 +3,7 @@
 import React, { useContext, FunctionComponent } from 'react';
 import { useUserContext } from 'components/UserContext';
 import dayjs from 'dayjs';
+import { sessionEnd } from '../../utils/calendar-date';
 import Race, { RaceRow } from 'components/Race/Race';
 import RaceModel from '../../models/RaceModel';
 import { useTranslations } from 'next-intl';
@@ -34,8 +35,7 @@ const Races = ({ year, races, config }: Props) => {
     const lastSessionKey = Object.keys(item.sessions).at(-1);
     if (!lastSessionKey) return count;
 
-    const hasOccurred = dayjs(item.sessions[lastSessionKey])
-      .add(2, 'hours')
+    const hasOccurred = sessionEnd(item.sessions[lastSessionKey])
       .isBefore(dayjs(currentTime));
 
     return hasOccurred ? count + 1 : count;
@@ -46,6 +46,7 @@ const Races = ({ year, races, config }: Props) => {
 
   return (
     <div>
+      {year === 2027 && <p className="text-sm text-muted mb-4">{t('calendar2027Coverage')}</p>}
       <table id="events-table" className="w-full">
         {config.featuredSessions.length === 1 ? (
           <thead className="hidden">
@@ -83,7 +84,7 @@ const Races = ({ year, races, config }: Props) => {
 
           const sessionDate = item.sessions
             ? hasMultipleFeaturedEvents && lastSessionKey
-              ? dayjs(item.sessions[lastSessionKey])
+              ? sessionEnd(item.sessions[lastSessionKey])
               : dayjs(item.sessions[config.featuredSessions[0]])
             : dayjs();
 

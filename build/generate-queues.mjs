@@ -1,11 +1,20 @@
 import * as fs from 'fs';
 import dayjs from 'dayjs';
 import admin from 'firebase-admin';
+import calendarYears from './calendar-years.js';
 
 async function generateQueue(siteKey) {
   console.log('Generating queue! ' + siteKey);
 
   var debug = false;
+
+  let rawConfig = fs.readFileSync(`_db/${siteKey}/config.json`);
+  let config = JSON.parse(rawConfig);
+
+  // Load every configured subscription season before changing the remote queue.
+  const data = {races: calendarYears.getSubscriptionYears(config).flatMap(year =>
+    JSON.parse(fs.readFileSync(`_db/${siteKey}/${year}.json`)).races,
+  )};
 
   // Remove all items from the collection...
   if (!admin.apps.length) {
@@ -20,20 +29,12 @@ async function generateQueue(siteKey) {
   const collectionRef = db.collection(`${siteKey}-queue`);
 
   await collectionRef.get().then((snapshot) => {
-    snapshot.docs.forEach((doc) => {
-      doc.ref.delete();
-    });
+    return Promise.all(snapshot.docs.map(doc => doc.ref.delete()));
   });
 
   // Create new items...
 
-  let rawConfig = fs.readFileSync(`_db/${siteKey}/config.json`);
-  let config = JSON.parse(rawConfig);
 
-  // Determine year to generate based off config...
-  let year = config.availableYears.slice(-1);
-  let rawdata = fs.readFileSync(`_db/${siteKey}/${year}.json`);
-  let data = JSON.parse(rawdata);
 
   // Localization Strings
   let i18nStrings = fs.readFileSync(`locales/en/localization.json`);
@@ -43,6 +44,8 @@ async function generateQueue(siteKey) {
   const races = data.races;
 
   for (const race of races) {
+    // Date-only schedules do not contain an actual notification time.
+    if (race.dateOnly || race.canceled || !Object.keys(race.sessions || {}).length) continue;
     // Figure out the first and last sessions.
     let firstEventSessionKey = Object.keys(race.sessions)[0];
     let lastEventSessionKey = Object.keys(race.sessions)[

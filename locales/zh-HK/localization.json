@@ -15,7 +15,8 @@
     "sessionTypes": {
       "group": "小組賽",
       "semifinal": "半決賽",
-      "final": "決賽"
+      "final": "決賽",
+      "unknown": "輪次待公布"
     },
     "schedule": {
       "day1": "第1天",
@@ -30,7 +31,9 @@
       "day10": "第10天",
       "group": "小組賽",
       "semifinal": "半決賽",
-      "final": "決賽"
+      "final": "決賽",
+      "day11": "第11天",
+      "day12": "第12天"
     },
     "badminton": {
       "title": "羽毛球賽程日曆",
@@ -85,7 +88,22 @@
       "canada-open": "加拿大羽毛球公開賽",
       "abu-dhabi-masters": "阿布扎比羽毛球大師賽",
       "kumamoto-japan-masters": "日本熊本羽毛球大師賽",
-      "kaohsiung-masters": "高雄羽毛球大師賽"
+      "kaohsiung-masters": "高雄羽毛球大師賽",
+      "philippine-open": "菲律賓羽毛球公開賽",
+      "china-super-100": "中國羽毛球超級100賽",
+      "malaysia-super-100": "馬來西亞羽毛球超級100賽",
+      "indonesia-super-100-1": "印度尼西亞羽毛球超級100賽（一）",
+      "indonesia-super-100-2": "印度尼西亞羽毛球超級100賽（二）",
+      "european-mixed-team-championships": "歐洲羽毛球混合團體錦標賽",
+      "african-mixed-team-championships": "非洲羽毛球混合團體錦標賽",
+      "asian-mixed-team-championships": "亞洲羽毛球混合團體錦標賽",
+      "african-championships": "非洲羽毛球單項錦標賽",
+      "pan-am-championships": "泛美羽毛球單項錦標賽",
+      "sudirman-cup": "蘇迪曼盃",
+      "india-super-100-2": "印度羽毛球超級100賽（第二站）",
+      "oceania-team-championships": "大洋洲羽毛球男女團體錦標賽",
+      "oceania-championships": "大洋洲羽毛球錦標賽",
+      "pan-am-team-cup": "泛美羽毛球男女團體盃"
     },
     "eventTypes": {
       "open": "公開賽",
@@ -95,11 +113,11 @@
       "asiangames": "亞運會"
     },
     "categories": {
-      "1000": "1000分",
-      "750": "750分",
-      "500": "500分",
-      "300": "300分",
       "100": "100分",
+      "300": "300分",
+      "500": "500分",
+      "750": "750分",
+      "1000": "1000分",
       "series": "巡迴賽",
       "all": "全部"
     },
@@ -159,7 +177,8 @@
       "alarm": "比賽前提醒",
       "alarmMinutes": "分鐘",
       "button": "生成日曆",
-      "nonOptionsSelected": "請至少選擇一種賽事類型"
+      "nonOptionsSelected": "請至少選擇一種賽事類型",
+      "includeUnknown": "包含輪次尚未公布的比賽日"
     },
     "download": {
       "title": "下載日曆",
@@ -178,7 +197,9 @@
       "event": "即將開始",
       "description": "賽事",
       "location": "地點",
-      "alarm": "即將開始"
-    }
+      "alarm": "即將開始",
+      "dateOnlyNotice": "目前僅公布賽事日期，輪次及具體開賽時間待定。日曆採用全天事件，不產生比賽開賽提醒。"
+    },
+    "calendar2027Coverage": "2027 年收錄 BWF 官方賽曆中的 48 項賽事，涵蓋世界巡迴賽、超級 100 賽、蘇迪曼盃、世錦賽及洲際錦標賽。"
   }
 }

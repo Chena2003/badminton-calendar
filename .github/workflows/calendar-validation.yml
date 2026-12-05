@@ -1,0 +1,40 @@
+name: Calendar validation
+on:
+  pull_request:
+    paths:
+      - '_db/**'
+      - 'build/**'
+      - 'src/**'
+      - 'locales/**'
+      - 'next.config.js'
+      - 'package*.json'
+      - '.github/workflows/calendar-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_KEY: badminton
+      NEXT_PUBLIC_CURRENT_YEAR: '2026' # Deliberately stale: next.config.js must override it.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node build/validate-2027.cjs
+      - run: npm run setPublicAssets
+      - run: npm test
+      - run: node build/generate-calendars.js badminton
+      - name: Check static subscriptions
+        run: |
+          test -f public/download/badminton-calendar_group_semifinal_final.ics
+          grep -q '2026' public/download/badminton-calendar_group_semifinal_final.ics
+          grep -q '2027' public/download/badminton-calendar_group_semifinal_final.ics
+          grep -q 'DTSTART;VALUE=DATE:20270121' public/download/badminton-calendar_group_semifinal_final.ics
+      - run: npm run build

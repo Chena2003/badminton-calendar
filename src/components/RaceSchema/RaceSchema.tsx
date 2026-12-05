@@ -40,13 +40,15 @@ export default function RaceSchema({race}: Props) {
 			"@type": "Event",
 			"name": eventName,
 			"description": eventDescription,
-			"startdate": dayjs(sessions[session]).toJSON(),
-			"enddate": dayjs(sessions[session]).add(config.sessionLengths[session], 'minutes').toJSON(),
+			"startDate": race.dateOnly ? sessions[session] : dayjs(sessions[session]).toJSON(),
+			"endDate": race.dateOnly
+          ? dayjs(sessions[session]).add(1, 'day').format('YYYY-MM-DD')
+          : dayjs(sessions[session]).add(config.sessionLengths?.[session] ?? 120, 'minutes').toJSON(),
 			"location": {
 				"@type": "Place",
 				"name": location,
 				"latitude": latitude,
-				"longitude": latitude,
+				"longitude": longitude,
 				"address": location
 			}
 		});

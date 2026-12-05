@@ -1,4 +1,5 @@
 import dayjs from 'dayjs';
+import { calendarDate } from '../../utils/calendar-date';
 import { useLocale, useTranslations } from 'next-intl';
 import { FunctionComponent } from 'react';
 import { useUserContext } from '../../components/UserContext';
@@ -53,6 +54,8 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
     ? (timeFormat == 12 ? 'M月D日 h:mm A' : 'M月D日 HH:mm')
     : (timeFormat == 12 ? 'D MMM h:mm A' : 'D MMM HH:mm');
 
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(date);
+
   if (hasMultipleFeaturedEvents) {
     var blankColumnCount = config.featuredSessions.length - 1;
 
@@ -64,9 +67,8 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
         <td className="p-4">{sessionTitle}</td>
         <td className="text-right">
           <div className="pr-2 md:pr-4">
-            {dayjs(date)
-              .tz(timezone)
-              .format(dateTimeFormat)}
+            {calendarDate(date, timezone)
+              .format(dateOnly ? dateFormat : dateTimeFormat)}
           </div>
         </td>
       </tr>
@@ -84,13 +86,11 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
           className="text-right md:text-left"
           headers={`date_header ${slug}-header`}
         >
-          {dayjs(date).tz(timezone).format(dateFormat)}
+          {calendarDate(date, timezone).format(dateFormat)}
         </td>
         <td className="" headers={`time_header ${slug}-header`}>
           <div className={`text-right md:text-left pr-2 md:pr-0`}>
-            {dayjs(date)
-              .tz(timezone)
-              .format(timeFormat == 12 ? 'h:mm A' : 'HH:mm')}
+            {dateOnly ? '—' : calendarDate(date, timezone).format(timeFormat == 12 ? 'h:mm A' : 'HH:mm')}
           </div>
         </td>
       </tr>

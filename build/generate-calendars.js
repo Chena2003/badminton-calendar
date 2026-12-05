@@ -1,6 +1,7 @@
 const fs = require('fs');
 const ics = require('ics');
 const dayjs = require('dayjs');
+const { getSubscriptionYears } = require('./calendar-years');
 
 // Grab the current i18n config
 let i18nConfig = fs.readFileSync('_i18n.json');
@@ -30,21 +31,24 @@ function generateCalendars(siteKey) {
   let config = JSON.parse(rawConfig);
 
   // Determine year to generate based off config...
-  let year = config.calendarOutputYear;
-  let rawdata = fs.readFileSync(`_db/${siteKey}/${year}.json`);
-  let data = JSON.parse(rawdata);
+  const data = { races: getSubscriptionYears(config).flatMap(year => {
+    const season = JSON.parse(fs.readFileSync(`_db/${siteKey}/${year}.json`));
+    return season.races.map((race, index) => ({...race, calendarYear: year, calendarIndex: index}));
+  }) };
   let prefix = siteKey.toUpperCase();
 
   // Calendar Options
   let calendarOptions = [];
 
-  let sessionMap = config.sessionMap;
-  for (session of Object.keys(sessionMap)) {
+  let sessionMap = config.sessionMap || Object.fromEntries(
+    Object.keys(config.sessionTypes).map(key => [key, key]),
+  );
+  for (const session of Object.keys(sessionMap)) {
     calendarOptions.push(sessionMap[session]);
   }
 
   // Add support for other when session key is not in the sessionMap
-  if (config.sessions.includes('other') && !calendarOptions.includes('other')) {
+  if ((config.sessions || []).includes('other') && !calendarOptions.includes('other')) {
     calendarOptions.push('other');
   }
 
@@ -68,7 +72,7 @@ function generateCalendars(siteKey) {
   const alarmOptions = [0, 30, 60, 90, 120];
 
   // Generate Filenames
-  for (permutation of optionPermutations) {
+  for (const permutation of optionPermutations) {
     const filename = permutation.join('_');
 
     // If the filename contains alarm then add each of the alarm permutations.
@@ -79,7 +83,7 @@ function generateCalendars(siteKey) {
       localizedFilenames.push(filename);
 
       if (filename.includes('alarm')) {
-        for (alarmOption of alarmOptions) {
+        for (const alarmOption of alarmOptions) {
           fileNames.push(filename + '-' + alarmOption);
           localizedFilenames.push(filename + '-' + alarmOption);
         }
@@ -90,12 +94,12 @@ function generateCalendars(siteKey) {
   if (process.env.NEXT_PUBLIC_SITE_KEY) {
     let downloadDir = `public/download`;
     if (!fs.existsSync(downloadDir)) {
-      fs.mkdirSync(downloadDir);
+      fs.mkdirSync(downloadDir, {recursive: true});
     }
   }
 
   // For each filename, create a ics file.
-  for (language of i18n.locales) {
+  for (const language of i18n.locales) {
     // Create the folder in public...
     let dir = `./static/${language}`;
 
@@ -103,23 +107,22 @@ function generateCalendars(siteKey) {
       dir = `public/download/${language}`;
     }
 
-    if (language != 'en' && !fs.existsSync(dir)) {
-      fs.mkdirSync(dir);
-    }
+    fs.mkdirSync(dir, {recursive: true});
 
     let i18nStrings = fs.readFileSync(`locales/${language}/localization.json`);
     let localizedStrings = JSON.parse(i18nStrings)['All'];
 
     var languageFilesnames = language == 'en' ? fileNames : localizedFilenames;
 
-    for (request of languageFilesnames) {
+    for (const request of languageFilesnames) {
       let sessionArray = request.split('_'); // Calendar session types
       let alarmEnabled = request.includes('alarm');
 
       let alarmOffset = 30;
       if (alarmEnabled) {
         let requestArray = request.split('-');
-        alarmOffset = requestArray.slice(-1)[0];
+        const requestedOffset = Number(requestArray.slice(-1)[0]);
+        alarmOffset = Number.isFinite(requestedOffset) ? requestedOffset : 30;
         sessionArray = sessionArray.slice(0, -1);
       }
 
@@ -130,6 +133,7 @@ function generateCalendars(siteKey) {
       let i = 0;
       for (i = 0; i < races.length; i++) {
         let race = races[i];
+        const year = race.calendarYear;
 
         // Check we have sessions as we'll keep them out of TBC races unless we have tentative dates.
         if (race.sessions != null) {
@@ -139,9 +143,12 @@ function generateCalendars(siteKey) {
             let sessionsKey = Object.keys(race.sessions)[s];
             let sessionStart = race.sessions[sessionsKey];
             // Use "other" if session key is not found in sessionMap
-            let calendarSessionType = sessionMap[sessionsKey] || 'other';
+            let calendarSessionType = race.sessionTypes?.[sessionsKey] || sessionMap[sessionsKey] || 'other';
 
-            if (!sessionArray.includes(calendarSessionType)) continue;
+            // Keep existing phase-based subscription URLs useful before rounds are published.
+            const includeUnknown = calendarSessionType === 'unknown' &&
+              sessionArray.some(key => ['group', 'semifinal', 'final'].includes(key));
+            if (!sessionArray.includes(calendarSessionType) && !includeUnknown) continue;
 
             let title = race.name;
             if (localizedStrings.races[race.localeKey]) {
@@ -175,7 +182,7 @@ function generateCalendars(siteKey) {
               title = `${prefix}: ${sessionTitle} (${title})`;
               category = sessionTitle;
             } else {
-              title = `${prefix}: ${sessionTitle} (${title})`;
+              title = `${prefix}: ${title}`;
             }
 
             // Session Length
@@ -189,7 +196,7 @@ function generateCalendars(siteKey) {
 
             // TODO: Localize....
             let alarms = [];
-            if (alarmEnabled) {
+            if (alarmEnabled && !race.dateOnly) {
               let alarmDescription =
                 title + ' starts in ' + alarmOffset + ' minutes';
               alarms.push({
@@ -201,15 +208,15 @@ function generateCalendars(siteKey) {
             }
 
             let start = dayjs(sessionStart)
-              .format('YYYY-M-D-H-m')
+              .format(race.dateOnly ? 'YYYY-M-D' : 'YYYY-M-D-H-m')
               .split('-')
               .map(function (t) {
                 return parseInt(t);
               });
 
             let end = dayjs(sessionStart)
-              .add(sessionLength, 'minutes')
-              .format('YYYY-M-D-H-m')
+              .add(race.dateOnly ? 1 : sessionLength, race.dateOnly ? 'day' : 'minute')
+              .format(race.dateOnly ? 'YYYY-M-D' : 'YYYY-M-D-H-m')
               .split('-')
               .map(function (t) {
                 return parseInt(t);
@@ -236,7 +243,8 @@ function generateCalendars(siteKey) {
 
             let event = {
               title: title,
-              location: race.location,
+              description: race.dateOnly ? localizedStrings.calendar.dateOnlyNotice : undefined,
+              location: language === 'en' ? (race.englishLocation || race.location) : race.location,
               productId: config.url,
               uid:
                 'http://' +
@@ -244,7 +252,7 @@ function generateCalendars(siteKey) {
                 '.' +
                 config.url +
                 '/#E' +
-                i +
+                race.calendarIndex +
                 '_' +
                 year +
                 '_' +
@@ -252,7 +260,8 @@ function generateCalendars(siteKey) {
               categories: [category, prefix],
               start: start,
               end: end,
-              geo: { lat: Number(race.latitude), lon: Number(race.longitude) },
+              ...(race.latitude != null && race.longitude != null
+                ? {geo: {lat: Number(race.latitude), lon: Number(race.longitude)}} : {}),
               sequence: parseInt(year),
               alarms: alarms,
               status: status,
@@ -266,7 +275,7 @@ function generateCalendars(siteKey) {
         ics.createEvents(events, (error, value) => {
           if (error) {
             // TODO: Handle an error...
-            console.log('Calendar Error: ' + JSON.stringify(error));
+            throw new Error('Calendar Error: ' + JSON.stringify(error));
           } else {
             let folder =
               language === 'en' ? `./static/` : `./static/${language}/`;
@@ -300,7 +309,7 @@ function generateAllCalendars() {
   let config = JSON.parse(rawConfig);
   let sites = config.sites;
 
-  for (site of sites) {
+  for (const site of sites) {
     console.log('Generating Calendars for ' + site.siteKey);
 
     generateCalendars(site.siteKey);

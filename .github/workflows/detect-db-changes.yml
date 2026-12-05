@@ -3,8 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '_db/**/2025.json'
-      - '_db/**/2026.json'
+      - '_db/**/*.json'
 jobs:
   detect-changes:
     runs-on: ubuntu-latest

@@ -8,11 +8,15 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node build/build-next.js",
+    "build:next": "next build",
+    "build:worker": "opennextjs-cloudflare build",
     "start": "next start",
     "setPublicAssets": "node build/public-assets.js",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "data:2027": "node build/generate-2027-data.js",
+    "validate:2027": "node build/validate-2027.cjs"
   },
   "repository": {
     "type": "git",
@@ -46,7 +50,7 @@
     "ignore-loader": "^0.1.2",
     "loader-utils": "^3.2.1",
     "localforage": "^1.10.0",
-    "next": "^15.5.15",
+    "next": "15.5.29",
     "next-intl": "^3.9.1",
     "next-plausible": "^3.12.5",
     "next-seo": "^6.0.0",
@@ -60,6 +64,7 @@
   "devDependencies": {
     "@babel/core": "^7.23.2",
     "@babel/preset-react": "^7.13.13",
+    "@opennextjs/cloudflare": "1.20.20",
     "@tailwindcss/forms": "^0.5.3",
     "@tailwindcss/typography": "^0.5.19",
     "@testing-library/dom": "^10.4.1",
@@ -77,9 +82,11 @@
     "png-to-ico": "^3.0.1",
     "postcss": "^8.4.28",
     "prettier": "^3.8.0",
+    "rclone.js": "0.6.6",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.0.4",
     "vitest": "^4.0.18",
-    "webpack": "^5.90.3"
+    "webpack": "^5.90.3",
+    "wrangler": "4.148.0"
   }
 }
