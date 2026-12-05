@@ -52,19 +52,6 @@ NEXT_PUBLIC_CURRENT_YEAR=2025
 # 可选 | Optional
 NEXT_PUBLIC_PLAUSIBLE_KEY=your-plausible-domain
 NEXT_PUBLIC_GOOGLE_VERIFICATION=google-verification-code
-
-# 通知服务（可选）
-# Firebase
-FIREBASE_PROJECT_ID=your-project-id
-FIREBASE_PRIVATE_KEY=your-private-key
-FIREBASE_CLIENT_EMAIL=your-client-email
-
-# Postmark (邮件)
-POSTMARK_API_KEY=your-postmark-api-key
-
-# Novu (通知)
-NOVU_API_KEY=your-novu-api-key
-NOVU_APPLICATION_ID=your-novu-app-id
 ```
 
 ## 🛠️ 开发工作流 | Development Workflow

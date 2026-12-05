@@ -2,7 +2,6 @@ import dayjs from 'dayjs';
 
 export const mockConfig = {
   featuredSessions: ['final'],
-  supportsWebPush: false,
   trmnlPlugin: null,
 };
 

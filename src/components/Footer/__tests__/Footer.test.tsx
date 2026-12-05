@@ -7,20 +7,8 @@ vi.mock('../../LanguageSelector/LanguageSelector', () => ({
   default: () => <div data-testid="language-selector">LanguageSelector</div>,
 }));
 
-vi.mock('../../SiteSelector/SiteSelector', () => ({
-  default: () => <div data-testid="site-selector">SiteSelector</div>,
-}));
-
 vi.mock('../../YearSelector/YearSelector', () => ({
   default: () => <div data-testid="year-selector">YearSelector</div>,
-}));
-
-vi.mock('../../SupportButton/SupportButton', () => ({
-  default: () => <div data-testid="support-button">SupportButton</div>,
-}));
-
-vi.mock('../../Icons/EmailIcon', () => ({
-  default: () => <svg data-testid="email-icon" />,
 }));
 
 vi.mock('../../Icons/GitHubIcon', () => ({
@@ -52,12 +40,5 @@ describe('Footer', () => {
     renderFooter();
     expect(screen.getByText('Years')).toBeInTheDocument();
     expect(screen.getByText('Timezones')).toBeInTheDocument();
-  });
-
-  it('does not show home screen prompt on non-iOS', () => {
-    // Default jsdom navigator does not have standalone and is not iOS
-    renderFooter({ supportsWebPush: true });
-    // The modal should not appear
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

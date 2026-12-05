@@ -92,8 +92,6 @@ badminton-calendar/
 │   │   ├── [locale]/           # Locale-based routing
 │   │   │   ├── page.tsx        # Home (schedule list)
 │   │   │   ├── generate/       # Calendar generation page
-│   │   │   ├── subscribe/      # Subscription page
-│   │   │   ├── notifications/  # Notification settings
 │   │   │   ├── timezone/       # Timezone picker
 │   │   │   ├── year/           # Year selector
 │   │   │   ├── globals.css     # Global styles & theme variables

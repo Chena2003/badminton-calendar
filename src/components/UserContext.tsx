@@ -4,7 +4,6 @@ import { createContext, useContext, ReactNode, useState, useEffect } from "react
 import dayjs from "dayjs";
 import dayjsutc from "dayjs/plugin/utc";
 import dayjstimezone from "dayjs/plugin/timezone";
-import { v4 as uuidv4 } from 'uuid';
 
 type Theme = 'light' | 'dark';
 
@@ -80,12 +79,6 @@ export function UserContextProvider({ children }: Props) {
             document.documentElement.classList.remove('dark');
         }
         
-        // Fetch the stored UUID
-        const storedUUID = localStorage.getItem("uuid");
-        if(!storedUUID){
-            setUUID();
-        }
-        
     }, []);
 
     const updateTimeFormat = (format:number) => {
@@ -114,10 +107,6 @@ export function UserContextProvider({ children }: Props) {
         document.documentElement.classList.toggle('dark', newTheme === 'dark');
     };
     
-    const setUUID = () => {
-        localStorage.setItem("uuid", uuidv4());
-    };
-
     const value = {
         timezone,
         timeFormat,

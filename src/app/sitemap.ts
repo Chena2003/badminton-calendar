@@ -53,29 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  if (config.supportsWebPush) {
-    items.push({
-      url: `https://${config.url}/notifications`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.5,
-      alternates: createAlternates('/notifications'),
-    });
-  }
-
-  if (config.supportsEmailReminders) {
-    items.push({
-      url: `https://${config.url}/subscribe`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.5,
-      alternates: createAlternates('/subscribe'),
-    });
-  }
-
   // Timezone Pages
-  const timezoneItems = [];
-
   let zoneslist = Object.keys(ct.getAllTimezones());
 
   for (let zone in zoneslist) {

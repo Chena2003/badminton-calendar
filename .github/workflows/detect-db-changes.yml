@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Validate without publishing calendars or updating Firestore
+        description: Validate without publishing calendars
         type: boolean
         default: true
 
@@ -24,11 +24,3 @@ jobs:
     secrets:
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-
-  notifications:
-    uses: ./.github/workflows/queues.yml
-    with:
-      site: badminton
-      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-    secrets:
-      FIREBASE_CREDENTIALS: ${{ secrets.FIREBASE_CREDENTIALS }}
