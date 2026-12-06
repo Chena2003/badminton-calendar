@@ -51,7 +51,5 @@ PR 验证工作流依次检查以下项目：
 1. npm ci
 2. npm run validate:2027
 3. npm test，含 API 滚动年份、固定年份、参数校验、全天事件、未知轮次过滤、UID 和时区回归测试
-4. 旧订阅动态响应及跨年内容检查
-5. npm run build
-
-Cloudflare Workers Builds 设置的 `WORKERS_CI=1` 会让 `npm run build` 调用 OpenNext，生成 `.open-next/worker.js` 和 `.open-next/assets`。本地可运行 `npm run build:worker` 验证相同产物，再运行 `npx wrangler dev` 在 Workers 运行时检查页面和 ICS API。
+4. npm run build
+5. 旧订阅动态响应及跨年内容检查

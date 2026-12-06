@@ -27,7 +27,7 @@
 | 旧订阅 `/download/*.ics`、`/download/zh/*.ics` | Vercel 将旧地址内部改写到动态日历 API，按原规则返回事件 UID、提醒和缓存校验信息。 |
 | 旧 `files-badminton` Worker 域名 | 转发到 Vercel 的对应订阅地址，并传递条件请求，日历客户端可继续用原地址刷新。 |
 
-GitHub Actions 校验数据、测试和生产构建。Cloudflare Workers Builds 仍单独构建和部署 `badminton-calendar` 应用 Worker。
+GitHub Actions 校验数据、测试和生产构建。Vercel 部署网站和日历 API。项目在 Cloudflare 上只保留旧域名的订阅转发 Worker。
 
 ## 特性
 
