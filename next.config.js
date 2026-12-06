@@ -9,7 +9,7 @@ const withPWA = require('@ducanh2912/next-pwa').default({
   skipWaiting: true,
   register: true,
 });
-const withNextIntl = require('next-intl/plugin')();
+const withNextIntl = require('next-intl/plugin')('./src/i18n.ts');
 
 module.exports = () => {
   // Move _public/:site_key to public
