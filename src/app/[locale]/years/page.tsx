@@ -1,14 +1,19 @@
 import { calendarConfig } from '../../../utils/calendar-data';
+import { pageAlternates } from '../../../utils/page-alternates';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
 import Card from 'components/Card/Card';
 import Link from 'next/link';
 
-export async function generateMetadata() {
-  const t = await getTranslations('All');
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'All' });
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
   return {
+    alternates: pageAlternates(locale, '/years'),
     title: `Years - ${t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`)}`,
     description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
       year: currentYear,
@@ -23,7 +28,7 @@ export async function generateStaticParams(): Promise<{ locale: string }[]> {
   return [];
 }
 
-export default async function Years({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Years({ params }: Props) {
   const locale = (await params).locale;
 
   setRequestLocale(locale);

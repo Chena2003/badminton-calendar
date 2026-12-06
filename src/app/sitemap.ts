@@ -1,81 +1,27 @@
 import type { MetadataRoute } from 'next';
 import i18nConfig from '../i18nConfig.js';
+import { calendarConfig } from '../utils/calendar-data';
+import { pageAlternates } from '../utils/page-alternates';
 import { timezonePages } from '../utils/timezone-pages';
-import { calendarConfig as config } from '../utils/calendar-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const { locales } = i18nConfig;
-
-  // Helper function to create alternates for a given path
-  const createAlternates = (path: string = '') => {
-    const languages: { [key: string]: string } = {};
-
-    locales.forEach((locale: string) => {
-      // For the default locale, don't add the locale prefix
-      const localePath = locale === 'en' ? path : `/${locale}${path}`;
-      languages[locale] = `https://${config.url}${localePath}`;
+  const lastModified = new Date();
+  function entries(path: string, changeFrequency: 'weekly' | 'yearly', priority: number) {
+    return i18nConfig.locales.map(locale => {
+      const { canonical, languages } = pageAlternates(locale, path);
+      return { url: canonical, alternates: { languages }, lastModified, changeFrequency, priority };
     });
+  }
 
-    return { languages };
-  };
-
-  let items: MetadataRoute.Sitemap = [
-    {
-      url: `https://${config.url}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0,
-      alternates: createAlternates(),
-    },
-    {
-      url: `https://${config.url}/generate`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.8,
-      alternates: createAlternates('/generate'),
-    },
-    {
-      url: `https://${config.url}/timezones`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.2,
-      alternates: createAlternates('/timezones'),
-    },
-    {
-      url: `https://${config.url}/years`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.2,
-      alternates: createAlternates('/years'),
-    },
+  const years = calendarConfig.availableYears;
+  return [
+    ...entries('', 'weekly', 1),
+    ...entries('/generate', 'yearly', 0.8),
+    ...entries('/timezones', 'yearly', 0.2),
+    ...entries('/years', 'yearly', 0.2),
+    ...timezonePages.flatMap(({ slug }) => entries(`/timezone/${slug}`, 'weekly', 0.3)),
+    ...years.flatMap(year =>
+      entries(`/year/${year}`, year === years[years.length - 1] ? 'weekly' : 'yearly', 0.3),
+    ),
   ];
-
-  // Timezone Pages
-  for (const { slug: timezoneSlug } of timezonePages) {
-    items.push({
-      url: `https://${config.url}/timezone/${timezoneSlug}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.3,
-      alternates: createAlternates(`/timezone/${timezoneSlug}`),
-    });
-  }
-
-  // Year Pages
-  let availableYears = config.availableYears;
-
-  for (let year in availableYears) {
-    items.push({
-      url: `https://${config.url}/year/${availableYears[year]}`,
-      lastModified: new Date(),
-      changeFrequency:
-        availableYears[year] == availableYears[availableYears.length - 1]
-          ? 'weekly'
-          : 'yearly',
-      priority: 0.3,
-      alternates: createAlternates(`/year/${availableYears[year]}`),
-    });
-  }
-
-  return items;
 }

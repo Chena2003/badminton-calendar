@@ -49,7 +49,8 @@ export async function legacyCalendar(feed: NonNullable<ReturnType<typeof parseLe
           description: race.dateOnly ? strings.calendar.dateOnlyNotice : undefined,
           location: language === 'en' ? race.englishLocation || race.location : race.location,
           productId: calendarConfig.url,
-          uid: `http://${year}.${calendarConfig.url}/#E${index}_${year}_${key}`,
+          // Published event UIDs must stay stable when the website changes domains.
+          uid: `http://${year}.badminton-calendar.com/#E${index}_${year}_${key}`,
           sequence: year,
           categories: [session, 'BADMINTON'],
           geo: race.latitude != null && race.longitude != null ? {lat: Number(race.latitude), lon: Number(race.longitude)} : undefined,

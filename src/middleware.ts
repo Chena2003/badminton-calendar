@@ -12,6 +12,8 @@ const intlMiddleware = createMiddleware({
   // Used when no locale matches
   defaultLocale: 'en',
   localePrefix: 'as-needed',
+  // HTML and sitemap hreflang links use the configured public domain.
+  alternateLinks: false,
   localeDetection: true
 });
 
@@ -36,7 +38,7 @@ export default function middleware(request: NextRequest) {
 
     // Create a new request with the detected locale
     const url = request.nextUrl.clone();
-    if (url.pathname === '/' || url.pathname === '') {
+    if (url.pathname === '/' && detectedLocale !== 'en') {
       url.pathname = `/${detectedLocale}`;
       return Response.redirect(url);
     }
