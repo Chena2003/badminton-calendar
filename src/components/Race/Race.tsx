@@ -133,7 +133,7 @@ const Race = ({
             </div>
 
             {isNextRace && !item.tbc && !item.canceled && (
-              <div className="md:shrink-0 md:px-2">
+              <div className="md:shrink-0 md:w-[6.25rem]">
                 <NextBadge />
               </div>
             )}
