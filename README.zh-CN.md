@@ -1,16 +1,20 @@
 # 羽毛球赛程日历
 
+[![Calendar validation](https://github.com/Chena2003/badminton-calendar/actions/workflows/calendar-validation.yml/badge.svg?event=pull_request)](https://github.com/Chena2003/badminton-calendar/actions/workflows/calendar-validation.yml)
+[![Node.js 22.x](https://img.shields.io/badge/Node.js-22.x-43853d)](package.json)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 一个基于 Next.js 15 的羽毛球赛事日历生成器，支持多语言、自定义筛选、日历导出和 PWA 功能。
 
-[English](README.md)
+[查看赛程](https://badmintoncalendar.vercel.app/zh) · [English](README.md)
 
-![Badminton Calendar](public/logo.png)
+![Badminton Calendar](_public/badminton/android-chrome-192x192.png)
 
 ## 项目概述
 
 本项目旨在为羽毛球爱好者提供一个便捷的赛程管理工具，用户可以：
 
-- 浏览世界羽联（BWF）官方赛程
+- 按列表或全年日历浏览 2025–2027 年世界羽联（BWF）赛程
 - 根据个人偏好生成自定义日历文件
 - 支持多种导出格式（ICS、WebCal、Google 日历）
 - 在移动设备上安装为 PWA 应用
@@ -18,7 +22,7 @@
 
 ## 项目架构
 
-赛程存储在仓库的 `_db/badminton/{year}.json`。`config.json` 指定首页年份、可浏览年份和滚动订阅包含的赛季。
+赛程存储在仓库的 `_db/badminton/{year}.json`。`config.json` 列出可浏览年份及滚动订阅的赛季（目前为 2026 和 2027 年）。首页优先显示当前年份，缺少当年赛程时使用 `calendarOutputYear`。
 
 | 入口 | 数据如何到达用户 |
 | --- | --- |
@@ -35,10 +39,10 @@ GitHub Actions 校验数据、测试和生产构建。Vercel 部署网站和日�
 - 🌍 **多语言支持** - 支持简体中文、繁体中文（香港）、英语
 - 🎯 **灵活筛选** - 按赛事类型（公开赛/锦标赛/总决赛/奥运会/亚运会）、级别（1000/750/500/300/100）、阶段（小组赛/半决赛/决赛）筛选比赛
 - ⏰ **时区支持** - 自动检测用户时区，支持手动切换 24 小时制/12 小时制
-- 🔔 **赛前提醒** - 可设置比赛前 30/60/90/120 分钟提醒
+- 🔔 **赛前提醒** - 有开赛时间的比赛可提前 30/60/90/120 分钟提醒。仅公布日期的比赛导出为全天事件
 - 🌓 **深色模式** - 支持浅色/深色主题切换
 - 📱 **PWA 支持** - 可安装为桌面/移动应用，支持离线访问
-- 📊 **实时更新** - WebCal 订阅支持自动同步赛程更新
+- 📊 **订阅更新** - 日历客户端刷新 WebCal 订阅时会获取仓库已发布的赛程变更
 - 📱 **移动端优化** - 响应式设计，适配各种屏幕尺寸
 
 ## 技术栈
@@ -72,29 +76,18 @@ GitHub Actions 校验数据、测试和生产构建。Vercel 部署网站和日�
 
 ## 安装
 
+开发环境使用 Node.js 22.x 和 npm。
+
 ```bash
 # 克隆仓库
 git clone https://github.com/Chena2003/badminton-calendar.git
 cd badminton-calendar
 
 # 安装依赖
-npm install
-
-# 复制公共资源
-npm run setPublicAssets
-
-# 创建环境变量文件
-cp .env.example .env.local
+npm ci
 ```
 
-## 环境变量
-
-在 `.env.local` 中配置以下变量：
-
-```env
-NEXT_PUBLIC_SITE_KEY=badminton
-NEXT_PUBLIC_CURRENT_YEAR=2025
-```
+Next.js 在开发和构建时从 `_db/badminton/config.json` 读取站点和年份，并复制公共资源。
 
 ## 开发
 
@@ -113,7 +106,7 @@ npm run test:watch # 监听模式运行测试
 生成自定义日历：
 
 ```
-GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&a=60&lang=zh
+GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&sg=1&ss=1&sf=1&a=60&lang=zh
 ```
 
 **查询参数**:
@@ -130,38 +123,22 @@ GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&a=60&lang=zh
 | `sg` | 包含小组赛 | `1` / `0` |
 | `ss` | 包含半决赛 | `1` / `0` |
 | `sf` | 包含决赛 | `1` / `0` |
-| `a` | 提前提醒分钟数 | `0` / `30` / `60` / `90` / `120` |
+| `su` | 包含轮次待公布的比赛日 | `1`（默认）/ `0` |
+| `year` | 固定赛季，省略时使用滚动订阅 | `2025` / `2026` / `2027` |
+| `a` | 有开赛时间的比赛提前提醒分钟数 | 0–10080 的整数，`0` 关闭提醒 |
 | `lang` | 语言 | `zh` / `zh-HK` / `en` |
 
 ## 添加赛事数据
 
-1. 编辑 `_db/badminton/YYYY.json` 添加赛事对象
-2. 在 `locales/` 对应语言目录中添加翻译
-3. 确保包含所有必需字段：
+2027 年赛程从 [BWF 赛历快照](_db/badminton/sources/bwf-calendar-2027.json) 生成。更新快照和三种语言的翻译后，运行以下命令。数据格式和来源见 [2027 赛季说明](docs/2027-upgrade.md)。
 
-```json
-{
-  "name": "Malaysia Open",
-  "englishName": "Malaysia Open",
-  "location": "Kuala Lumpur",
-  "type": "open",
-  "category": "1000",
-  "startDate": "2025-01-07",
-  "endDate": "2025-01-12",
-  "sessions": {
-    "day1": "2025-01-07T09:00:00+08:00",
-    "semifinal": "2025-01-11T13:00:00+08:00",
-    "final": "2025-01-12T13:00:00+08:00"
-  },
-  "sessionTypes": {
-    "day1": "group",
-    "semifinal": "semifinal",
-    "final": "final"
-  },
-  "slug": "malaysia-open",
-  "localeKey": "malaysia-open"
-}
+```bash
+npm run data:2027
+npm run validate:2027
+npm test
 ```
+
+编辑其他赛季的 `_db/badminton/YYYY.json` 时保留已有赛事的顺序，旧版 ICS 订阅使用数组位置标识事件。
 
 ## 主题定制
 

@@ -1,19 +1,23 @@
 # Badminton Calendar
 
-[中文文档](README.zh-CN.md)
+[![Calendar validation](https://github.com/Chena2003/badminton-calendar/actions/workflows/calendar-validation.yml/badge.svg?event=pull_request)](https://github.com/Chena2003/badminton-calendar/actions/workflows/calendar-validation.yml)
+[![Node.js 22.x](https://img.shields.io/badge/Node.js-22.x-43853d)](package.json)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[View the calendar](https://badmintoncalendar.vercel.app/) · [中文文档](README.zh-CN.md)
 
 A badminton tournament calendar built with Next.js 15, featuring multi-language support, timezone conversion, calendar export, dark mode, and PWA capabilities.
 
-![Badminton Calendar](public/logo.png)
+![Badminton Calendar](_public/badminton/android-chrome-192x192.png)
 
 ## Features
 
-- **Tournament Schedule** — Browse BWF official tournament schedules with real-time updates
+- **Tournament Schedule** — Browse the 2025–2027 BWF seasons as a list or a full-year calendar
 - **Calendar Export** — Generate custom ICS calendar files, subscribe via WebCal, or add to Google Calendar
 - **Multi-language** — Supports Simplified Chinese, Traditional Chinese (HK), and English
 - **Flexible Filtering** — Filter by event type (Open / Championships / Finals / Olympics / Asian Games), category (1000 / 750 / 500 / 300 / 100), and stage (Group / Semifinal / Final)
 - **Timezone Support** — Auto-detect user timezone with manual override; 12h / 24h format toggle
-- **Pre-match Reminders** — Set reminders 30 / 60 / 90 / 120 minutes before a match
+- **Pre-match Reminders** — Set reminders 30 / 60 / 90 / 120 minutes before timed matches. Matches with only a published date export as all-day events
 - **Dark Mode** — Light and dark theme toggle
 - **PWA** — Installable on desktop and mobile with offline support
 - **Responsive** — Optimized for all screen sizes
@@ -25,7 +29,7 @@ A badminton tournament calendar built with Next.js 15, featuring multi-language 
 | Framework | [Next.js 15](https://nextjs.org/) (App Router) with React 19 |
 | Language | TypeScript (strict mode) |
 | Styling | Tailwind CSS 4.x + PostCSS |
-| i18n | [next-intl](https://next-intl-docs.vercel.app/) |
+| i18n | [next-intl](https://next-intl.dev/) |
 | Date/Time | [dayjs](https://day.js.org/) with UTC & timezone plugins |
 | State | React Context API |
 | Calendar | [ics](https://github.com/adamgibbons/ics) (iCalendar format) |
@@ -46,20 +50,10 @@ A badminton tournament calendar built with Next.js 15, featuring multi-language 
 ```bash
 git clone https://github.com/Chena2003/badminton-calendar.git
 cd badminton-calendar
-npm install
-npm run setPublicAssets
+npm ci
 ```
 
-### Environment Variables
-
-Create a `.env.local` file in the project root:
-
-```env
-NEXT_PUBLIC_SITE_KEY=badminton
-NEXT_PUBLIC_CURRENT_YEAR=2026
-```
-
-For Vercel deployments, configure the same variables in the project settings for Production, Preview, and Development environments.
+Next.js reads the site key and year from `_db/badminton/config.json` and copies the public assets during development and production builds. The home page shows the current year when available and otherwise uses `calendarOutputYear`.
 
 ### Development
 
@@ -81,7 +75,8 @@ badminton-calendar/
 │   ├── badminton/
 │   │   ├── config.json         # Site config (event types, categories, sessions)
 │   │   ├── 2025.json           # 2025 tournament data
-│   │   └── 2026.json           # 2026 tournament data
+│   │   ├── 2026.json           # 2026 tournament data
+│   │   └── 2027.json           # Generated from the BWF calendar snapshot
 │   └── sites.json              # Multi-site config
 ├── locales/                    # i18n translation files
 │   ├── zh/                     # Simplified Chinese
@@ -90,7 +85,7 @@ badminton-calendar/
 ├── src/
 │   ├── app/
 │   │   ├── [locale]/           # Locale-based routing
-│   │   │   ├── page.tsx        # Home (schedule list)
+│   │   │   ├── page.tsx        # Home (list and calendar views)
 │   │   │   ├── generate/       # Calendar generation page
 │   │   │   ├── timezone/       # Timezone picker
 │   │   │   ├── year/           # Year selector
@@ -103,6 +98,7 @@ badminton-calendar/
 │   │   └── robots.ts           # SEO robots.txt
 │   ├── components/             # React components
 │   │   ├── Badges/             # Event status badges
+│   │   ├── Calendar/           # Full-year calendar view
 │   │   ├── Race/               # Tournament row components
 │   │   ├── OptionsBar/         # Settings bar (timezone, format, theme)
 │   │   ├── Layout/             # Page layout
@@ -130,7 +126,7 @@ badminton-calendar/
 Generate a custom calendar file:
 
 ```
-GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&a=60&lang=en
+GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&sg=1&ss=1&sf=1&a=60&lang=en
 ```
 
 ### Query Parameters
@@ -147,38 +143,22 @@ GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&a=60&lang=en
 | `sg` | Include group stage | `1` / `0` |
 | `ss` | Include semifinals | `1` / `0` |
 | `sf` | Include finals stage | `1` / `0` |
-| `a` | Reminder (minutes before) | `0` / `30` / `60` / `90` / `120` |
+| `su` | Include days with unpublished rounds | `1` (default) / `0` |
+| `year` | Fixed season. Omit for the rolling 2026–2027 feed | `2025` / `2026` / `2027` |
+| `a` | Reminder in minutes before a timed match | Integer from 0 to 10080. `0` disables reminders |
 | `lang` | Language | `en` / `zh` / `zh-HK` |
 
 ## Adding Tournament Data
 
-1. Edit `_db/badminton/YYYY.json` to add a tournament entry:
+For 2027, update the [BWF calendar snapshot](_db/badminton/sources/bwf-calendar-2027.json) and translations in `locales/{en,zh,zh-HK}/`, then regenerate and validate the season. See the [2027 season notes](docs/2027-upgrade.md) for sources and data conventions.
 
-```json
-{
-  "name": "Malaysia Open",
-  "englishName": "Malaysia Open",
-  "location": "Kuala Lumpur",
-  "type": "open",
-  "category": "1000",
-  "startDate": "2025-01-07",
-  "endDate": "2025-01-12",
-  "sessions": {
-    "day1": "2025-01-07T09:00:00+08:00",
-    "semifinal": "2025-01-11T13:00:00+08:00",
-    "final": "2025-01-12T13:00:00+08:00"
-  },
-  "sessionTypes": {
-    "day1": "group",
-    "semifinal": "semifinal",
-    "final": "final"
-  },
-  "slug": "malaysia-open",
-  "localeKey": "malaysia-open"
-}
+```bash
+npm run data:2027
+npm run validate:2027
+npm test
 ```
 
-2. Add translations in `locales/en/localization.json` (and other locale files).
+When editing another season in `_db/badminton/YYYY.json`, keep existing tournaments in order. Legacy ICS subscriptions use their array positions in event identifiers.
 
 ## Theme Customization
 
@@ -202,18 +182,7 @@ Themes are defined via CSS variables in `src/app/[locale]/globals.css`:
 
 ## Deployment
 
-### Vercel
-
-The project can be deployed as a standard Next.js application on Vercel.
-
-Required Vercel environment variables:
-
-```env
-NEXT_PUBLIC_SITE_KEY=badminton
-NEXT_PUBLIC_CURRENT_YEAR=2026
-```
-
-`npm run build` is the production build command. The Vercel Hobby plan only supports daily Cron Jobs, so `vercel.json` does not define Vercel Cron schedules. Use an external scheduler or upgrade the Vercel plan if frequent scheduled jobs are needed.
+Vercel runs `npm run build` and serves the site, the calendar API and legacy `/download/*.ics` subscriptions. The `files-badminton` Cloudflare Worker forwards subscriptions from the old hostname to Vercel.
 
 ## Testing
 
