@@ -3,10 +3,10 @@
 import React, { FunctionComponent } from "react";
 import i18nConfig from "../../i18nConfig.js";
 import {useLocale, useTranslations} from 'next-intl';
-import { useRouter, useParams} from 'next/navigation'
+import { useRouter} from 'next/navigation'
 import {usePlausible} from "next-plausible";
 
-const LanguageSelector: FunctionComponent = ({}) => {
+const LanguageSelector: FunctionComponent = () => {
 	
 	const t = useTranslations('All');
 	const locale = useLocale();
@@ -31,26 +31,8 @@ const LanguageSelector: FunctionComponent = ({}) => {
 		});
 	};
 
-	const title = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`);
-
 	const {languageNames} = i18nConfig;
 	
-
-	// Picker Items
-	const languageItems : React.ReactElement[] = [];
-	Object.keys(languageNames).forEach(language => {
-		languageItems.push(
-			<option value={language} key={language}>
-				{languageNames[language as keyof String]}
-			</option>
-		);
-	});
-
-	languageItems.push(
-		<option value="add" key="Add">
-			{t("contribute")} +
-		</option>
-	);
 
 	return (
 		<div>
@@ -66,7 +48,10 @@ const LanguageSelector: FunctionComponent = ({}) => {
 				border-gray-300 focus:outline-none focus:ring-indigo-500
 				focus:border-indigo-500 sm:text-sm rounded-md"
 			>
-				{languageItems}
+				{Object.entries(languageNames).map(([language, name]) => (
+					<option value={language} key={language}>{name}</option>
+				))}
+				<option value="add">{t("contribute")} +</option>
 			</select>
 		</div>
 	);

@@ -1,6 +1,5 @@
 'use client';
 
-import React, { useContext, FunctionComponent } from 'react';
 import { useUserContext } from 'components/UserContext';
 import dayjs from 'dayjs';
 import { sessionEnd } from '../../utils/calendar-date';
@@ -10,20 +9,17 @@ import { useTranslations } from 'next-intl';
 
 export interface Props {
   year: number;
-  races: [RaceModel];
-  locale?: string;
+  races: RaceModel[];
+  timezone?: string;
   config: any;
 }
 
-const Races = ({ year, races, config }: Props) => {
+const Races = ({ year, races, config, timezone }: Props) => {
   const currentTime = new Date();
   const t = useTranslations('All');
   const title = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`);
 
-  let { timezone, timeFormat, collapsePastRaces, updateCollapsePastRaces } =
-    useUserContext();
-
-  //if (props.locale) locale = props.locale;
+  const { collapsePastRaces } = useUserContext();
 
   let isNextRace = false;
   let hasSetNextRace = false;
@@ -109,7 +105,8 @@ const Races = ({ year, races, config }: Props) => {
             item,
             collapsed: !isNextRace,
             config,
-            currentTime
+            currentTime,
+            timezone,
           };
 
           return <Race {...race} key={`${item.slug}-race`} />;

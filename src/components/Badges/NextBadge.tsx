@@ -1,11 +1,10 @@
-import React, {useState} from "react";
 import {useTranslations} from 'next-intl';
 
 interface Props {
 	mobileOnly?: boolean;
 }
 
-const NextBadge: FunctionComponent<Props> = ({ mobileOnly }: Props) => {
+const NextBadge = ({ mobileOnly }: Props) => {
 	const t = useTranslations('All');
 
 	return (

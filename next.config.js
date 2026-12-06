@@ -21,9 +21,6 @@ module.exports = () => {
         NEXT_PUBLIC_SITE_KEY: calendarConfig.siteKey,
         NEXT_PUBLIC_CURRENT_YEAR: String(calendarConfig.calendarOutputYear),
       },
-      typescript: {
-        ignoreBuildErrors: true,
-      },
       experimental: {
         allowedDevOrigins: ['192.168.1.219'],
       },

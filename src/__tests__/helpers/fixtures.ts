@@ -2,7 +2,6 @@ import dayjs from 'dayjs';
 
 export const mockConfig = {
   featuredSessions: ['final'],
-  trmnlPlugin: null,
 };
 
 export function createMockRace(overrides: Record<string, any> = {}) {

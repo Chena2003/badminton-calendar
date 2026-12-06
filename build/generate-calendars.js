@@ -7,25 +7,6 @@ const { getSubscriptionYears } = require('./calendar-years');
 let i18nConfig = fs.readFileSync('_i18n.json');
 let i18n = JSON.parse(i18nConfig);
 
-// Functions
-function getPermutations(array, size) {
-  function p(t, i) {
-    if (t.length === size) {
-      result.push(t);
-      return;
-    }
-    if (i + 1 > array.length) {
-      return;
-    }
-    p(t.concat(array[i]), i + 1);
-    p(t, i + 1);
-  }
-
-  let result = [];
-  p([], 0);
-  return result;
-}
-
 function generateCalendars(siteKey) {
   let rawConfig = fs.readFileSync(`_db/${siteKey}/config.json`);
   let config = JSON.parse(rawConfig);
@@ -37,55 +18,21 @@ function generateCalendars(siteKey) {
   }) };
   let prefix = siteKey.toUpperCase();
 
-  // Calendar Options
-  let calendarOptions = [];
-
-  let sessionMap = config.sessionMap || Object.fromEntries(
+  const sessionMap = config.sessionMap || Object.fromEntries(
     Object.keys(config.sessionTypes).map(key => [key, key]),
   );
-  for (const session of Object.keys(sessionMap)) {
-    calendarOptions.push(sessionMap[session]);
+  const sessionTypes = Object.values(sessionMap);
+  if (config.sessions?.includes('other') && !sessionTypes.includes('other')) {
+    sessionTypes.push('other');
   }
 
-  // Add support for other when session key is not in the sessionMap
-  if ((config.sessions || []).includes('other') && !calendarOptions.includes('other')) {
-    calendarOptions.push('other');
+  // The order of session types is part of the published subscription URL.
+  const combinations = [''];
+  for (const type of sessionTypes) {
+    combinations.push(...combinations.map(prefix => prefix ? `${prefix}_${type}` : type));
   }
-
-  // Add the alarm suffix.
-  calendarOptions.push('alarm');
-
-  // Figure out all the permutations of the calendar...
-  let optionPermutations = [];
-
-  for (let length = 1; length < calendarOptions.length + 1; length++) {
-    optionPermutations.push(...getPermutations(calendarOptions, length));
-  }
-
-  let fileNames = [];
-  let localizedFilenames = [];
-
-  const alarmOptions = [0, 30, 60, 90, 120];
-
-  // Generate Filenames
-  for (const permutation of optionPermutations) {
-    const filename = permutation.join('_');
-
-    // If the filename contains alarm then add each of the alarm permutations.
-    // TODO: Handle / ignore filename that ends with alarm (having no -{alarmOption})
-    if (filename != 'alarm') {
-      // Add filenames pre-alarm options
-      fileNames.push(filename);
-      localizedFilenames.push(filename);
-
-      if (filename.includes('alarm')) {
-        for (const alarmOption of alarmOptions) {
-          fileNames.push(filename + '-' + alarmOption);
-          localizedFilenames.push(filename + '-' + alarmOption);
-        }
-      }
-    }
-  }
+  const suffixes = ['', '_alarm', '_alarm-0', '_alarm-30', '_alarm-60', '_alarm-90', '_alarm-120'];
+  const filenames = combinations.slice(1).flatMap(types => suffixes.map(suffix => types + suffix));
 
   // For each filename, create a ics file.
   for (const language of i18n.locales) {
@@ -95,9 +42,7 @@ function generateCalendars(siteKey) {
     let i18nStrings = fs.readFileSync(`locales/${language}/localization.json`);
     let localizedStrings = JSON.parse(i18nStrings)['All'];
 
-    var languageFilesnames = language == 'en' ? fileNames : localizedFilenames;
-
-    for (const request of languageFilesnames) {
+    for (const request of filenames) {
       let sessionArray = request.split('_'); // Calendar session types
       let alarmEnabled = request.includes('alarm');
 
@@ -111,20 +56,13 @@ function generateCalendars(siteKey) {
 
       let events = [];
 
-      const races = data.races;
-
-      let i = 0;
-      for (i = 0; i < races.length; i++) {
-        let race = races[i];
+      for (const race of data.races) {
         const year = race.calendarYear;
 
         // Check we have sessions as we'll keep them out of TBC races unless we have tentative dates.
         if (race.sessions != null) {
           // Sessions
-          let s = 0;
-          for (s = 0; s < Object.keys(race.sessions).length; s++) {
-            let sessionsKey = Object.keys(race.sessions)[s];
-            let sessionStart = race.sessions[sessionsKey];
+          for (const [sessionsKey, sessionStart] of Object.entries(race.sessions)) {
             // Use "other" if session key is not found in sessionMap
             let calendarSessionType = race.sessionTypes?.[sessionsKey] || sessionMap[sessionsKey] || 'other';
 

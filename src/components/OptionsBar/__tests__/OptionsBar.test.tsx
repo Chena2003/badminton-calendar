@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import OptionsBar from '../OptionsBar';
 import { UserContextProvider } from '../../UserContext';
 
-// Mock countries-and-timezones (default import)
 const mockTimezones = {
   'Europe/London': { utcOffset: 0, utcOffsetStr: '+00:00' },
   'America/New_York': { utcOffset: -300, utcOffsetStr: '-05:00' },
@@ -11,9 +10,6 @@ const mockTimezones = {
 };
 
 vi.mock('countries-and-timezones', () => ({
-  default: {
-    getAllTimezones: () => mockTimezones,
-  },
   getAllTimezones: () => mockTimezones,
 }));
 

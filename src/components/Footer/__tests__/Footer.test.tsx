@@ -15,10 +15,10 @@ vi.mock('../../Icons/GitHubIcon', () => ({
   default: ({ className }: any) => <svg data-testid="github-icon" className={className} />,
 }));
 
-function renderFooter(config: any = {}) {
+function renderFooter() {
   return render(
     <UserContextProvider>
-      <Footer config={config} />
+      <Footer />
     </UserContextProvider>,
   );
 }

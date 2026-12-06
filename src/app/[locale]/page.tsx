@@ -1,8 +1,5 @@
 import { setRequestLocale } from 'next-intl/server';
-import Layout from 'components/Layout/Layout';
-import OptionsBar from 'components/OptionsBar/OptionsBar';
-import Races from 'components/Races/Races';
-import { calendarConfig as config, loadCalendarYear } from '../../utils/calendar-data';
+import Schedule from 'components/Schedule/Schedule';
 
 export async function generateStaticParams(): Promise<{ locale: string }[]> {
   return [];
@@ -17,18 +14,7 @@ export default async function Page({
 
   setRequestLocale(locale);
 
-  const currentYear = Number(process.env.NEXT_PUBLIC_CURRENT_YEAR);
-
-  const year = await loadCalendarYear(currentYear);
-
-  return (
-    <>
-      <Layout showCTABar={true} year={currentYear} config={config}>
-        <OptionsBar />
-        <Races year={currentYear} races={year.races} config={config} />
-      </Layout>
-    </>
-  );
+  return <Schedule />;
 }
 
 export const revalidate = 3600;

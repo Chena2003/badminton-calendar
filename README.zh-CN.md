@@ -16,6 +16,19 @@
 - 在移动设备上安装为 PWA 应用
 - 自动时区检测和提醒设置
 
+## 项目架构
+
+赛程存储在仓库的 `_db/badminton/{year}.json`。`config.json` 指定首页年份、可浏览年份和滚动订阅包含的赛季。
+
+| 入口 | 数据如何到达用户 |
+| --- | --- |
+| 首页、年份页、时区页 | Next.js 服务端读取赛季数据，共用赛程表。浏览器处理赛事展开、显示格式和用户偏好。 |
+| 新订阅 `/api/badminton-calendar` | Vercel 按 URL 中的赛事、轮次、语言和提醒参数生成 ICS。 |
+| 旧订阅 `/download/*.ics`、`/download/zh/*.ics` | Vercel 构建时生成兼容文件，沿用旧文件名、事件 UID 和提醒规则。 |
+| 旧 `files-badminton` Worker 域名 | 转发到 Vercel 的对应文件，并传递条件请求，日历客户端可继续用原地址刷新。 |
+
+GitHub Actions 校验数据、测试和生产构建。Cloudflare Workers Builds 仍单独构建和部署 `badminton-calendar` 应用 Worker。
+
 ## 特性
 
 - 🗓️ **动态日历生成** - 根据用户偏好生成自定义 ICS 日历文件
@@ -50,7 +63,7 @@
 - **路由**: Next.js App Router (Server Components)
 - **日历生成**: ics (iCalendar format)
 - **分析**: Plausible Analytics (next-plausible)
-- **SEO**: next-seo
+- **SEO**: Next.js Metadata API、sitemap 和 robots.txt
 
 ### 测试
 
