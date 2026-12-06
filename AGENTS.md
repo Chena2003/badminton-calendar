@@ -27,7 +27,7 @@ npm run test:watch      # Run tests in watch mode
 
 # Build assets
 npm run setPublicAssets # Copy public assets to public directory
-node build/generate-icons.js # Generate icons from logo.png
+node build/generate-icons.js # Generate icons from _public/badminton/logo.png
 
 # Linting (ESLint installed but no script defined - use npx)
 npx eslint src/         # Run linter on src directory
@@ -204,7 +204,7 @@ badminton-calendar/
 │   └── zh-HK/localization.json
 ├── public/                       # Static assets (copied from _public/)
 ├── build/                        # Build & CI scripts
-│   ├── generate-icons.js        # Icon generator from logo.png
+│   ├── generate-icons.js        # Icon generator from _public/badminton/logo.png
 │   └── public-assets.js         # Copy _public/ assets to public/
 ├── src/
 │   ├── app/                     # Next.js App Router
@@ -331,7 +331,7 @@ All other tournaments (categories 750, 500, 300, 100) should have `isMajor: fals
 
 **Asset locations:**
 
-- Source logo: `logo.png` (root directory)
+- Source logo: `_public/badminton/logo.png`
 - Site assets: `_public/badminton/` (favicon.ico, logo.png, icons)
 - Public output: `public/` (copied by setPublicAssets)
 - App favicon: `src/app/favicon.ico` (copied by setPublicAssets)
@@ -339,14 +339,11 @@ All other tournaments (categories 750, 500, 300, 100) should have `isMajor: fals
 **Generating icons from logo:**
 
 ```bash
-# 1. Place new logo.png in root directory
-# 2. Generate all icon sizes (192x192, 512x512, 180x180)
+# 1. Edit _public/badminton/logo.png
+# 2. Generate app icons and multi-size favicon
 node build/generate-icons.js
 
-# 3. Generate favicon.ico
-node -e "const { default: pngToIco } = require('png-to-ico'); const fs = require('fs'); pngToIco('logo.png').then(buf => { fs.writeFileSync('_public/badminton/favicon.ico', buf); console.log('favicon.ico generated'); });"
-
-# 4. Copy assets to public and src/app directories
+# 3. Copy assets to public and src/app directories
 npm run setPublicAssets
 ```
 

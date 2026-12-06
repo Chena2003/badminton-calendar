@@ -16,7 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npx eslint src/` — lint source files; there is no npm lint script.
 - `npx eslint --fix src/` — auto-fix lint issues.
 - `npx tsc --noEmit` — type-check without emitting files.
-- `node build/generate-icons.js` — generate app icons from the root `logo.png`.
+- `node build/generate-icons.js` — generate app icons and favicon from `_public/badminton/logo.png`.
 
 Common local environment values:
 
@@ -48,7 +48,7 @@ Calendar generation has two paths:
 - `src/app/api/badminton-calendar/route.ts` dynamically returns an ICS file from query parameters (`o`, `lc`, `c`, `f`, `y`, `g`, `m`, `sg`, `ss`, `sf`, `a`, `lang`). It reads `_db/badminton/config.json`, the configured output year, and the selected locale file.
 - The dynamic calendar API serves both legacy /download/ addresses and modern subscriptions. The legacy route preserves historical event UIDs, language paths and alarm settings.
 
-Build utilities are in `build/`: `public-assets.js` copies files from `_public/$NEXT_PUBLIC_SITE_KEY`; `generate-icons.js` derives icon files from `logo.png`.
+Build utilities are in `build/`: `public-assets.js` copies files from `_public/$NEXT_PUBLIC_SITE_KEY`; `generate-icons.js` derives icon files from `_public/badminton/logo.png`.
 
 ## Data and translation rules
 

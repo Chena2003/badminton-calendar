@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     icons: {
       icon: '/favicon.ico',
       shortcut: '/favicon.ico',
-      apple: '/favicon.ico',
+      apple: '/apple-touch-icon.png',
     },
     twitter: {
       card: 'summary_large_image',
