@@ -15,8 +15,7 @@ export interface RaceRowTR {
   event: string;
   eventLocaleKey: string;
   slug: string;
-  index: number;
-  config: any;
+  timezone?: string;
 }
 
 const RaceTR: FunctionComponent<RaceRowTR> = ({
@@ -30,8 +29,7 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
   event,
   eventLocaleKey,
   slug,
-  index,
-  config,
+  timezone: pageTimezone,
 }: RaceRowTR) => {
   const t = useTranslations('All');
   const locale = useLocale();
@@ -45,7 +43,8 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
     eventName = t(eventLocaleKey);
   }
 
-  let { timezone, timeFormat } = useUserContext();
+  const { timezone: userTimezone, timeFormat } = useUserContext();
+  const timezone = pageTimezone ?? userTimezone;
 
   // 根据语言环境选择日期格式
   const isChineseLocale = locale === 'zh' || locale === 'zh-HK';
@@ -57,8 +56,6 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
   const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(date);
 
   if (hasMultipleFeaturedEvents) {
-    var blankColumnCount = config.featuredSessions.length - 1;
-
     return (
       <tr
         className={`${collapsed ? 'hidden' : ''} ${hasOccured ? 'line-through text-muted' : ''} divide-y divide-white/5`}

@@ -271,7 +271,7 @@ export default function BadmintonForm() {
         <>
           <h3 className="text-xl mb-4">{t('download.title')}</h3>
 
-          <Card className="mb-6">
+          <Card>
             <h4 className="uppercase mb-4">{t('download.webcalTitle')}</h4>
             <p className="mb-4">
               {t('download.webcalDescription')}
@@ -281,7 +281,7 @@ export default function BadmintonForm() {
             </a>
           </Card>
 
-          <Card className="mb-6">
+          <Card>
             <h4 className="uppercase mb-4">{t('download.gcalTitle')}</h4>
             <a
               href={`https://www.google.com/calendar/render?cid=${encodeURIComponent(urls.webcalURL)}`}

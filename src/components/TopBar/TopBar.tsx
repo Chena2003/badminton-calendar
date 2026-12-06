@@ -1,10 +1,5 @@
 'use client';
 
-import React, { Component } from 'react';
-import { useTranslations } from 'next-intl';
-import i18nConfig from '../../i18n.js';
-import Router from 'next/router';
-import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
 const LanguageSelector = dynamic(

@@ -28,6 +28,7 @@ export interface RaceRow {
   collapsed: boolean;
   config: any;
   currentTime: Date;
+  timezone?: string;
 }
 
 const Race = ({
@@ -37,12 +38,14 @@ const Race = ({
   isNextRace,
   config,
   currentTime,
+  timezone: pageTimezone,
 }: RaceRow) => {
   const t = useTranslations('All');
   const plausible = usePlausible();
   const locale = useLocale();
 
-  let { timezone, timeFormat } = useUserContext();
+  const { timezone: userTimezone, timeFormat } = useUserContext();
+  const timezone = pageTimezone ?? userTimezone;
   const [collapsed, setCollapsed] = useState<Boolean>(!isNextRace);
 
   // 根据语言环境选择日期格式
@@ -192,7 +195,7 @@ const Race = ({
 
       var keys = Object.keys(props.item.sessions);
 
-      keys.forEach(function (sessionKey, index) {
+      keys.forEach(function (sessionKey) {
         // Translate session title or fallback to session key
 
         const sessionTitle =
@@ -206,6 +209,7 @@ const Race = ({
         rows.push(
           <RaceTR
             key={`${props.item.localeKey}-${sessionKey}`}
+            timezone={timezone}
             date={props.item.sessions[sessionKey]}
             isNextRace={isNextRace}
             sessionTitle={sessionTitle}
@@ -216,8 +220,6 @@ const Race = ({
             event={props.item.name}
             eventLocaleKey={`races.${props.item.localeKey}`}
             slug={props.item.slug}
-            index={index}
-            config={config}
           />,
         );
       });
@@ -226,20 +228,6 @@ const Race = ({
     } else {
       return <></>;
     }
-  }
-
-  function badgeColumnLayout(race: RaceModel) {
-    var badges = [];
-
-    if (race.tbc) {
-      badges.push(<TBCBadge />);
-    }
-
-    if (race.canceled) {
-      badges.push(<CanceledBadge />);
-    }
-
-    return badges;
   }
 
   function rowClasses(props: RaceRow) {

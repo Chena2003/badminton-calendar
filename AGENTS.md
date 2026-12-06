@@ -234,12 +234,9 @@ badminton-calendar/
 │   │   ├── LanguageSelector/
 │   │   ├── Layout/              # Layout
 │   │   ├── Logo/
-│   │   ├── Notice/
 │   │   ├── OptionsBar/
 │   │   ├── Race/                # Race, RaceTR
 │   │   ├── Races/
-│   │   ├── RaceSchema/
-│   │   ├── RaceSchemas/
 │   │   ├── ThemeToggle/
 │   │   ├── Toggle/
 │   │   ├── TopBar/

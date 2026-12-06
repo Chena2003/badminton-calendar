@@ -1,20 +1,15 @@
 import React, { FunctionComponent, PropsWithChildren } from 'react';
 import { useTranslations } from 'next-intl';
 import TopBar from 'components/TopBar/TopBar';
-import Header from 'components/Header/Header';
+import Header, { type HeaderProps } from 'components/Header/Header';
 import Footer from 'components/Footer/Footer';
 
-type Props = PropsWithChildren<{
-  showCTABar: boolean;
-  year: number;
-  config: any;
-}>;
+type Props = PropsWithChildren<HeaderProps>;
 
 const Layout: FunctionComponent<Props> = ({
   showCTABar,
   children,
   year,
-  config,
 }: Props) => {
   const t = useTranslations('All');
 
@@ -30,7 +25,7 @@ const Layout: FunctionComponent<Props> = ({
 
       <div className="max-w-screen-lg mx-auto font-sans px-2">{children}</div>
 
-      <Footer config={config} />
+      <Footer />
     </>
   );
 };

@@ -1,3 +1,4 @@
+import { pageAlternates } from '../../utils/page-alternates';
 import { notFound } from 'next/navigation';
 import './globals.css';
 import { Metadata } from 'next';
@@ -23,28 +24,9 @@ interface Props {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const t = await getTranslations('All');
-  const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
-
-  const { locales } = i18nConfig;
-
   const { locale } = await params;
-  const currentLocale = locale || 'en';
-
-  // Helper function to create language alternates
-  const createLanguageAlternates = (path: string = '') => {
-    const languages: { [key: string]: string } = {};
-
-    locales.forEach((locale: string) => {
-      // For the default locale (assuming it's 'en'), don't add the locale prefix
-      const localePath = locale === 'en' ? path : `/${locale}${path}`;
-      languages[locale] = `https://${config.url}${localePath}`;
-    });
-
-    languages['x-default'] = `https://${config.url}`;
-
-    return languages;
-  };
+  const t = await getTranslations({ locale, namespace: 'All' });
+  const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
   let ogDescription = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
     year: currentYear,
@@ -54,10 +36,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (ogDescription.length > 65) {
     ogDescription = `${ogDescription.slice(0, 62)}...`;
   }
-
-  // Generate canonical URL based on current locale
-  const canonicalPath = currentLocale === 'en' ? '' : `/${currentLocale}`;
-  const canonical = `https://${config.url}${canonicalPath}`;
 
   return {
     title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {
@@ -69,10 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
       year: currentYear,
     }),
-    alternates: {
-      canonical,
-      languages: createLanguageAlternates(),
-    },
+    alternates: pageAlternates(locale || 'en'),
     manifest: '/site.webmanifest',
     icons: {
       icon: '/favicon.ico',
@@ -125,40 +100,38 @@ export default async function RootLayout({ children, params }: Props) {
   const messages = await getMessages();
 
   return (
-    <PlausibleProvider>
-      <UserContextProvider>
-        <NextIntlClientProvider locale={locale} messages={messages}>
-          <html lang={locale} className={leagueSpartan.className} suppressHydrationWarning>
-            <head>
-              <PlausibleProvider
-                domain={process.env.NEXT_PUBLIC_PLAUSIBLE_KEY}
-              />
+    <UserContextProvider>
+      <NextIntlClientProvider locale={locale} messages={messages}>
+        <html lang={locale} className={leagueSpartan.className} suppressHydrationWarning>
+          <head>
+            <PlausibleProvider
+              domain={process.env.NEXT_PUBLIC_PLAUSIBLE_KEY}
+            />
 
+            <meta
+              name="viewport"
+              content="width=device-width, initial-scale=1, maximum-scale=5"
+            />
+
+            <meta name="msapplication-TileColor" content="#000000" />
+            <meta name="theme-color" content="#03120f" />
+            <meta name="format-detection" content="telephone=no" />
+            <meta name="mobile-web-app-capable" content="yes" />
+
+            {process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION && (
               <meta
-                name="viewport"
-                content="width=device-width, initial-scale=1, maximum-scale=5"
+                name="google-site-verification"
+                content={process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION}
               />
-
-              <meta name="msapplication-TileColor" content="#000000" />
-              <meta name="theme-color" content="#03120f" />
-              <meta name="format-detection" content="telephone=no" />
-              <meta name="mobile-web-app-capable" content="yes" />
-
-              {process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION && (
-                <meta
-                  name="google-site-verification"
-                  content={process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION}
-                />
-              )}
-            </head>
-            <body>
-              {children}
-              <Analytics />
-              <SpeedInsights />
-            </body>
-          </html>
-        </NextIntlClientProvider>
-      </UserContextProvider>
-    </PlausibleProvider>
+            )}
+          </head>
+          <body>
+            {children}
+            <Analytics />
+            <SpeedInsights />
+          </body>
+        </html>
+      </NextIntlClientProvider>
+    </UserContextProvider>
   );
 }

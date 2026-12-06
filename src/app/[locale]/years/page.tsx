@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl';
+import { calendarConfig } from '../../../utils/calendar-data';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
 import Card from 'components/Card/Card';
@@ -19,39 +19,26 @@ export async function generateMetadata() {
   };
 }
 
-export async function generateStaticParams() {
+export async function generateStaticParams(): Promise<{ locale: string }[]> {
   return [];
 }
 
-export default async function Years({ children, params }) {
+export default async function Years({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale;
 
   setRequestLocale(locale);
 
   const t = await getTranslations('All');
 
-  const config = require(
-    `/_db/${process.env.NEXT_PUBLIC_SITE_KEY}/config.json`,
-  );
-
-  let availableYears = config.availableYears;
-
-  const yearItems = [];
-  for (let year in availableYears) {
-    yearItems.push(
-      <li key={availableYears[year]}>
-        <Link href={`year/${config.availableYears[year]}`}>
-          {availableYears[year]}
-        </Link>
-      </li>,
-    );
-  }
-
   return (
     <Layout>
       <h3 className="text-xl mb-4">{t('years.title')}</h3>
       <Card>
-        <ul>{yearItems}</ul>
+        <ul>
+          {calendarConfig.availableYears.map(year => (
+            <li key={year}><Link href={`year/${year}`}>{year}</Link></li>
+          ))}
+        </ul>
       </Card>
     </Layout>
   );

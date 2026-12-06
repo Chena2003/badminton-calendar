@@ -1,8 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import RaceTR from '../RaceTR';
 import { UserContextProvider } from '../../UserContext';
-import { mockConfig } from '../../../__tests__/helpers/fixtures';
 
 function renderRaceTR(overrides: Record<string, any> = {}) {
   const defaultProps = {
@@ -16,8 +14,6 @@ function renderRaceTR(overrides: Record<string, any> = {}) {
     event: 'Test Open',
     eventLocaleKey: 'races.testOpen',
     slug: 'test-open',
-    index: 0,
-    config: mockConfig,
   };
 
   const props = { ...defaultProps, ...overrides };
@@ -34,6 +30,11 @@ function renderRaceTR(overrides: Record<string, any> = {}) {
 }
 
 describe('RaceTR', () => {
+  it('displays the time in the timezone selected by the page URL', () => {
+    renderRaceTR({ timezone: 'Asia/Shanghai', hasMultipleFeaturedEvents: true });
+    expect(screen.getByText('10 Aug 21:00')).toBeInTheDocument();
+  });
+
   it('renders session title', () => {
     renderRaceTR();
     expect(screen.getByText('Final')).toBeInTheDocument();

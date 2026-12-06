@@ -14,13 +14,13 @@ vi.mock('components/Header/Header', () => ({
 }));
 
 vi.mock('components/Footer/Footer', () => ({
-  default: ({ config }: any) => <div data-testid="footer">Footer</div>,
+  default: () => <div data-testid="footer">Footer</div>,
 }));
 
 function renderLayout(children: React.ReactNode = <div>Test Content</div>) {
   return render(
     <UserContextProvider>
-      <Layout showCTABar={false} year={2025} config={{}}>
+      <Layout showCTABar={false} year={2025}>
         {children}
       </Layout>
     </UserContextProvider>,

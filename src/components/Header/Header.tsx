@@ -1,13 +1,14 @@
-import React from "react";
 import Logo from "../Logo/Logo";
 import {useTranslations} from 'next-intl';
-// import i18nConfig from "../../i18n.js";
 import Link from "next/link";
-import usePlausible from "next-plausible";
-import Image from 'next/image';
 import CTABar from "../CTABar/CTABar";
 
-const Header = ({ year, showCTABar }) => {
+export interface HeaderProps {
+  year?: string | number;
+  showCTABar?: boolean;
+}
+
+const Header = ({ year, showCTABar }: HeaderProps) => {
 	const t = useTranslations('All');
 	const title = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`);
 	const subtitle = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.subtitle`, { year });
@@ -18,7 +19,7 @@ const Header = ({ year, showCTABar }) => {
 				<div className="flex md:justify-between">
 					<div className="flex flex-col md:flex-row justify-center items-center md:justify-between w-screen md:w-auto mb-4">
 						<Link href="/" className="" style={{width: "60px"}} title={title}>
-							<Logo style={{width: "60px"}}  />
+							<Logo />
 						</Link>	
 						
 						<div className="text-center md:text-left uppercase mt-4 md:mt-0 md:ml-4">

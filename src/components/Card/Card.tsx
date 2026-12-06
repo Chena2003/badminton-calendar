@@ -1,10 +1,10 @@
 import React from "react";
 
 interface Props {
-	children: any;
+	children: React.ReactNode;
 }
 
-const Card: FunctionComponent<Props> = ({ children }: Props) => {
+const Card = ({ children }: Props) => {
 	return <div className="bg-card rounded-md p-6 mb-10">{children}</div>;
 }
 

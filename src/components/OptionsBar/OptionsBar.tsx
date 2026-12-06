@@ -6,7 +6,7 @@ import Link from "next/link";
 import dayjs from "dayjs";
 import dayjsutc from "dayjs/plugin/utc";
 import dayjstimezone from "dayjs/plugin/timezone";
-import ct from "countries-and-timezones";
+import { getAllTimezones } from "countries-and-timezones";
 import {usePlausible} from "next-plausible";
 import {useTranslations} from 'next-intl';
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
@@ -81,43 +81,17 @@ const OptionsBar: FunctionComponent = () => {
 		"West"
 	];
 
-	const allTimezones = ct.getAllTimezones();
-	let timezoneNames = Object.keys(ct.getAllTimezones());
-	const timezoneItems : React.ReactElement[] = [];
+	const timezoneItems = Object.entries(getAllTimezones())
+		.filter(([name]) => name.includes("/"))
+		.filter(([name]) => !scrubbedPrefixes.includes(name.split("/")[0]))
+		.filter(([name]) => !scrubbedSuffixes.includes(name.split("/").at(-1)))
+		.sort(([, a], [, b]) => a.utcOffset - b.utcOffset)
+		.map(([name, zone]) => (
+			<option value={name} key={name}>
+				(GMT{zone.utcOffsetStr}) {name === "Europe/Kiev" ? "Europe/Kyiv" : name.replace("_", " ")}
+			</option>
+		));
 
-	timezoneNames = timezoneNames
-		.filter((name) => name.indexOf("/") !== -1)
-		.filter((name) => !scrubbedPrefixes.includes(name.split("/")[0]))
-		.filter(
-			(name) => !scrubbedSuffixes.includes(name.split("/").slice(-1)[0])
-		);
-	
-	timezoneNames
-		.reduce((memo, tz) => {
-			memo.push({
-				name: tz,
-				offset: allTimezones[tz].utcOffset,
-				offsetString: allTimezones[tz].utcOffsetStr
-			});
-
-			return memo;
-		}, [])
-		.sort((a, b) => {
-			return a.offset - b.offset;
-		})
-		.reduce((memo, tz) => {
-			var displayName = tz.name.replace("_", " ");
-			if(displayName == "Europe/Kiev"){
-				displayName = "Europe/Kyiv";
-			}
-			
-			timezoneItems.push(
-				<option value={tz.name} key={tz.name}>
-					(GMT{tz.offsetString}) {displayName}
-				</option>
-			);
-		}, "");
-	
 	return (
 		<>
 		<div>

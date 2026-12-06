@@ -6,11 +6,7 @@ import YearSelector from '../../components/YearSelector/YearSelector';
 import GitHubIcon from '../Icons/GitHubIcon';
 import Link from 'next/link';
 
-interface Props {
-  config: any;
-}
-
-const Footer = ({ config }: Props) => {
+const Footer = () => {
   const t = useTranslations('All');
 
   return (
@@ -48,13 +44,6 @@ const Footer = ({ config }: Props) => {
             <Link href={`years`}>Years</Link>
             {' • '}
             <Link href={`timezones`}>Timezones</Link>
-
-            {config?.trmnlPlugin && (
-              <>
-                {' • '}
-                <Link href={config.trmnlPlugin}>TRMNL Plugin</Link>
-              </>
-            )}
           </p>
         </div>
 

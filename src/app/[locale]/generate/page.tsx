@@ -1,5 +1,4 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import React from 'react';
 import Layout from 'components/Layout/Layout';
 import BadmintonForm from './badminton-form';
 
@@ -16,11 +15,13 @@ export async function generateMetadata() {
   };
 }
 
-export async function generateStaticParams() {
+type Params = { locale: string };
+
+export function generateStaticParams(): Params[] {
   return [];
 }
 
-export default async function Generate({ params }) {
+export default async function Generate({ params }: { params: Promise<Params> }) {
   const locale = (await params).locale;
 
   setRequestLocale(locale);

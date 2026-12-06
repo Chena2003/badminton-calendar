@@ -1,25 +1,15 @@
 "use client"
 
-import React, {Component} from "react";
+import config from "../../../_db/badminton/config.json";
 import {useTranslations} from 'next-intl';
 import { useRouter, useParams} from 'next/navigation'
 import {usePlausible} from "next-plausible";
 
-interface Props {
-	i18n: I18n;
-}
-
-interface SiteConfig {
-	availableYears: [number];
-	calendarOutputYear: number;
-}
-
-const YearSelector: FunctionComponent = ({}) => {
+const YearSelector = () => {
 	const plausible = usePlausible();
 	const router = useRouter()
     const params = useParams<{ year: string; }>()
 
-	const config = require(`../../../_db/${process.env.NEXT_PUBLIC_SITE_KEY}/config.json`);
 	
 	const t = useTranslations('All');
 	
@@ -28,17 +18,7 @@ const YearSelector: FunctionComponent = ({}) => {
 		return (<></>);
 	}
 	
-	// Picker Items
-	const yearItems: React.ReactElement[] = [];
-	let currentValue = params.year ?? process.env.NEXT_PUBLIC_CURRENT_YEAR;
-		
-	config.availableYears.forEach(function (year: number, index: number) {
-		yearItems.push(
-			<option value={year} key={year}>
-				{year}
-			</option>
-		);
-	});
+	const currentValue = params.year ?? config.calendarOutputYear;
 
 	const onChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
 		
@@ -69,7 +49,9 @@ const YearSelector: FunctionComponent = ({}) => {
 				border-gray-300 focus:outline-none focus:ring-indigo-500
 				focus:border-indigo-500 sm:text-sm rounded-md"
 			>
-				{yearItems}
+				{config.availableYears.map(year => (
+					<option value={year} key={year}>{year}</option>
+				))}
 			</select>
 		</div>
 	);

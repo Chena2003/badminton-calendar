@@ -1,11 +1,8 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
-import Layout from 'components/Layout/Layout';
-import Card from 'components/Card/Card';
-import OptionsBar from 'components/OptionsBar/OptionsBar';
-import Races from 'components/Races/Races';
-import { calendarConfig as config, loadCalendarYear } from '../../../../utils/calendar-data';
+import Schedule from 'components/Schedule/Schedule';
+import { calendarConfig } from '../../../../utils/calendar-data';
 
 export interface Props {
   params: Promise<{ year: string; locale: string }>;
@@ -13,10 +10,10 @@ export interface Props {
 
 export async function generateMetadata({
   params,
-}: Omit<Props, 'children'>): Promise<Metadata> {
-  const year = (await params).year;
+}: Props): Promise<Metadata> {
+  const { year, locale } = await params;
 
-  const t = await getTranslations('All');
+  const t = await getTranslations({ locale, namespace: 'All' });
 
   return {
     title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, { year: year }),
@@ -40,34 +37,9 @@ export default async function Year({ params }: Props) {
 
   setRequestLocale(locale);
 
-
-  if (!/^\d{4}$/.test(year) || !config.availableYears.includes(Number(year))) {
+  if (!/^\d{4}$/.test(year) || !calendarConfig.availableYears.includes(Number(year))) {
     notFound();
   }
 
-  const data = await loadCalendarYear(Number(year));
-
-  if (data.races) {
-    return (
-      <Layout year={parseInt(year)} config={config} showCTABar={true}>
-        <OptionsBar pickerShowing={false} />
-        <Races year={parseInt(year)} races={data.races} config={config} />
-      </Layout>
-    );
-  } else {
-    return (
-      <Layout year={parseInt(year)} config={config} showCTABar={false}>
-        <h3 className="text-xl mb-4">
-          Oops, unfortunately we dont go back that far yet.
-        </h3>
-        <Card>
-          <p>
-            Want to add more historical tournament data? Contribute
-            previous seasons via our{' '}
-            <a href="https://github.com/chena/badminton-calendar">GitHub repository</a>.
-          </p>
-        </Card>
-      </Layout>
-    );
-  }
+  return <Schedule year={Number(year)} />;
 }
