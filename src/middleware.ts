@@ -14,6 +14,7 @@ const intlMiddleware = createMiddleware({
   localePrefix: 'as-needed',
   // HTML and sitemap hreflang links use the configured public domain.
   alternateLinks: false,
+  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
   localeDetection: true
 });
 
