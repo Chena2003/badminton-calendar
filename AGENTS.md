@@ -33,9 +33,6 @@ node build/generate-icons.js # Generate icons from logo.png
 npx eslint src/         # Run linter on src directory
 npx eslint --fix src/   # Auto-fix linting issues
 
-# Calendar generation (CI/CD)
-node build/generate-calendars.js badminton  # Generate ICS calendar files
-
 # Deployment
 # Deploy to EdgeOne Pages (fullstack Next.js project)
 # Project name configured in .env.local as EDGEONE_PAGES_PROJECT_NAME
@@ -207,7 +204,6 @@ badminton-calendar/
 │   └── zh-HK/localization.json
 ├── public/                       # Static assets (copied from _public/)
 ├── build/                        # Build & CI scripts
-│   ├── generate-calendars.js    # ICS calendar file generator
 │   ├── generate-icons.js        # Icon generator from logo.png
 │   └── public-assets.js         # Copy _public/ assets to public/
 ├── src/
@@ -385,7 +381,7 @@ npm run build
 
 ### Legacy calendar subscriptions
 
-Vercel builds the legacy English and Chinese ICS feeds into `public/download/`. The `files-badminton` Worker forwards requests from its old hostname to Vercel. Data releases need no Cloudflare deployment. If the forwarding code changes, deploy it with `npx wrangler deploy --config wrangler.ics.jsonc`.
+Vercel rewrites legacy English and Chinese /download/ URLs to the dynamic calendar API. The `files-badminton` Worker forwards requests from its old hostname to Vercel. Data releases need no Cloudflare deployment. If the forwarding code changes, deploy it with `npx wrangler deploy --config wrangler.ics.jsonc`.
 
 ### Post-Deployment
 
@@ -397,4 +393,4 @@ Vercel builds the legacy English and Chinese ICS feeds into `public/download/`. 
 
 ## 2027 source and rollover
 
-Read `docs/2027-upgrade.md` before changing 2027 data. The current dataset is a versioned BWF World Tour PDF snapshot, not the full live BWF calendar. Preserve source provenance and unpublished rounds/times. `calendarOutputYear`, `availableYears`, and `subscriptionYears` in config.json control pages and subscriptions. Run `npm run validate:2027`, `npm test`, static calendar generation and `npm run build` after changes.
+Read `docs/2027-upgrade.md` before changing 2027 data. The current dataset is a versioned BWF World Tour PDF snapshot, not the full live BWF calendar. Preserve source provenance and unpublished rounds/times. `calendarOutputYear`, `availableYears`, and `subscriptionYears` in config.json control pages and subscriptions. Run `npm run validate:2027`, `npm test`, legacy subscription checks and `npm run build` after changes.

@@ -46,11 +46,7 @@ The codebase supports multiple sports. The active sport is defined by `NEXT_PUBL
 *   **`locales/`**: Internationalization files (`zh` is default).
 
 ### Calendar Generation
-1.  **Static Generator** (`build/generate-calendars.js`):
-    *   Run manually or during build to create static ICS files.
-    *   Command: `node build/generate-calendars.js badminton`
-2.  **Dynamic API** (`src/app/api/badminton-calendar/route.ts`):
-    *   Handles requests with query parameters (e.g., `?lc=1000&a=30`) to serve custom calendars.
+The Vercel calendar API serves customized subscriptions and the legacy English and Chinese /download/ addresses. Legacy responses preserve their historical UIDs, alarms and conditional refresh behavior.
 
 ### Source Code (`src/`)
 *   **`app/[locale]/`**: App Router pages.

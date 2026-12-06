@@ -42,10 +42,6 @@ jspm_packages
 
 .DS_Store
 
-# ICS Files Generated at Build Time
-/public/download/*.ics
-/public/download/*/*.ics
-
 .idea
 .idea/*
 /.env.local

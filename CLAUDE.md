@@ -16,7 +16,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npx eslint src/` — lint source files; there is no npm lint script.
 - `npx eslint --fix src/` — auto-fix lint issues.
 - `npx tsc --noEmit` — type-check without emitting files.
-- `node build/generate-calendars.js badminton` — generate static ICS files for the badminton site.
 - `node build/generate-icons.js` — generate app icons from the root `logo.png`.
 
 Common local environment values:
@@ -32,9 +31,9 @@ Vercel currently has `NEXT_PUBLIC_SITE_KEY` and `NEXT_PUBLIC_CURRENT_YEAR` confi
 
 ## Architecture overview
 
-This is a Next.js 15 App Router application with React 19. It renders a multilingual badminton tournament calendar, stores tournament data as JSON, and can generate ICS calendar downloads both dynamically through an API route and statically through build scripts.
+This is a Next.js 15 App Router application with React 19. It renders a multilingual badminton tournament calendar, stores tournament data as JSON, and can generate ICS calendar downloads through dynamic API routes.
 
-The app is site-key driven. `NEXT_PUBLIC_SITE_KEY` selects the data and asset folder, currently `badminton`; `NEXT_PUBLIC_CURRENT_YEAR` selects the year rendered on the main schedule page. Tournament and site configuration live under `_db/badminton/`, while `_db/sites.json` is used by scripts that can operate across sites.
+The app is site-key driven. `NEXT_PUBLIC_SITE_KEY` selects the data and asset folder, currently `badminton`; `NEXT_PUBLIC_CURRENT_YEAR` selects the year rendered on the main schedule page. Tournament and site configuration live under `_db/badminton/`.
 
 Internationalized routes are under `src/app/[locale]/`. `src/middleware.ts` handles browser-language redirects and `next-intl` routing for `en`, `zh`, and `zh-HK`; `src/i18n.ts` loads messages from `locales/{locale}/localization.json`. Note that `src/i18nConfig.js` and `src/middleware.ts` currently disagree on the default locale (`zh` vs `en`), so verify intended behavior before changing locale routing.
 
@@ -47,7 +46,7 @@ Collapsed past races default to hidden for new visitors. Keep the `UserContext` 
 Calendar generation has two paths:
 
 - `src/app/api/badminton-calendar/route.ts` dynamically returns an ICS file from query parameters (`o`, `lc`, `c`, `f`, `y`, `g`, `m`, `sg`, `ss`, `sf`, `a`, `lang`). It reads `_db/badminton/config.json`, the configured output year, and the selected locale file.
-- `build/generate-calendars.js` creates the legacy `/download/` feeds during the Vercel build. Preserve their event UIDs, language paths and alarm settings. New subscriptions use the calendar API.
+- The dynamic calendar API serves both legacy /download/ addresses and modern subscriptions. The legacy route preserves historical event UIDs, language paths and alarm settings.
 
 Build utilities are in `build/`: `public-assets.js` copies files from `_public/$NEXT_PUBLIC_SITE_KEY`; `generate-icons.js` derives icon files from `logo.png`.
 
