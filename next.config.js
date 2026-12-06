@@ -35,13 +35,6 @@ module.exports = () => {
       async rewrites() {
         return [{ source: '/download/:feed+', destination: '/api/badminton-calendar/legacy/:feed+' }];
       },
-      redirects: async function redirects() {
-        return process.env.WORKERS_CI === '1' ? [{
-          source: '/download/:file*',
-          destination: 'https://badmintoncalendar.vercel.app/download/:file*',
-          permanent: true,
-        }] : [];
-      },
     }),
   );
 };
