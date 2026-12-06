@@ -1,6 +1,7 @@
 "use client"
 
 import config from "../../../_db/badminton/config.json";
+import { getDefaultDisplayYear } from "../../utils/calendar-data";
 import {useTranslations} from 'next-intl';
 import { useRouter, useParams} from 'next/navigation'
 import {usePlausible} from "next-plausible";
@@ -18,7 +19,8 @@ const YearSelector = () => {
 		return (<></>);
 	}
 	
-	const currentValue = params.year ?? config.calendarOutputYear;
+	const defaultYear = getDefaultDisplayYear();
+	const currentValue = params.year ?? defaultYear;
 
 	const onChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
 		
@@ -28,7 +30,7 @@ const YearSelector = () => {
 			}
 		});
 		
-		if(event.target.value == process.env.NEXT_PUBLIC_CURRENT_YEAR){
+		if(Number(event.target.value) === defaultYear){
 			router.push('/');
 		} else {
 			router.push(`/year/${event.target.value}`);
@@ -45,7 +47,7 @@ const YearSelector = () => {
 				name="year"
 				onChange={onChange}
 				value={currentValue}
-				className="text-gray-900 pl-2 pr-8 py-0 text-base
+				className="bg-white text-gray-900 pl-3 pr-8 py-1 text-base
 				border-gray-300 focus:outline-none focus:ring-indigo-500
 				focus:border-indigo-500 sm:text-sm rounded-md"
 			>

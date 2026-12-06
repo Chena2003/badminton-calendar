@@ -169,8 +169,7 @@ const OptionsBar: FunctionComponent = () => {
 									className="form-tick mr-3 bg-white appearance-none checked:bg-light-green checked:border-transparent w-6 h-6 rounded-md border inline-block align-middle"
 									name="previousRaces"
 									id="previousRaces"
-									defaultValue={collapsePastRaces ? 'on': 'off'}
-									defaultChecked={collapsePastRaces}
+									checked={collapsePastRaces}
 									onChange={async event => {
 										updateCollapsePastRaces(event.target.checked)
 									}}

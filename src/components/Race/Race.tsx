@@ -10,6 +10,7 @@ import React, { useState } from 'react';
 import { useUserContext } from '../../components/UserContext';
 import RaceModel from '../../models/RaceModel';
 import CanceledBadge from '../Badges/CanceledBadge';
+import EventLevelBadge from '../Badges/EventLevelBadge';
 import MajorEventBadge from '../Badges/MajorEventBadge';
 import NextBadge from '../Badges/NextBadge';
 import TBCBadge from '../Badges/TBCBadge';
@@ -116,25 +117,44 @@ const Race = ({
           </div>
         </td>
         <th
-          className={`flex p-4 flex justify-between lg:pr-8`}
+          className="p-4 lg:pr-8 text-left font-normal"
           id={`${item.slug}-header`}
         >
-          <div className={`${titleRowClasses(race)}`}>
-            <div className={titleRowTextClasses(race)}>
-              {raceTitle}
-              {raceLocation && (
-                <span className="ml-2 font-normal text-muted text-sm">
-                  - {raceLocation}
-                </span>
-              )}
+          <div className="flex flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
+            <div className={`${titleRowClasses(race)} min-w-0 flex-1`}>
+              <div className={titleRowTextClasses(race)}>
+                {raceTitle}
+                {raceLocation && (
+                  <span className="ml-2 font-normal text-muted text-sm">
+                    - {raceLocation}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {isNextRace && !item.tbc && !item.canceled && (
+              <div className="md:shrink-0 md:px-2">
+                <NextBadge />
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-1.5 md:grid md:shrink-0 md:grid-cols-[6.25rem_6.25rem] md:items-center md:gap-2">
+              <span className="empty:hidden md:empty:block md:w-full">
+                {!item.canceled && (
+                  <EventLevelBadge type={item.type} category={item.category} />
+                )}
+              </span>
+              <span className="empty:hidden md:empty:block md:w-full">
+                {item.canceled ? (
+                  <CanceledBadge />
+                ) : item.isMajor ? (
+                  <MajorEventBadge />
+                ) : item.tbc ? (
+                  <TBCBadge />
+                ) : null}
+              </span>
             </div>
           </div>
-          {isNextRace && !item.tbc && !item.canceled && <NextBadge />}
-          {item.isMajor && !item.canceled && <MajorEventBadge />}
-
-          {(item.tbc || item.locationTbc) && <TBCBadge />}
-
-          {item.canceled && <CanceledBadge />}
         </th>
         {!hasMultipleFeaturedEvents ? (
           <>
@@ -166,7 +186,7 @@ const Race = ({
             </td>
           </>
         ) : (
-          <td className={`${titleRowClasses(race)}`}>
+          <td className={`${titleRowClasses(race)} whitespace-nowrap`}>
             <div className="text-right pr-2 md:pr-4">
               <span className={titleRowTextClasses(race)}>
                 {item.sessions &&

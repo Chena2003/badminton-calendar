@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { useUserContext } from 'components/UserContext';
 import dayjs from 'dayjs';
 import { sessionEnd } from '../../utils/calendar-date';
@@ -14,10 +15,29 @@ export interface Props {
   config: any;
 }
 
+const filterTags = [
+  { key: 'all', labelKey: 'categories.all' },
+  { key: 'major', labelKey: 'badges.major' },
+  { key: '1000', labelKey: 'categories.1000' },
+  { key: '750', labelKey: 'categories.750' },
+  { key: '500', labelKey: 'categories.500' },
+  { key: 'championship', labelKey: 'eventTypes.championship' },
+] as const;
+
+type FilterKey = (typeof filterTags)[number]['key'];
+
+function matchesFilter(item: RaceModel, filter: FilterKey): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'major') return Boolean(item.isMajor);
+  if (filter === 'championship') return item.type === 'championship';
+  return item.type === 'open' && item.category === filter;
+}
+
 const Races = ({ year, races, config, timezone }: Props) => {
   const currentTime = new Date();
   const t = useTranslations('All');
   const title = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`);
+  const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
 
   const { collapsePastRaces } = useUserContext();
 
@@ -38,11 +58,34 @@ const Races = ({ year, races, config, timezone }: Props) => {
   }, 0);
 
   const shouldCollapsePastRaces =
-    racesOccured > 1 && racesOccured < races.length && collapsePastRaces;
+    racesOccured > 0 && racesOccured < races.length && collapsePastRaces;
+
+  const filteredRaces = races.filter((item) =>
+    matchesFilter(item, activeFilter),
+  );
 
   return (
     <div>
-      {year === 2027 && <p className="text-sm text-muted mb-4">{t('calendar2027Coverage')}</p>}
+      <div className="flex flex-wrap items-center gap-2 mb-4">
+        {filterTags.map(({ key, labelKey }) => {
+          const isActive = activeFilter === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => setActiveFilter(key)}
+              className={`rounded-md border px-3 py-1.5 text-sm transition-colors cursor-pointer ${
+                isActive
+                  ? 'bg-dark-green text-white border-dark-green font-semibold shadow-sm'
+                  : 'bg-card text-primary border-themed hover:border-mid-green hover:text-dark-green dark:hover:text-light-green'
+              }`}
+            >
+              {t(labelKey)}
+            </button>
+          );
+        })}
+      </div>
       <table id="events-table" className="w-full">
         {config.featuredSessions.length === 1 ? (
           <thead className="hidden">
@@ -71,7 +114,7 @@ const Races = ({ year, races, config, timezone }: Props) => {
           </thead>
         )}
 
-        {races.map((item, index) => {
+        {filteredRaces.map((item, index) => {
           const hasMultipleFeaturedEvents =
             config.featuredSessions.length !== 1;
 

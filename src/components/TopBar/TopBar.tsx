@@ -7,18 +7,19 @@ const LanguageSelector = dynamic(
   { ssr: false },
 );
 
+const YearSelector = dynamic(
+  () => import('../../components/YearSelector/YearSelector'),
+  { ssr: false },
+);
+
 function TopBar() {
   return (
-    <>
-      <div className="w-full bg-dark-green hidden md:block">
-        <div className="max-w-screen-lg mx-auto py-4 px-2 md:flex md:items-center md:justify-between">
-          <div className="flex justify-center md:order-2 gap-2">
-            <LanguageSelector />
-          </div>
-          <div className="mt-8 md:mt-0 md:order-1"></div>
-        </div>
+    <div className="w-full bg-dark-green">
+      <div className="max-w-screen-lg mx-auto py-4 px-2 flex items-center justify-center md:justify-end gap-2">
+        <YearSelector />
+        <LanguageSelector />
       </div>
-    </>
+    </div>
   );
 }
 

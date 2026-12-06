@@ -9,8 +9,9 @@ export default function Logo() {
       <Image
         src="/logo.png"
         alt="Badminton Calendar Logo"
-        width={60}
-        height={60}
+        width={80}
+        height={80}
+        className="w-16 h-16 md:w-20 md:h-20"
         priority
       />
     </div>

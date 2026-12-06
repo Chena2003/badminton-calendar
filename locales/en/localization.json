@@ -192,7 +192,6 @@
       "location": "Location",
       "alarm": "Starting soon",
       "dateOnlyNotice": "Dates only: rounds and start times have not been announced. Calendar entries are all-day; match-time alarms are not generated."
-    },
-    "calendar2027Coverage": "2027 coverage: 48 tournaments from the official BWF calendar, including the World Tour, Super 100, the Sudirman Cup, the World Championships and continental championships."
+    }
   }
 }

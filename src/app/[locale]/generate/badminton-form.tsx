@@ -210,7 +210,6 @@ export default function BadmintonForm() {
                   onChange={(e) => setForm({...form, includeUnknown: e.target.checked})} />
                 {t('form.includeUnknown')}
               </label>
-              <p className="text-sm text-muted mt-2">{t('calendar.dateOnlyNotice')}</p>
             </fieldset>
 
             <fieldset className="mb-6">

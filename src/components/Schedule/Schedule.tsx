@@ -1,9 +1,13 @@
 import Layout from 'components/Layout/Layout';
 import OptionsBar from 'components/OptionsBar/OptionsBar';
 import Races from 'components/Races/Races';
-import { calendarConfig, loadCalendarYear } from '../../utils/calendar-data';
+import {
+  calendarConfig,
+  getDefaultDisplayYear,
+  loadCalendarYear,
+} from '../../utils/calendar-data';
 
-export default async function Schedule({ year = calendarConfig.calendarOutputYear, timezone }: {
+export default async function Schedule({ year = getDefaultDisplayYear(), timezone }: {
   year?: number;
   timezone?: string;
 }) {
