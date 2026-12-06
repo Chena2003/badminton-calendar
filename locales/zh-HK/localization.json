@@ -192,6 +192,20 @@
       "location": "地點",
       "alarm": "即將開始",
       "dateOnlyNotice": "目前僅公布賽事日期，輪次及具體開賽時間待定。日曆採用全天事件，不產生比賽開賽提醒。"
+    },
+    "calendarView": {
+      "viewSwitcher": "視圖切換",
+      "list": "列表",
+      "calendar": "日曆",
+      "offSeason": "休賽",
+      "eventCount": "{count} 項賽事",
+      "emptyMonth": "本月無符合篩選的賽事",
+      "sameDayEvents": "同日 {count} 項",
+      "daysCount": "{count}天",
+      "finalDay": "決賽日",
+      "scheduleTitle": "賽事日程",
+      "close": "關閉",
+      "tbcLocation": "待定"
     }
   }
 }

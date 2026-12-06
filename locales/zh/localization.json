@@ -192,6 +192,20 @@
       "location": "地点",
       "alarm": "即将开始",
       "dateOnlyNotice": "目前仅公布赛事日期，轮次和具体开赛时间待定。日历采用全天事件，不生成比赛开赛提醒。"
+    },
+    "calendarView": {
+      "viewSwitcher": "视图切换",
+      "list": "列表",
+      "calendar": "日历",
+      "offSeason": "休赛",
+      "eventCount": "{count} 项赛事",
+      "emptyMonth": "本月无符合筛选的赛事",
+      "sameDayEvents": "同日 {count} 项",
+      "daysCount": "{count}天",
+      "finalDay": "决赛日",
+      "scheduleTitle": "赛事日程",
+      "close": "关闭",
+      "tbcLocation": "待定"
     }
   }
 }

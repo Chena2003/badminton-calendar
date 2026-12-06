@@ -192,6 +192,20 @@
       "location": "Location",
       "alarm": "Starting soon",
       "dateOnlyNotice": "Dates only: rounds and start times have not been announced. Calendar entries are all-day; match-time alarms are not generated."
+    },
+    "calendarView": {
+      "viewSwitcher": "View mode",
+      "list": "List",
+      "calendar": "Calendar",
+      "offSeason": "No events",
+      "eventCount": "{count} events",
+      "emptyMonth": "No matching events",
+      "sameDayEvents": "{count} events",
+      "daysCount": "{count}d",
+      "finalDay": "Finals",
+      "scheduleTitle": "Tournament Schedule",
+      "close": "Close",
+      "tbcLocation": "TBC"
     }
   }
 }

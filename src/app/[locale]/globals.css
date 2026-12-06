@@ -22,6 +22,15 @@
   --row-hover: #f0f0f0;
   --border-color: #d1d5db;
   --input-bg: #ffffff;
+  --cal-card-bg: rgba(255, 255, 255, 0.1);
+  --cal-card-border: rgba(26, 26, 26, 0.12);
+  --cal-card-border-hover: rgba(33, 138, 61, 0.34);
+  --cal-hairline: rgba(26, 26, 26, 0.1);
+  --cal-day-hover: rgba(0, 166, 81, 0.11);
+  --cal-item-hover: rgba(255, 255, 255, 0.48);
+  --cal-popover-bg: rgba(255, 255, 255, 0.96);
+  --cal-popover-border: rgba(0, 0, 0, 0.1);
+  --cal-shadow: 0 14px 36px rgba(0, 0, 0, 0.13), 0 2px 8px rgba(0, 0, 0, 0.06);
   --badminton-net-pattern: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2300A651' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
   --shuttlecock-pattern: url('/shuttlecock.png');
 }
@@ -35,6 +44,15 @@
   --row-hover: #222222;
   --border-color: #374151;
   --input-bg: #1f1f1f;
+  --cal-card-bg: rgba(255, 255, 255, 0.02);
+  --cal-card-border: rgba(255, 255, 255, 0.12);
+  --cal-card-border-hover: rgba(0, 198, 94, 0.38);
+  --cal-hairline: rgba(255, 255, 255, 0.1);
+  --cal-day-hover: rgba(0, 198, 94, 0.16);
+  --cal-item-hover: rgba(255, 255, 255, 0.07);
+  --cal-popover-bg: rgba(21, 21, 21, 0.96);
+  --cal-popover-border: rgba(255, 255, 255, 0.14);
+  --cal-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.45);
   --badminton-net-pattern: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
   --shuttlecock-pattern: url('/shuttlecock_white.png');
 }
