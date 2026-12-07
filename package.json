@@ -37,7 +37,7 @@
     "@tailwindcss/postcss": "^4.1.18",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "countries-and-timezones": "^3.2.3",
+    "countries-and-timezones": "^3.11.0",
     "dayjs": "^1.11.19",
     "ics": "^3.4.0",
     "ignore-loader": "^0.1.2",
