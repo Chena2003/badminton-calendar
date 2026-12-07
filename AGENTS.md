@@ -18,17 +18,15 @@ node build/generate-icons.js && npm run setPublicAssets  # Rebuild icons from _p
 
 - **Data & config**: `_db/badminton/config.json` (`calendarOutputYear`, `availableYears`, `subscriptionYears`), `_db/badminton/{2025,2026,2027}.json`, `locales/{zh,zh-HK,en}/localization.json`.
 - **Pages**: `src/app/[locale]/` (default year via `getDefaultDisplayYear()` in `src/utils/calendar-data.ts`).
-- **Dynamic ICS API**: `src/app/api/badminton-calendar/route.ts` + `src/utils/calendar-ics.ts`.
-- **Legacy ICS feeds (210 URLs)**: `next.config.js` rewrites `/download/:feed+` to `src/pages/api/badminton-calendar/legacy/[...feed].ts` + `src/utils/legacy-calendar.ts`.
-- **Deployment**: Vercel (`https://badmintoncalendar.vercel.app`) serves web + all ICS feeds. Cloudflare Worker `files-badminton` (`wrangler.ics.jsonc` -> `build/legacy-feed-forwarder.mjs`) only forwards the old Worker hostname to Vercel.
+- **Dynamic ICS API**: `src/app/api/badminton-calendar/route.ts` loads season data and serializes events with `ics`.
+- **Deployment**: Vercel serves the site and calendar API at https://badmintoncalendar.vercel.app.
 
 ## Critical Rules
 
 - **Code style**: Strict TypeScript; no `as any` or `@ts-ignore`. Client components require `'use client'`. Use Conventional Commits.
-- **Data stability**: Never reorder tournaments in existing seasons—legacy ICS UIDs encode `year`, array `index`, and session key (`http://{year}.badminton-calendar.com/#E{index}_{year}_{key}`).
+- **Data stability**: Keep published tournament slugs and session keys stable. Event UIDs use `{year}-{slug}-{dayKey}`.
 - **`isMajor` rule**: `true` only for Super 1000 (`type: "open"` + `category: "1000"`), `championship`, `finals`, and `olympics`.
 - **Calendar semantics**:
-  - Legacy `_alarm` = 30 min before; `_alarm-0` = 0 min; keep both API and legacy UIDs unchanged.
   - `dateOnly: true` events must stay all-day (`VALUE=DATE`, next-day `DTEND`) with no fabricated start times or alarms.
-  - Subscription changes must verify `zh`/`en`, rolling & fixed years, `200` + `ETag`/`304`, `HEAD`, `Last-Modified`, and `Range` requests.
+  - Verify language, rolling and fixed years, filters, reminders and event UIDs when changing subscriptions.
 - **2027 data**: Read `docs/2027-upgrade.md` before editing `_db/badminton/2027.json`. Run `npm run validate:2027`, `npm test`, `npx tsc --noEmit`, and `npm run build` after changes.

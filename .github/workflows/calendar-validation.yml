@@ -31,12 +31,12 @@ jobs:
       - run: npm run setPublicAssets
       - run: npm test
       - run: npm run build
-      - name: Check a legacy subscription through the production route
+      - name: Check a rolling subscription through the production route
         run: |
           npm start -- --port 3100 > "$RUNNER_TEMP/calendar-server.log" 2>&1 &
           trap 'kill $!' EXIT
           curl --fail --retry 12 --retry-connrefused --retry-delay 1 \
-            http://localhost:3100/download/zh/badminton-calendar_group_alarm-0.ics -o "$RUNNER_TEMP/feed.ics"
-          grep -Fq 'UID:http://2026.badminton-calendar.com/#E0_2026_day1' "$RUNNER_TEMP/feed.ics"
+            'http://localhost:3100/api/badminton-calendar?o=1&sg=1&a=30&lang=zh' -o "$RUNNER_TEMP/feed.ics"
+          grep -Fq 'UID:2026-malaysia-open-2026-day1' "$RUNNER_TEMP/feed.ics"
           grep -q '^BEGIN:VALARM' "$RUNNER_TEMP/feed.ics"
           grep -q 'DTSTART;VALUE=DATE:20270121' "$RUNNER_TEMP/feed.ics"

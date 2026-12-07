@@ -72,12 +72,11 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 ```
 badminton-calendar/
 ├── _db/                        # Data files
-│   ├── badminton/
-│   │   ├── config.json         # Site config (event types, categories, sessions)
-│   │   ├── 2025.json           # 2025 tournament data
-│   │   ├── 2026.json           # 2026 tournament data
-│   │   └── 2027.json           # Generated from the BWF calendar snapshot
-│   └── sites.json              # Multi-site config
+│   └── badminton/
+│       ├── config.json         # Site config (event types, categories, sessions)
+│       ├── 2025.json           # 2025 tournament data
+│       ├── 2026.json           # 2026 tournament data
+│       └── 2027.json           # Generated from the BWF calendar snapshot
 ├── locales/                    # i18n translation files
 │   ├── zh/                     # Simplified Chinese
 │   ├── zh-HK/                  # Traditional Chinese (HK)
@@ -158,7 +157,7 @@ npm run validate:2027
 npm test
 ```
 
-When editing another season in `_db/badminton/YYYY.json`, keep existing tournaments in order. Legacy ICS subscriptions use their array positions in event identifiers.
+Keep published tournament slugs and session keys stable. Subscribers identify events by `{year}-{slug}-{dayKey}`.
 
 ## Theme Customization
 
@@ -182,7 +181,19 @@ Themes are defined via CSS variables in `src/app/[locale]/globals.css`:
 
 ## Deployment
 
-Vercel runs `npm run build` and serves the site, the calendar API and legacy `/download/*.ics` subscriptions. The `files-badminton` Cloudflare Worker forwards subscriptions from the old hostname to Vercel.
+Vercel builds and serves the Next.js application from GitHub. Calendar clients subscribe to `/api/badminton-calendar`. The same endpoint exports a single season with `year=YYYY`.
+
+```mermaid
+flowchart LR
+    Repo["GitHub · code and season data"] --> CI["GitHub Actions · validate data, test and build"]
+    Repo --> App["Vercel · Next.js App Router"]
+    Browser -->|HTTPS| App
+    Calendar["Calendar client"] -->|HTTPS| App
+    App --> Site["Website"]
+    App --> API["Dynamic ICS API"]
+    Site --> Data["Bundled season data"]
+    API --> Data
+```
 
 ## Testing
 
