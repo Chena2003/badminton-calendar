@@ -69,7 +69,6 @@
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
     "vitest": "^4.0.18",
-    "webpack": "^5.105.0",
-    "wrangler": "4.148.0"
+    "webpack": "^5.105.0"
   }
 }

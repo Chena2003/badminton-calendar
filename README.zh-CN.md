@@ -27,11 +27,9 @@
 | 入口 | 数据如何到达用户 |
 | --- | --- |
 | 首页、年份页、时区页 | Next.js 服务端读取赛季数据，共用赛程表。浏览器处理赛事展开、显示格式和用户偏好。 |
-| 新订阅 `/api/badminton-calendar` | Vercel 按 URL 中的赛事、轮次、语言和提醒参数生成 ICS。 |
-| 旧订阅 `/download/*.ics`、`/download/zh/*.ics` | Vercel 将旧地址内部改写到动态日历 API，按原规则返回事件 UID、提醒和缓存校验信息。 |
-| 旧 `files-badminton` Worker 域名 | 转发到 Vercel 的对应订阅地址，并传递条件请求，日历客户端可继续用原地址刷新。 |
+| 日历订阅 `/api/badminton-calendar` | Vercel 按 URL 中的赛事、轮次、语言和提醒参数生成 ICS。 |
 
-GitHub Actions 校验数据、测试和生产构建。Vercel 部署网站和日历 API。项目在 Cloudflare 上只保留旧域名的订阅转发 Worker。
+GitHub 管理代码和赛程数据。GitHub Actions 在 PR 中校验数据、运行测试和生产构建。Vercel 部署 Next.js 网站和动态 ICS API。
 
 ## 特性
 
@@ -138,7 +136,7 @@ npm run validate:2027
 npm test
 ```
 
-编辑其他赛季的 `_db/badminton/YYYY.json` 时保留已有赛事的顺序，旧版 ICS 订阅使用数组位置标识事件。
+已发布赛事的 slug 和比赛日键应保持稳定，日历客户端使用 `{year}-{slug}-{dayKey}` 识别事件。
 
 ## 主题定制
 

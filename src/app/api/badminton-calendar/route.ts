@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import type { EventAttributes } from 'ics';
+import { createEvents, type EventAttributes } from 'ics';
 import dayjs from 'dayjs';
-import { calendarSeasons, serializeCalendar } from '../../../utils/calendar-ics';
-import { calendarConfig } from '../../../utils/calendar-data';
+import { getSubscriptionYears } from '../../../../build/calendar-years';
+import { calendarConfig, loadCalendarYear } from '../../../utils/calendar-data';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -25,8 +25,6 @@ interface Tournament {
 }
 interface CalendarConfig {
   availableYears: number[];
-  calendarOutputYear: number;
-  subscriptionYears?: number[];
   sessionTypes: Record<string, {name: string}>;
   url: string;
 }
@@ -69,7 +67,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({error: 'Unsupported year'}, {status: 400});
     }
     // No year means a rolling subscription; explicit year means a fixed-year export.
-    const seasons = await calendarSeasons(requestedYear === null ? undefined : [Number(requestedYear)]);
+    const years = requestedYear === null ? getSubscriptionYears(calendarConfig) : [Number(requestedYear)];
     const i18n = (await import(`../../../../locales/${language}/localization.json`)).default;
     const strings = i18n.All;
     const events: EventAttributes[] = [];
@@ -80,7 +78,8 @@ export async function GET(request: NextRequest) {
       unknown: filters.includeUnknown,
     };
 
-    for (const { year, races } of seasons) {
+    for (const year of years) {
+      const { races } = await loadCalendarYear(year);
       for (const race of races as Tournament[]) {
         const typeMatch =
           (race.type === 'open' && filters.includeOpen) ||
@@ -114,7 +113,6 @@ export async function GET(request: NextRequest) {
               (race.dateOnly ? '\n' + strings.calendar.dateOnlyNotice : ''),
             location,
             url: 'https://' + config.url + '/year/' + year + '#' + race.slug,
-            // Keep the exact old API UID for every existing season.
             uid: year + '-' + race.slug + '-' + dayKey,
             productId: config.url,
             status: race.canceled ? 'CANCELLED' : race.tbc ? 'TENTATIVE' : 'CONFIRMED',
@@ -131,7 +129,8 @@ export async function GET(request: NextRequest) {
         }
       }
     }
-    const value = serializeCalendar(events);
+    const { error, value } = createEvents(events);
+    if (error || !value) throw new Error(error?.message || 'Empty calendar output');
     return new NextResponse(value, {
       status: 200,
       headers: {

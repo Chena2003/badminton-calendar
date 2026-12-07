@@ -18,7 +18,6 @@ module.exports = () => {
   return withNextIntl(
     withPWA({
       env: {
-        CALENDAR_BUILD_TIME: new Date().toISOString(),
         NEXT_PUBLIC_SITE_KEY: calendarConfig.siteKey,
         NEXT_PUBLIC_CURRENT_YEAR: String(calendarConfig.calendarOutputYear),
       },
@@ -31,9 +30,6 @@ module.exports = () => {
           loader: 'ignore-loader',
         });
         return cfg;
-      },
-      async rewrites() {
-        return [{ source: '/download/:feed+', destination: '/api/badminton-calendar/legacy/:feed+' }];
       },
     }),
   );
