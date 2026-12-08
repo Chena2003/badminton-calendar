@@ -99,6 +99,8 @@ npm run test:watch # 监听模式运行测试
 
 访问 [http://localhost:3000](http://localhost:3000) 查看应用。
 
+仅需本机访问时，运行 `npm run dev -- --hostname localhost`。绑定到 `127.0.0.1` 时，Next.js 会把中间件使用的主机名规范化为 `localhost`，可能导致多语言页面循环重写。
+
 ## 日历 API
 
 生成自定义日历：

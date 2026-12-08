@@ -67,6 +67,8 @@ npm run test:watch # Run tests in watch mode
 
 Open [http://localhost:3000](http://localhost:3000) to view the app.
 
+For local-only access, run `npm run dev -- --hostname localhost`. Binding to `127.0.0.1` can cause a rewrite loop on localized pages because Next.js normalizes the middleware hostname to `localhost`.
+
 ## Project Structure
 
 ```
