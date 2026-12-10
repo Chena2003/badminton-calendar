@@ -44,6 +44,28 @@
         "title": "Badminton Schedule Calendar {year}"
       }
     },
+    "share": {
+      "season": {
+        "title": "{year} Badminton Season Schedule",
+        "description": "Browse the {year} badminton season by month, with tournament dates, locations and rounds."
+      },
+      "subscribe": {
+        "title": "Subscribe to the Badminton Calendar",
+        "description": "Filter tournaments by level and round, then subscribe in Apple Calendar or Google Calendar, or download an ICS file."
+      },
+      "years": {
+        "title": "Badminton Schedules by Season",
+        "description": "Choose a season to see its badminton tournament dates and locations."
+      },
+      "timezones": {
+        "title": "Badminton Schedules by Time Zone",
+        "description": "Choose a city or time zone to see tournament times in that zone."
+      },
+      "timezone": {
+        "title": "Badminton Schedule for {timezone}",
+        "description": "View badminton tournament dates and start times in the {timezone} time zone."
+      }
+    },
     "races": {
       "malaysia-open": "Malaysia Open",
       "india-open": "India Open",

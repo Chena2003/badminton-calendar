@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
   return {
-    ...await pageMetadata(locale, '/years'),
+    ...await pageMetadata(locale, '/years', 'share.years'),
     title: `Years - ${t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`)}`,
     description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
       year: currentYear,

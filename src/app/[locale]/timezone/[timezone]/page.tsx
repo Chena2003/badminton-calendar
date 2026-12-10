@@ -19,7 +19,7 @@ function getTimezonePage(param: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { timezone, locale } = await params;
-  const { slug } = getTimezonePage(timezone);
+  const { slug, name } = getTimezonePage(timezone);
 
   const t = await getTranslations({ locale, namespace: 'All' });
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
       year: currentYear,
     }),
-    ...await pageMetadata(locale, `/timezone/${slug}`),
+    ...await pageMetadata(locale, `/timezone/${slug}`, 'share.timezone', { timezone: name }),
   };
 }
 

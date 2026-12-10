@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
   return {
-    ...await pageMetadata(locale, '/generate'),
+    ...await pageMetadata(locale, '/generate', 'share.subscribe'),
     title: `${t('form.title')} - ${t('badminton.title')} ${currentYear}`,
     description: t('badminton.seo.description', {
       year: currentYear,

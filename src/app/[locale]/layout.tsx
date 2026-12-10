@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
       year: currentYear,
     }),
-    ...await pageMetadata(locale),
+    ...await pageMetadata(locale, '', 'badminton.seo', { year: currentYear }),
     manifest: '/site.webmanifest',
     icons: {
       icon: '/favicon.ico',

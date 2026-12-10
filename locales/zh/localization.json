@@ -44,6 +44,28 @@
         "title": "羽毛球赛程日历 {year}"
       }
     },
+    "share": {
+      "season": {
+        "title": "{year} 赛季羽毛球赛程",
+        "description": "查看 {year} 赛季羽毛球赛事的日期、举办地和轮次，按月份浏览全年赛程。"
+      },
+      "subscribe": {
+        "title": "订阅羽毛球赛程日历",
+        "description": "按赛事级别和轮次筛选比赛，订阅到 Apple 日历或 Google 日历，也可下载 ICS 文件。"
+      },
+      "years": {
+        "title": "按年份查看羽毛球赛程",
+        "description": "选择赛季，查看该年的羽毛球赛事日期和举办地。"
+      },
+      "timezones": {
+        "title": "按时区查看羽毛球赛程",
+        "description": "选择城市或时区，查看换算后的比赛时间。"
+      },
+      "timezone": {
+        "title": "{timezone} 时区的羽毛球赛程",
+        "description": "按 {timezone} 时区查看羽毛球赛事的日期和开赛时间。"
+      }
+    },
     "races": {
       "malaysia-open": "马来西亚公开赛",
       "india-open": "印度公开赛",

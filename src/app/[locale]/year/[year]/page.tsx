@@ -17,7 +17,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'All' });
 
   return {
-    ...await pageMetadata(locale, `/year/${year}`),
+    ...await pageMetadata(locale, `/year/${year}`, 'share.season', { year }),
     title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, { year: year }),
     description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
       year: year,

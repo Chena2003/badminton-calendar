@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
       year: currentYear,
     }),
-    ...await pageMetadata(locale, '/timezones'),
+    ...await pageMetadata(locale, '/timezones', 'share.timezones'),
   };
 }
 
