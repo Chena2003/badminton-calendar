@@ -4,7 +4,7 @@
 [![Node.js 22.x](https://img.shields.io/badge/Node.js-22.x-43853d)](package.json)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[View the calendar](https://badmintoncalendar.vercel.app/) · [中文文档](README.zh-CN.md)
+[View the calendar](https://badminton-calendar.com/) · [中文文档](README.zh-CN.md)
 
 A badminton tournament calendar built with Next.js 15, featuring multi-language support, timezone conversion, calendar export, dark mode, and PWA capabilities.
 

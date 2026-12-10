@@ -6,7 +6,7 @@
 
 一个基于 Next.js 15 的羽毛球赛事日历生成器，支持多语言、自定义筛选、日历导出和 PWA 功能。
 
-[查看赛程](https://badmintoncalendar.vercel.app/zh) · [English](README.md)
+[查看赛程](https://badminton-calendar.com/zh) · [English](README.md)
 
 ![Badminton Calendar](_public/badminton/android-chrome-192x192.png)
 

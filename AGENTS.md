@@ -19,7 +19,7 @@ node build/generate-icons.js && npm run setPublicAssets  # Rebuild icons from _p
 - **Data & config**: `_db/badminton/config.json` (`calendarOutputYear`, `availableYears`, `subscriptionYears`), `_db/badminton/{2025,2026,2027}.json`, `locales/{zh,zh-HK,en}/localization.json`.
 - **Pages**: `src/app/[locale]/` (default year via `getDefaultDisplayYear()` in `src/utils/calendar-data.ts`).
 - **Dynamic ICS API**: `src/app/api/badminton-calendar/route.ts` loads season data and serializes events with `ics`.
-- **Deployment**: Vercel serves the site and calendar API at https://badmintoncalendar.vercel.app.
+- **Deployment**: Vercel serves the site and calendar API at https://badminton-calendar.com.
 
 ## Critical Rules
 
