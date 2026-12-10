@@ -1,5 +1,5 @@
 import { calendarConfig } from '../../../utils/calendar-data';
-import { pageAlternates } from '../../../utils/page-alternates';
+import { pageMetadata } from '../../../utils/page-metadata';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
 import Card from 'components/Card/Card';
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
   return {
-    alternates: pageAlternates(locale, '/years'),
+    ...await pageMetadata(locale, '/years'),
     title: `Years - ${t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`)}`,
     description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
       year: currentYear,

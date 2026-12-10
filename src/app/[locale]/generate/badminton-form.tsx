@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { calendarConfig } from '../../../utils/calendar-data';
 import Card from 'components/Card/Card';
 import { usePlausible } from 'next-plausible';
 import { useLocale, useTranslations } from 'next-intl';
@@ -50,11 +51,11 @@ export default function BadmintonForm() {
     params.set('lang', locale);
     params.set('su', form.includeUnknown ? '1' : '0');
 
-    const baseURL = '/api/badminton-calendar';
+    const feed = `${calendarConfig.url}/api/badminton-calendar?${params}`;
 
     setUrls({
-      webcalURL: `webcal://${window.location.host}${baseURL}?${params.toString()}`,
-      downloadURL: `${baseURL}?${params.toString()}`,
+      webcalURL: `webcal://${feed}`,
+      downloadURL: `https://${feed}`,
     });
 
     setForm({ ...form, submitted: true });

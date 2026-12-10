@@ -1,4 +1,4 @@
-import { pageAlternates } from '../../utils/page-alternates';
+import { pageMetadata } from '../../utils/page-metadata';
 import { notFound } from 'next/navigation';
 import './globals.css';
 import { Metadata } from 'next';
@@ -28,15 +28,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'All' });
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
-  let ogDescription = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
-    year: currentYear,
-  });
-
-  // Truncate if it exceeds 65 characters
-  if (ogDescription.length > 65) {
-    ogDescription = `${ogDescription.slice(0, 62)}...`;
-  }
-
   return {
     title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {
       year: currentYear,
@@ -47,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
       year: currentYear,
     }),
-    alternates: pageAlternates(locale || 'en'),
+    ...await pageMetadata(locale),
     manifest: '/site.webmanifest',
     icons: {
       icon: '/favicon.ico',
@@ -58,18 +49,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       creator: '@badmintoncal',
       images: [`https://${config.url}/share.png`],
-    },
-    openGraph: {
-      title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {
-        year: currentYear,
-      }),
-      description: ogDescription,
-      url: `https://${config.url}/`,
-      siteName: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {
-        year: currentYear,
-      }),
-      images: [`https://${config.url}/share.png`],
-      type: 'website',
     },
     appleWebApp: {
       title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {

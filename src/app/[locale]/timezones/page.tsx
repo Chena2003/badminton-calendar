@@ -4,7 +4,7 @@ import Layout from 'components/Layout/Layout';
 import Card from 'components/Card/Card';
 import Link from 'next/link';
 import { timezonePages } from '../../../utils/timezone-pages';
-import { pageAlternates } from '../../../utils/page-alternates';
+import { pageMetadata } from '../../../utils/page-metadata';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
       year: currentYear,
     }),
-    alternates: pageAlternates(locale || 'en', '/timezones'),
+    ...await pageMetadata(locale, '/timezones'),
   };
 }
 

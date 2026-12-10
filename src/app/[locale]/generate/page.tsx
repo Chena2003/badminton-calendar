@@ -1,4 +1,4 @@
-import { pageAlternates } from '../../../utils/page-alternates';
+import { pageMetadata } from '../../../utils/page-metadata';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
 import BadmintonForm from './badminton-form';
@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
   return {
-    alternates: pageAlternates(locale, '/generate'),
+    ...await pageMetadata(locale, '/generate'),
     title: `${t('form.title')} - ${t('badminton.title')} ${currentYear}`,
     description: t('badminton.seo.description', {
       year: currentYear,

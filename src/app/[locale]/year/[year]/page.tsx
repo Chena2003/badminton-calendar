@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { pageAlternates } from '../../../../utils/page-alternates';
+import { pageMetadata } from '../../../../utils/page-metadata';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import Schedule from 'components/Schedule/Schedule';
@@ -17,7 +17,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'All' });
 
   return {
-    alternates: pageAlternates(locale, `/year/${year}`),
+    ...await pageMetadata(locale, `/year/${year}`),
     title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, { year: year }),
     description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
       year: year,

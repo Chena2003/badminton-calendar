@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import Schedule from 'components/Schedule/Schedule';
 import { timezonePages } from '../../../../utils/timezone-pages';
-import { pageAlternates } from '../../../../utils/page-alternates';
+import { pageMetadata } from '../../../../utils/page-metadata';
 
 export interface Props {
   params: Promise<{ timezone: string; locale: string }>;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
       year: currentYear,
     }),
-    alternates: pageAlternates(locale, `/timezone/${slug}`),
+    ...await pageMetadata(locale, `/timezone/${slug}`),
   };
 }
 
