@@ -1,5 +1,6 @@
 import Logo from "../Logo/Logo";
-import {useTranslations} from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { localizedPath } from '../../utils/page-alternates';
 import Link from "next/link";
 import CTABar from "../CTABar/CTABar";
 
@@ -9,6 +10,7 @@ export interface HeaderProps {
 }
 
 const Header = ({ year, showCTABar }: HeaderProps) => {
+	const locale = useLocale();
 	const t = useTranslations('All');
 	const title = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`);
 	const subtitle = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.subtitle`, { year });
@@ -18,13 +20,13 @@ const Header = ({ year, showCTABar }: HeaderProps) => {
 			<header className="max-w-screen-lg mx-auto font-sans py-4 px-2">
 				<div className="flex md:justify-between">
 					<div className="flex flex-col md:flex-row justify-center items-center md:justify-between w-full md:w-auto mb-4 gap-3 md:gap-5">
-						<Link href="/" className="shrink-0" title={title}>
+						<Link href={localizedPath(locale)} className="shrink-0" title={title}>
 							<Logo />
 						</Link>
 
 						<div className="text-center md:text-left uppercase">
 							<h1 className="mb-1 tracking-wider">
-								<Link href="/" title={title} className="text-white hover:text-white font-bold text-2xl md:text-3xl leading-tight">
+								<Link href={localizedPath(locale)} title={title} className="text-white hover:text-white font-bold text-2xl md:text-3xl leading-tight">
 									{title}&nbsp;
 									{year && (
 										<span>{year}</span>
@@ -32,7 +34,7 @@ const Header = ({ year, showCTABar }: HeaderProps) => {
 								</Link>
 							</h1>
 							<h2 className="text-sm md:text-base font-normal tracking-wider">
-								<Link href="/" title={title} className="text-light-green hover:text-light-green">
+								<Link href={localizedPath(locale)} title={title} className="text-light-green hover:text-light-green">
 									{subtitle}
 								</Link>
 							</h2>

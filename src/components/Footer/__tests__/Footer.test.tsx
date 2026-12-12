@@ -38,7 +38,7 @@ describe('Footer', () => {
 
   it('renders Years and Timezones links', () => {
     renderFooter();
-    expect(screen.getByText('Years')).toBeInTheDocument();
-    expect(screen.getByText('Timezones')).toBeInTheDocument();
+    expect(screen.getByText('years.title')).toHaveAttribute('href', '/years');
+    expect(screen.getByText('timezones.title')).toHaveAttribute('href', '/timezones');
   });
 });

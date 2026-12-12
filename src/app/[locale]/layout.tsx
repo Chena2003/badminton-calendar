@@ -1,11 +1,9 @@
-import { pageMetadata } from '../../utils/page-metadata';
 import { notFound } from 'next/navigation';
 import './globals.css';
 import { Metadata } from 'next';
 import PlausibleProvider from 'next-plausible';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import Script from 'next/script';
 import { UserContextProvider } from 'components/UserContext';
 import { League_Spartan } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
@@ -24,19 +22,8 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'All' });
-  const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
 
   return {
-    title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {
-      year: currentYear,
-    }),
-    description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
-      year: currentYear,
-    }),
-    keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
-      year: currentYear,
-    }),
-    ...await pageMetadata(locale, '', 'badminton.seo', { year: currentYear }),
     manifest: '/site.webmanifest',
     icons: {
       icon: '/favicon.ico',
@@ -44,9 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       apple: '/apple-touch-icon.png',
     },
     appleWebApp: {
-      title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {
-        year: currentYear,
-      }),
+      title: t('badminton.title'),
       statusBarStyle: 'black-translucent',
       capable: true,
     },

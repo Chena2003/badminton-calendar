@@ -1,4 +1,5 @@
 import { calendarConfig } from '../../../utils/calendar-data';
+import { localizedPath } from '../../../utils/page-alternates';
 import { pageMetadata } from '../../../utils/page-metadata';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
@@ -9,19 +10,7 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'All' });
-  const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
-
-  return {
-    ...await pageMetadata(locale, '/years', 'share.years'),
-    title: `Years - ${t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`)}`,
-    description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
-      year: currentYear,
-    }),
-    keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
-      year: currentYear,
-    }),
-  };
+  return pageMetadata(locale, '/years', 'share.years');
 }
 
 export async function generateStaticParams(): Promise<{ locale: string }[]> {
@@ -41,7 +30,7 @@ export default async function Years({ params }: Props) {
       <Card>
         <ul>
           {calendarConfig.availableYears.map(year => (
-            <li key={year}><Link href={`year/${year}`}>{year}</Link></li>
+            <li key={year}><Link href={localizedPath(locale, `/year/${year}`)}>{t('share.season.title', { year: String(year) })}</Link></li>
           ))}
         </ul>
       </Card>

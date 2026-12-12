@@ -3,15 +3,17 @@
 import Link from 'next/link';
 import CalendarIcon from '../Icons/CalendarIcon';
 import ChevronRightIcon from '../Icons/ChevronRightIcon';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { localizedPath } from '../../utils/page-alternates';
 
 const CTABar = () => {
+  const locale = useLocale();
   const t = useTranslations('All');
 
   return (
     <div className="pt-4">
       <Link
-        href="/generate"
+        href={localizedPath(locale, '/generate')}
         className="bg-mid-green rounded-md shadow hover:bg-light-green hover:text-white flex justify-start content-center h-12 py-3 pl-12 relative"
       >
         {t('options.calendar')}

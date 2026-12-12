@@ -2,7 +2,8 @@
 
 import config from "../../../_db/badminton/config.json";
 import { getDefaultDisplayYear } from "../../utils/calendar-data";
-import {useTranslations} from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { localizedPath } from '../../utils/page-alternates';
 import { useRouter, useParams} from 'next/navigation'
 import {usePlausible} from "next-plausible";
 
@@ -12,6 +13,7 @@ const YearSelector = () => {
     const params = useParams<{ year: string; }>()
 
 	
+	const locale = useLocale();
 	const t = useTranslations('All');
 	
 	// If we only have 1 year then don't show the year selector
@@ -31,9 +33,9 @@ const YearSelector = () => {
 		});
 		
 		if(Number(event.target.value) === defaultYear){
-			router.push('/');
+			router.push(localizedPath(locale));
 		} else {
-			router.push(`/year/${event.target.value}`);
+			router.push(localizedPath(locale, `/year/${event.target.value}`));
 		}
 	};
 

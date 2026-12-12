@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
 import Schedule from 'components/Schedule/Schedule';
 import { timezonePages } from '../../../../utils/timezone-pages';
+import { pageAlternates } from '../../../../utils/page-alternates';
 import { pageMetadata } from '../../../../utils/page-metadata';
 
 export interface Props {
@@ -20,19 +21,10 @@ function getTimezonePage(param: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { timezone, locale } = await params;
   const { slug, name } = getTimezonePage(timezone);
-
-  const t = await getTranslations({ locale, namespace: 'All' });
-  const currentYear = process.env.NEXT_PUBLIC_CURRENT_YEAR;
-
   return {
-    title: `${slug} - ${t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`)} ${currentYear}`,
-    description: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.description`, {
-      year: currentYear,
-    }),
-    keywords: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.keywords`, {
-      year: currentYear,
-    }),
     ...await pageMetadata(locale, `/timezone/${slug}`, 'share.timezone', { timezone: name }),
+    // All published sessions are date-only, so these views show the same schedule.
+    alternates: pageAlternates(locale),
   };
 }
 

@@ -36,18 +36,20 @@
     },
     "badminton": {
       "title": "羽毛球賽程日曆",
-      "subtitle": "世界羽聯官方賽程",
+      "subtitle": "世界羽聯巡迴賽及國際羽毛球賽事",
+      "seasonLink": "{year} 年賽程",
+      "seasonSummary": "{year} 賽季共 {count} 站賽事，其中 {major} 站為重點賽事",
       "footnote": "所有時間均為當地時間,可能會有變動。",
       "seo": {
-        "description": "{year}年世界羽聯賽程日曆,包含所有公開賽、錦標賽、總決賽的完整賽程信息。",
+        "description": "查看 {year} 年世界羽聯羽毛球賽程，按賽事級別篩選比賽，查詢日期及舉辦地點。可訂閱至 Apple 日曆、Google 日曆或下載 ICS 檔案。",
         "keywords": "羽毛球,賽程,日曆,世界羽聯,BWF,{year},公開賽,世錦賽",
-        "title": "羽毛球賽程日曆 {year}"
+        "title": "羽毛球賽程日曆｜世界羽聯 BWF 賽事與日曆訂閱"
       }
     },
     "share": {
       "season": {
-        "title": "{year} 賽季羽毛球賽程",
-        "description": "查看 {year} 賽季羽毛球賽事的日期、舉辦地點及輪次，按月份瀏覽全年賽程。"
+        "title": "{year} 年羽毛球賽程",
+        "description": "按月查看 {year} 年羽毛球賽事安排，查詢超級 1000 公開賽、世錦賽及世界羽聯巡迴賽總決賽的比賽日期及舉辦城市。"
       },
       "subscribe": {
         "title": "訂閱羽毛球賽程日曆",
@@ -59,11 +61,11 @@
       },
       "timezones": {
         "title": "按時區查看羽毛球賽程",
-        "description": "選擇城市或時區，查看換算後的比賽時間。"
+        "description": "選擇羽毛球比賽的顯示時區。全日賽事保留舉辦地的比賽日期。"
       },
       "timezone": {
         "title": "{timezone} 時區的羽毛球賽程",
-        "description": "按 {timezone} 時區查看羽毛球賽事的日期及開賽時間。"
+        "description": "使用 {timezone} 時區查看羽毛球賽程。全日賽事保留舉辦地的比賽日期。"
       }
     },
     "races": {

@@ -36,18 +36,20 @@
     },
     "badminton": {
       "title": "Badminton Schedule Calendar",
-      "subtitle": "Official BWF Schedule",
+      "subtitle": "BWF World Tour and international tournaments",
+      "seasonLink": "{year} schedule",
+      "seasonSummary": "{year} season · {count} tournaments · {major} major events",
       "footnote": "All times are local and subject to change.",
       "seo": {
-        "description": "{year} BWF Tournament Calendar with complete schedule information for all Opens, Championships, and Finals.",
+        "description": "Check the {year} badminton schedule, filter BWF tournaments by level and add events to Google Calendar or Apple Calendar with an ICS subscription.",
         "keywords": "badminton,schedule,calendar,BWF,{year},open,world championships",
-        "title": "Badminton Schedule Calendar {year}"
+        "title": "BWF Badminton Calendar | Tournament Dates & ICS Subscriptions"
       }
     },
     "share": {
       "season": {
-        "title": "{year} Badminton Season Schedule",
-        "description": "Browse the {year} badminton season by month, with tournament dates, locations and rounds."
+        "title": "{year} BWF Badminton Schedule",
+        "description": "Find {year} tournament dates and host cities for the BWF World Tour, World Championships and World Tour Finals."
       },
       "subscribe": {
         "title": "Subscribe to the Badminton Calendar",
@@ -59,11 +61,11 @@
       },
       "timezones": {
         "title": "Badminton Schedules by Time Zone",
-        "description": "Choose a city or time zone to see tournament times in that zone."
+        "description": "Choose a time zone for badminton matches. All-day events keep their local tournament dates."
       },
       "timezone": {
         "title": "Badminton Schedule for {timezone}",
-        "description": "View badminton tournament dates and start times in the {timezone} time zone."
+        "description": "View the badminton calendar in {timezone}. All-day events keep their local tournament dates."
       }
     },
     "races": {

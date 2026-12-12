@@ -1,10 +1,12 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { localizedPath } from '../../utils/page-alternates';
 import GitHubIcon from '../Icons/GitHubIcon';
 import Link from 'next/link';
 
 const Footer = () => {
+  const locale = useLocale();
   const t = useTranslations('All');
 
   return (
@@ -29,9 +31,9 @@ const Footer = () => {
           </p>
 
           <p className="text-base text-gray-400 text-xsm px-2 md:px-0">
-            <Link href={`years`}>Years</Link>
+            <Link href={localizedPath(locale, '/years')}>{t('years.title')}</Link>
             {' • '}
-            <Link href={`timezones`}>Timezones</Link>
+            <Link href={localizedPath(locale, '/timezones')}>{t('timezones.title')}</Link>
           </p>
         </div>
 

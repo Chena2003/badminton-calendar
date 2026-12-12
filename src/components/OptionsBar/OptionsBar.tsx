@@ -8,10 +8,12 @@ import dayjsutc from "dayjs/plugin/utc";
 import dayjstimezone from "dayjs/plugin/timezone";
 import { getAllTimezones } from "countries-and-timezones";
 import {usePlausible} from "next-plausible";
-import {useTranslations} from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { localizedPath } from '../../utils/page-alternates';
 import ThemeToggle from "../ThemeToggle/ThemeToggle";
 
 const OptionsBar: FunctionComponent = () => {
+	const locale = useLocale();
 	const t = useTranslations('All');
 
 	const [pickerShowing, setPickerShowing] = useState(false);
@@ -125,7 +127,7 @@ const OptionsBar: FunctionComponent = () => {
 								</button>
 							</form>
 							<noscript>
-								<Link href="/timezones">
+								<Link href={localizedPath(locale, '/timezones')}>
 									{t("options.timezonePicker.pick")}
 								</Link>
 							</noscript>
