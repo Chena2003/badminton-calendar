@@ -13,16 +13,26 @@ export async function pageMetadata(
 ): Promise<Metadata> {
   const alternates = pageAlternates(locale, path);
   const t = await getTranslations({ locale, namespace: 'All' });
+  const title = t(`${copy}.title`, values);
+  let imagePath = '/share.png';
+  if (copy === 'share.season') imagePath = `/api/share/${locale}/${values.year}.png`;
+  if (copy === 'share.subscribe') imagePath = `/api/share/${locale}/subscribe.png`;
+  const image = `https://${calendarConfig.url}${imagePath}`;
 
   return {
     alternates,
     openGraph: {
       url: alternates.canonical,
-      title: t(`${copy}.title`, values),
+      title,
       siteName: t('badminton.title'),
       description: t(`${copy}.description`, values),
-      images: [`https://${calendarConfig.url}/share.png`],
+      images: [{ url: image, width: 1200, height: 630, type: 'image/png' }],
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      creator: '@badmintoncal',
+      images: [image],
     },
   };
 }

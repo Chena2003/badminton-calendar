@@ -16,8 +16,6 @@ import {
 } from 'next-intl/server';
 import i18nConfig from '../../i18nConfig.js';
 
-import { calendarConfig as config } from '../../utils/calendar-data';
-
 interface Props {
   params: Promise<{ locale: string }>;
   children: React.ReactNode;
@@ -44,11 +42,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       icon: '/favicon.ico',
       shortcut: '/favicon.ico',
       apple: '/apple-touch-icon.png',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      creator: '@badmintoncal',
-      images: [`https://${config.url}/share.png`],
     },
     appleWebApp: {
       title: t(`${process.env.NEXT_PUBLIC_SITE_KEY}.seo.title`, {
