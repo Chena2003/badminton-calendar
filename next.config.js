@@ -17,6 +17,8 @@ module.exports = () => {
 
   return withNextIntl(
     withPWA({
+      // ESLint has its own CI check and exit status.
+      eslint: { ignoreDuringBuilds: true },
       env: {
         NEXT_PUBLIC_SITE_KEY: calendarConfig.siteKey,
         NEXT_PUBLIC_CURRENT_YEAR: String(calendarConfig.calendarOutputYear),
