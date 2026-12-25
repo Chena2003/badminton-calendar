@@ -1,0 +1,380 @@
+{
+  "All": {
+    "date": "日付",
+    "time": "時間",
+    "showPreviousRaces": "終了した大会を表示",
+    "hidePreviousRaces": "終了した大会を非表示",
+    "badges": {
+      "tbc": "未定",
+      "tbc_title": "調整中",
+      "canceled": "中止",
+      "next": "次の大会",
+      "major": "主要大会"
+    },
+    "sessionTypes": {
+      "group": "予選・本戦",
+      "semifinal": "準決勝",
+      "final": "決勝",
+      "unknown": "ラウンド未発表"
+    },
+    "schedule": {
+      "day1": "1日目",
+      "day2": "2日目",
+      "day3": "3日目",
+      "day4": "4日目",
+      "day5": "5日目",
+      "day6": "6日目",
+      "day7": "7日目",
+      "day8": "8日目",
+      "day9": "9日目",
+      "day10": "10日目",
+      "group": "予選・本戦",
+      "semifinal": "準決勝",
+      "final": "決勝",
+      "day11": "11日目",
+      "day12": "12日目"
+    },
+    "badminton": {
+      "title": "バドミントン大会日程カレンダー",
+      "subtitle": "BWFワールドツアー・国際大会スケジュール",
+      "footnote": "表記の日時は現地時間です。変更される場合があります。",
+      "seo": {
+        "description": "{year}年のBWFバドミントン大会日程をグレード別に絞り込み。開催日や開催都市を確認し、AppleカレンダーやGoogleカレンダーに簡単登録できます。",
+        "keywords": "バドミントン,日程,スケジュール,カレンダー,BWF,{year},ワールドツアー,世界選手権",
+        "title": "バドミントン大会日程カレンダー｜BWFスケジュール＆カレンダー登録"
+      }
+    },
+    "share": {
+      "season": {
+        "title": "{year}年 BWFバドミントン大会日程",
+        "description": "{year}年シーズンのBWFワールドツアー、世界バドミントン選手権、ワールドツアーファイナルズの開催日・開催都市一覧。"
+      },
+      "subscribe": {
+        "title": "バドミントンカレンダーを登録",
+        "description": "大会グレードやラウンドを選んで、AppleカレンダーやGoogleカレンダーに登録、またはカレンダーファイルをダウンロードできます。"
+      },
+      "years": {
+        "title": "シーズン別バドミントン日程",
+        "description": "年を選んでバドミントン国際大会の日程と開催地を確認できます。"
+      },
+      "timezones": {
+        "title": "タイムゾーン別バドミントン日程",
+        "description": "表示タイムゾーンを選択できます。終日予定の大会は現地の開催日を維持します。"
+      },
+      "timezone": {
+        "title": "{timezone} のバドミントン日程",
+        "description": "{timezone} 基準でバドミントン日程を表示します。終日予定の大会は現地の開催日を維持します。"
+      },
+      "tournament": {
+        "title": "{name} {year} 日程・開催都市",
+        "description": "{name} {year}（{englishName}）の開催日程（{dates}）、開催都市（{location}）、日別スケジュールを確認。Apple / Googleカレンダーへの登録にも対応。"
+      },
+      "super1000": {
+        "title": "{year}年 BWF Super 1000 全{count}大会日程",
+        "description": "{year}年シーズンのBWFワールドツアー Super 1000 全{count}大会と主要国際大会の日程・開催都市まとめ。カレンダー自動同期に対応。"
+      },
+      "guide": {
+        "title": "バドミントンカレンダー登録ガイド＆FAQ",
+        "description": "BWFバドミントン日程をAppleカレンダー、Googleカレンダー、Outlookへ追加する手順とよくある質問を分かりやすく解説します。"
+      }
+    },
+    "races": {
+      "malaysia-open": "マレーシアオープン",
+      "india-open": "インドオープン",
+      "indonesia-masters": "インドネシアマスターズ",
+      "thailand-masters": "タイマスターズ",
+      "german-open": "ドイツオープン",
+      "all-england-open": "全英オープン",
+      "swiss-open": "スイスオープン",
+      "china-open": "中国オープン",
+      "singapore-open": "シンガポールオープン",
+      "malaysia-masters": "マレーシアマスターズ",
+      "thailand-open": "タイオープン",
+      "indonesia-open": "インドネシアオープン",
+      "australia-open": "オーストラリアオープン",
+      "japan-open": "ジャパンオープン",
+      "korea-open": "韓国オープン",
+      "chinese-taipei-open": "台北オープン",
+      "china-masters": "中国マスターズ",
+      "world-championships": "世界バドミントン選手権",
+      "hong-kong-open": "香港オープン",
+      "vietnam-open": "ベトナムオープン",
+      "arctic-open": "アークティックオープン",
+      "denmark-open": "デンマークオープン",
+      "french-open": "フランスオープン",
+      "hylo-open": "ハイロオープン",
+      "fuzhou-china-masters": "福州中国マスターズ",
+      "shenzhen-china-masters": "深圳中国マスターズ",
+      "korea-masters": "韓国マスターズ",
+      "world-tour-finals": "ワールドツアーファイナルズ",
+      "asian-games": "アジア競技大会",
+      "syed-modi-international": "サイエド・モディ・インターナショナル",
+      "guwahati-masters": "グワーハーティーマスターズ",
+      "odisha-masters": "オディシャマスターズ",
+      "ruichang-china-masters": "瑞昌中国マスターズ",
+      "orleans-masters": "オルレアンマスターズ",
+      "asian-championships": "アジアバドミントン選手権",
+      "european-championships": "ヨーロッパバドミントン選手権",
+      "thomas-and-uber-cup": "トマス杯・ユーバー杯",
+      "macau-open": "マカオオープン",
+      "us-open": "USオープン",
+      "canada-open": "カナダオープン",
+      "abu-dhabi-masters": "アブダビマスターズ",
+      "kumamoto-japan-masters": "熊本マスターズジャパン",
+      "kaohsiung-masters": "高雄マスターズ",
+      "philippine-open": "フィリピンオープン",
+      "china-super-100": "中国スーパー100",
+      "malaysia-super-100": "マレーシアスーパー100",
+      "indonesia-super-100-1": "インドネシアスーパー100（第1戦）",
+      "indonesia-super-100-2": "インドネシアスーパー100（第2戦）",
+      "european-mixed-team-championships": "ヨーロッパ混合団体選手権",
+      "african-mixed-team-championships": "アフリカ混合団体選手権",
+      "asian-mixed-team-championships": "アジア混合団体選手権",
+      "african-championships": "アフリカ個人選手権",
+      "pan-am-championships": "パンアメリカン個人選手権",
+      "sudirman-cup": "スディルマン杯",
+      "india-super-100-2": "インドスーパー100（第2戦）",
+      "oceania-team-championships": "オセアニア男女団体選手権",
+      "oceania-championships": "オセアニア選手権",
+      "pan-am-team-cup": "パンアメリカン男女団体杯"
+    },
+    "locations": {
+      "algiers": "アルジェ",
+      "bangkok": "バンコク",
+      "basel": "バーゼル",
+      "beijing": "北京",
+      "birmingham": "バーミンガム",
+      "changzhou": "常州",
+      "chengdu": "成都",
+      "council-bluffs": "カウンシルブラフス",
+      "dubai": "ドバイ",
+      "fuzhou": "福州",
+      "guatemala-city": "グアテマラシティ",
+      "guwahati": "グワーハーティー",
+      "hangzhou": "杭州",
+      "ho-chi-minh-city": "ホーチミン",
+      "hong-kong": "香港",
+      "horsens": "ホーセンス",
+      "huelva": "ウエルバ",
+      "iksan": "益山",
+      "jakarta": "ジャカルタ",
+      "kaohsiung": "高雄",
+      "kuala-lumpur": "クアラルンプール",
+      "kumamoto": "熊本",
+      "los-angeles": "ロサンゼルス",
+      "lucknow": "ラクナウ",
+      "macau": "マカオ",
+      "manila": "マニラ",
+      "markham": "マーカム",
+      "medan": "メダン",
+      "mississauga": "ミシサガ",
+      "mulheim": "ミュールハイム",
+      "new-delhi": "ニューデリー",
+      "ningbo": "寧波",
+      "odense": "オーデンセ",
+      "odisha": "オディシャ",
+      "orleans": "オルレアン",
+      "paris": "パリ",
+      "pekanbaru": "プカンバル",
+      "qingdao": "青島",
+      "ruichang": "瑞昌",
+      "saarbrucken": "ザールブリュッケン",
+      "seoul": "ソウル",
+      "shenzhen": "深圳",
+      "singapore": "シンガポール",
+      "suwon": "水原",
+      "sydney": "シドニー",
+      "taipei": "台北",
+      "tallinn": "タリン",
+      "tokyo": "東京",
+      "vantaa": "ヴァンター"
+    },
+    "eventTypes": {
+      "open": "オープン",
+      "championship": "選手権",
+      "finals": "ファイナルズ",
+      "olympics": "五輪",
+      "asiangames": "アジア大会"
+    },
+    "categories": {
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
+      "series": "ツアー",
+      "all": "すべて"
+    },
+    "filters": {
+      "all": "すべて",
+      "major": "主要大会",
+      "championship": "選手権",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
+    },
+    "options": {
+      "calendar": "カレンダーアプリに大会日程を追加",
+      "timezonePicker": {
+        "showing": "現在の表示タイムゾーン",
+        "pick": "タイムゾーンを選択",
+        "detect": "自動検出"
+      },
+      "formatPicker": {
+        "title": "時刻表記",
+        "12hr": "12時間制",
+        "24hr": "24時間制"
+      },
+      "button": "完了"
+    },
+    "yearSelector": "年",
+    "years": {
+      "title": "シーズン選択"
+    },
+    "timezones": {
+      "title": "タイムゾーン設定"
+    },
+    "languageSelector": "言語を選択",
+    "contribute": "言語を追加",
+    "javascript": "バドミントンカレンダーを快適にご利用いただくには JavaScript を有効にしてください。",
+    "header": {
+      "title": "バドミントン大会日程カレンダー",
+      "subtitle": "{year}年 BWFスケジュール"
+    },
+    "form": {
+      "title": "バドミントンカレンダーを作成",
+      "description": "チェックしたい大会種別とグレードを選んで、自分専用のカレンダーを作成します。",
+      "eventTypes": "含める大会種別",
+      "includeOpen": "ワールドツアー・オープン",
+      "includeChampionship": "選手権（世界選手権・大陸選手権・団体戦など）",
+      "includeFinals": "ワールドツアーファイナルズ",
+      "includeOlympics": "オリンピック",
+      "includeAsianGames": "アジア競技大会",
+      "minCategory": "最低グレード",
+      "onlyMajor": "主要大会のみ表示",
+      "onlyMajorHint": "（Super 1000、選手権、ファイナルズ、五輪、アジア大会）",
+      "sessionTypes": "含める試合日",
+      "includeGroup": "予選・本戦",
+      "includeSemifinal": "準決勝",
+      "includeFinal": "決勝",
+      "alarm": "試合前の通知",
+      "alarmMinutes": "分前",
+      "button": "カレンダーを作成",
+      "nonOptionsSelected": "少なくとも1つの大会種別を選択してください",
+      "includeUnknown": "ラウンド未発表の開催日も含める",
+      "guideHint": "初めて登録しますか？Apple / Google / Outlook 登録ガイド＆FAQを見る →"
+    },
+    "download": {
+      "title": "カレンダーを登録・保存",
+      "webcalTitle": "自動更新カレンダーを購読",
+      "webcalDescription": "購読しておくと、試合日程や開始時刻が更新された際にカレンダーへ自動で反映されます。",
+      "webcalButton": "カレンダーを購読",
+      "gcalTitle": "Googleカレンダーに追加",
+      "gcalNotificationNotice": "※ Googleカレンダーではリンクからのカスタム通知時刻は反映されません。",
+      "gcalAddToGoogleCalendar": "Googleカレンダーに追加",
+      "icsTitle": "カレンダーファイル（.ics）をダウンロード",
+      "icsDescription": "ダウンロードしたファイルは Outlook や Appleカレンダーなどに取り込めます。",
+      "icsButton": "ファイルをダウンロード"
+    },
+    "calendar": {
+      "title": "バドミントン",
+      "event": "開催予定",
+      "description": "大会",
+      "location": "開催地",
+      "alarm": "まもなく開始",
+      "cityTbc": "開催都市未定",
+      "dateOnlyNotice": "現時点では開催日のみ発表されています。ラウンドと開始時刻が確定するまでは終日予定として表示され、開始前通知は設定されません。"
+    },
+    "calendarView": {
+      "viewSwitcher": "表示切替",
+      "list": "リスト",
+      "calendar": "カレンダー",
+      "offSeason": "大会なし",
+      "eventCount": "{count}大会",
+      "emptyMonth": "該当する大会はありません",
+      "sameDayEvents": "同日{count}大会",
+      "daysCount": "{count}日間",
+      "finalDay": "決勝日",
+      "scheduleTitle": "大会スケジュール",
+      "close": "閉じる",
+      "tbcLocation": "未定"
+    },
+    "footer": {
+      "coffee": "このプロジェクトを応援する",
+      "super1000": "BWF Super 1000",
+      "guide": "登録ガイド＆FAQ"
+    },
+    "tournamentPage": {
+      "home": "ホーム",
+      "h1": "{year} {name}",
+      "statDates": "開催日",
+      "statCity": "開催都市",
+      "statLevel": "グレード",
+      "statDuration": "開催期間",
+      "daysValue": "{days}日間",
+      "cityTbc": "未定",
+      "subscribeCta": "カレンダーに登録",
+      "viewSuper1000Cta": "{year}年 Super 1000 を見る",
+      "viewSeasonCta": "{year}年日程に戻る",
+      "dailyTitle": "日別スケジュール",
+      "colDay": "日程",
+      "colDate": "日付",
+      "colStage": "ラウンド",
+      "pastEditionsTitle": "{name} 歴代開催",
+      "currentEdition": "表示中",
+      "sameMonthTitle": "{month}のその他の大会",
+      "noSameMonth": "この月に他の発表済み大会はありません。"
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "{year}年 BWF Super 1000 日程",
+      "subtitle": "{year}年 BWFワールドツアー Super 1000 全{count}大会",
+      "colIndex": "#",
+      "colTournament": "大会名",
+      "colDates": "開催日",
+      "colCity": "開催都市",
+      "colDetails": "詳細",
+      "viewDetail": "詳細 →",
+      "subscribeCta": "{year}年 Super 1000 を登録",
+      "guideCta": "登録ガイド＆FAQ",
+      "flagshipTitle": "{year}年 その他の主要大会",
+      "otherSeasonTitle": "他のシーズンを見る"
+    },
+    "guidePage": {
+      "breadcrumb": "登録ガイド＆FAQ",
+      "h1": "カレンダー登録ガイド",
+      "subtitle": "BWFバドミントン大会日程を Appleカレンダー、Googleカレンダー、Outlook に同期して最新日程を自動更新できます。",
+      "tabApple": "Appleカレンダー (iPhone / Mac)",
+      "tabGoogle": "Googleカレンダー",
+      "tabOutlook": "Outlook / その他",
+      "appleSteps": {
+        "1": "カレンダー作成ページで、フォローしたい大会グレードとラウンドを選びます。",
+        "2": "「カレンダーを作成」を押し、iPhone・iPad・Macで「カレンダーを購読」をタップして確認画面で追加します。",
+        "3": "手動で追加する場合は、購読リンクをコピーし、カレンダーアプリの「照会カレンダーを追加」に貼り付けます。"
+      },
+      "googleSteps": {
+        "1": "カレンダー作成ページで大会を選び、「カレンダーを作成」を押して購読リンクをコピーします。",
+        "2": "PCブラウザで calendar.google.com を開き、「他のカレンダー」横の「+」から「URLで追加」を選びます。",
+        "3": "リンクを貼り付けて追加すると、スマホのGoogleカレンダーアプリにも自動で同期されます。"
+      },
+      "outlookSteps": {
+        "1": "カレンダー作成ページで大会を選び、購読リンクを作成します。",
+        "2": "Outlookカレンダーで「カレンダーを追加」→「Webから購読」を選び、リンクを貼り付けて名前を付けます。",
+        "3": "一度だけ取り込みたい場合は、カレンダーファイルをダウンロードして直接開いてください。"
+      },
+      "openGeneratorCta": "カレンダーを作成する",
+      "viewSuper1000Cta": "{year}年 Super 1000 日程を見る",
+      "faqTitle": "よくある質問",
+      "faq1Q": "カレンダー購読とファイルダウンロードの違いは何ですか？",
+      "faq1A": "購読は日程変更が自動反映され、翌シーズンにもそのまま引き継がれます。ファイルダウンロードは一度きりの取り込みで、以降の変更は自動更新されません。",
+      "faq2Q": "一部の今後の大会が開始時刻なしの終日予定になっているのはなぜですか？",
+      "faq2A": "BWFは通常、大会直前になって日別のラウンド構成や開始時刻を発表します。発表までは終日予定として表示され、確定後に自動更新されます。",
+      "faq3Q": "日程が更新されたとき、予定が重複して登録されませんか？",
+      "faq3A": "重複しません。各試合日には固有の識別子が維持されるため、日付やラウンド変更時は既存の予定がそのまま更新されます。",
+      "faq4Q": "「主要大会」フィルターにはどの大会が含まれますか？",
+      "faq4A": "BWF Super 1000、世界選手権・スディルマン杯・トマス＆ユーバー杯・大陸選手権、BWFワールドツアーファイナルズ、オリンピックが含まれます。"
+    }
+  }
+}

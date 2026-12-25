@@ -5,6 +5,19 @@ import { useLocale, useTranslations } from 'next-intl';
 import dayjs from 'dayjs';
 import RaceModel from '../../models/RaceModel';
 import { sessionEnd } from '../../utils/calendar-date';
+import {
+  formatCalendarMonthName,
+  formatFullDateHeader,
+  formatReadableDateRange,
+  formatShortDate,
+  formatWeekdayNarrowList,
+} from '../../utils/locale-format';
+import { isChineseLocale } from '../../utils/locale-registry';
+import {
+  resolveLocalizedLocationWithTranslator,
+  resolveLocalizedRaceNameWithTranslator,
+  tryTranslateKey,
+} from '../../utils/location-i18n';
 
 export type CalendarFilterKey =
   | 'all'
@@ -48,27 +61,6 @@ const MONTH_NAMES_EN_SHORT = [
   'Nov',
   'Dec',
 ];
-
-const MONTH_NAMES_EN_FULL = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-const WEEKDAYS_ZH = ['一', '二', '三', '四', '五', '六', '日'];
-const WEEKDAYS_EN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const WEEKDAYS_FULL_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-const WEEKDAYS_FULL_ZH_HK = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-const WEEKDAYS_FULL_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 interface HoverState {
   iso: string;
@@ -152,41 +144,6 @@ function formatCompactRange(startIso: string, endIso: string): string {
   return `${pad2(s.getMonth() + 1)}/${pad2(s.getDate())}-${pad2(e.getMonth() + 1)}/${pad2(e.getDate())}`;
 }
 
-function formatReadableRange(
-  startIso: string,
-  endIso: string,
-  isChinese: boolean,
-): string {
-  const s = parseIsoDate(startIso);
-  const e = parseIsoDate(endIso);
-  if (isChinese) {
-    if (s.getMonth() === e.getMonth()) {
-      return `${s.getMonth() + 1}月${s.getDate()}日 – ${e.getDate()}日`;
-    }
-    return `${s.getMonth() + 1}月${s.getDate()}日 – ${e.getMonth() + 1}月${e.getDate()}日`;
-  }
-  if (s.getMonth() === e.getMonth()) {
-    return `${MONTH_NAMES_EN_SHORT[s.getMonth()]} ${s.getDate()} – ${e.getDate()}`;
-  }
-  return `${MONTH_NAMES_EN_SHORT[s.getMonth()]} ${s.getDate()} – ${MONTH_NAMES_EN_SHORT[e.getMonth()]} ${e.getDate()}`;
-}
-
-function formatFullDateHeader(iso: string, locale: string): string {
-  const d = parseIsoDate(iso);
-  if (locale === 'zh' || locale === 'zh-HK') {
-    const weekdays = locale === 'zh-HK' ? WEEKDAYS_FULL_ZH_HK : WEEKDAYS_FULL_ZH;
-    return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 · ${weekdays[d.getDay()]}`;
-  }
-  return `${WEEKDAYS_FULL_EN[d.getDay()]}, ${MONTH_NAMES_EN_SHORT[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
-}
-
-function formatMonthDay(iso: string, isChinese: boolean): string {
-  const d = parseIsoDate(iso);
-  return isChinese
-    ? `${d.getMonth() + 1}月${d.getDate()}日`
-    : `${MONTH_NAMES_EN_SHORT[d.getMonth()]} ${d.getDate()}`;
-}
-
 function matchesPreviewFilter(race: RaceModel, filter: CalendarFilterKey): boolean {
   if (filter === 'all') return false;
   if (filter === 'major') return Boolean(race.isMajor);
@@ -256,7 +213,7 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
 }) => {
   const t = useTranslations('All');
   const locale = useLocale();
-  const isChinese = locale === 'zh' || locale === 'zh-HK';
+  const isChinese = isChineseLocale(locale);
 
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const [hoverState, setHoverState] = useState<HoverState | null>(null);
@@ -318,27 +275,13 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
   }, [races, subduePastRaces, now]);
 
   const getRaceTitle = (race: RaceModel): string => {
-    if (race.localeKey) {
-      const translated = t(`races.${race.localeKey}`);
-      if (translated !== `All.races.${race.localeKey}`) {
-        return translated;
-      }
-    }
-    if (locale === 'en' && race.englishName) {
-      return race.englishName;
-    }
-    return race.name;
+    return resolveLocalizedRaceNameWithTranslator(race, locale, t);
   };
 
   const getRaceLocation = (race: RaceModel): string => {
-    const base =
-      locale === 'en' && race.englishLocation
-        ? race.englishLocation
-        : race.location;
-    if (race.locationTbc && !base.includes('待定') && !base.includes('TBC')) {
-      return `${base} (${t('calendarView.tbcLocation')})`;
-    }
-    return base;
+    const localized = resolveLocalizedLocationWithTranslator(race, locale, t);
+    if (localized) return localized;
+    return tryTranslateKey(t, 'calendar.cityTbc') ?? t('calendarView.tbcLocation');
   };
 
   const getLevelLabel = (race: RaceModel): string => {
@@ -460,7 +403,7 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [inspector]);
 
-  const weekdays = isChinese ? WEEKDAYS_ZH : WEEKDAYS_EN;
+  const weekdays = useMemo(() => formatWeekdayNarrowList(locale), [locale]);
 
   const isCellHighlighted = (list: RaceModel[]): boolean => {
     if (hoveredSlug) {
@@ -536,7 +479,7 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
                     isPastMonth ? 'text-muted' : 'text-primary'
                   }`}
                 >
-                  {isChinese ? `${monthIndex + 1}月` : MONTH_NAMES_EN_FULL[monthIndex]}
+                  {formatCalendarMonthName(year, monthIndex + 1, locale)}
                 </span>
                 {isChinese && (
                   <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
@@ -560,7 +503,7 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
             {/* Weekday Header (Mon - Sun) */}
             <div className="grid grid-cols-7 text-center text-[11px] font-semibold text-muted mb-1 select-none">
               {weekdays.map((w, idx) => (
-                <span key={w} className={idx >= 5 ? 'opacity-70' : ''}>
+                <span key={idx} className={idx >= 5 ? 'opacity-70' : ''}>
                   {w}
                 </span>
               ))}
@@ -865,7 +808,7 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
                       <div className="flex items-center gap-1.5 tabular-nums">
                         <CalendarSmallIcon />
                         <span>
-                          {formatReadableRange(range.start, range.end, isChinese)}
+                          {formatReadableDateRange(range.start, range.end, locale)}
                           {stage.totalDays > 0
                             ? ` (${t('calendarView.daysCount', { count: stage.totalDays })})`
                             : ''}
@@ -955,7 +898,7 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
                         <div className="flex items-center gap-1.5 tabular-nums">
                           <CalendarSmallIcon />
                           <span>
-                            {formatReadableRange(range.start, range.end, isChinese)}
+                            {formatReadableDateRange(range.start, range.end, locale)}
                           </span>
                         </div>
                       )}
@@ -987,7 +930,7 @@ const YearCalendar: React.FC<YearCalendarProps> = ({
                                   : undefined,
                               }}
                             >
-                              <span>{formatMonthDay(sIso, isChinese)}</span>
+                              <span>{formatShortDate(sIso, locale)}</span>
                               <span
                                 className={`inline-flex items-center gap-1 ${
                                   isFinal

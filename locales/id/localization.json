@@ -1,0 +1,380 @@
+{
+  "All": {
+    "date": "Tanggal",
+    "time": "Waktu",
+    "showPreviousRaces": "Tampilkan Pertandingan Lalu",
+    "hidePreviousRaces": "Sembunyikan Pertandingan Lalu",
+    "badges": {
+      "tbc": "TBC",
+      "tbc_title": "Belum Dikonfirmasi",
+      "canceled": "Dibatalkan",
+      "next": "Berikutnya",
+      "major": "Turnamen Utama"
+    },
+    "sessionTypes": {
+      "group": "Fase Grup",
+      "semifinal": "Semifinal",
+      "final": "Final",
+      "unknown": "Babak belum diumumkan"
+    },
+    "schedule": {
+      "day1": "Hari ke-1",
+      "day2": "Hari ke-2",
+      "day3": "Hari ke-3",
+      "day4": "Hari ke-4",
+      "day5": "Hari ke-5",
+      "day6": "Hari ke-6",
+      "day7": "Hari ke-7",
+      "day8": "Hari ke-8",
+      "day9": "Hari ke-9",
+      "day10": "Hari ke-10",
+      "group": "Fase Grup",
+      "semifinal": "Semifinal",
+      "final": "Final",
+      "day11": "Hari ke-11",
+      "day12": "Hari ke-12"
+    },
+    "badminton": {
+      "title": "Kalender Jadwal Bulu Tangkis",
+      "subtitle": "BWF World Tour dan turnamen internasional",
+      "footnote": "Semua waktu adalah waktu setempat dan dapat berubah sewaktu-waktu.",
+      "seo": {
+        "description": "Lihat jadwal bulu tangkis BWF {year}, filter turnamen berdasarkan level, dan tambahkan jadwal ke Google Calendar atau Apple Calendar.",
+        "keywords": "bulu tangkis,badminton,jadwal,kalender,BWF,{year},open,kejuaraan dunia",
+        "title": "Kalender Bulu Tangkis BWF | Jadwal Turnamen & Langganan Kalender"
+      }
+    },
+    "share": {
+      "season": {
+        "title": "Jadwal Bulu Tangkis BWF {year}",
+        "description": "Temukan tanggal dan kota tuan rumah turnamen BWF World Tour {year}, Kejuaraan Dunia BWF, dan BWF World Tour Finals."
+      },
+      "subscribe": {
+        "title": "Berlangganan Kalender Bulu Tangkis",
+        "description": "Pilih level turnamen dan babak yang ingin diikuti, lalu berlangganan di Apple Calendar atau Google Calendar, atau unduh file kalender."
+      },
+      "years": {
+        "title": "Jadwal Bulu Tangkis per Musim",
+        "description": "Pilih musim untuk melihat tanggal dan lokasi turnamen bulu tangkis."
+      },
+      "timezones": {
+        "title": "Jadwal Bulu Tangkis per Zona Waktu",
+        "description": "Pilih zona waktu untuk pertandingan bulu tangkis. Acara sepanjang hari tetap mengikuti tanggal setempat turnamen."
+      },
+      "timezone": {
+        "title": "Jadwal Bulu Tangkis untuk {timezone}",
+        "description": "Lihat kalender bulu tangkis dalam zona waktu {timezone}. Acara sepanjang hari tetap mengikuti tanggal setempat turnamen."
+      },
+      "tournament": {
+        "title": "Jadwal, Tanggal & Lokasi {name} {year}",
+        "description": "Lihat tanggal {name} {year} ({dates}), kota tuan rumah ({location}), dan jadwal harian. Berlangganan kalender BWF di Apple Calendar atau Google Calendar."
+      },
+      "super1000": {
+        "title": "Jadwal BWF Super 1000 {year} — Semua {count} Turnamen",
+        "description": "Jadwal lengkap BWF World Tour Super 1000 musim {year}, kota tuan rumah, dan kejuaraan utama dengan langganan kalender otomatis."
+      },
+      "guide": {
+        "title": "Panduan Berlangganan Kalender Bulu Tangkis BWF & FAQ",
+        "description": "Panduan langkah demi langkah menambahkan jadwal turnamen BWF ke Apple Calendar, Google Calendar, dan Outlook beserta FAQ."
+      }
+    },
+    "races": {
+      "malaysia-open": "Malaysia Open",
+      "india-open": "India Open",
+      "indonesia-masters": "Indonesia Masters",
+      "thailand-masters": "Thailand Masters",
+      "german-open": "German Open",
+      "all-england-open": "All England Open",
+      "swiss-open": "Swiss Open",
+      "china-open": "China Open",
+      "singapore-open": "Singapore Open",
+      "malaysia-masters": "Malaysia Masters",
+      "thailand-open": "Thailand Open",
+      "indonesia-open": "Indonesia Open",
+      "australia-open": "Australian Open",
+      "japan-open": "Japan Open",
+      "korea-open": "Korea Open",
+      "chinese-taipei-open": "Taipei Open",
+      "china-masters": "China Masters",
+      "world-championships": "Kejuaraan Dunia BWF",
+      "hong-kong-open": "Hong Kong Open",
+      "vietnam-open": "Vietnam Open",
+      "arctic-open": "Arctic Open",
+      "denmark-open": "Denmark Open",
+      "french-open": "French Open",
+      "hylo-open": "HYLO Open",
+      "fuzhou-china-masters": "Fuzhou China Masters",
+      "shenzhen-china-masters": "Shenzhen China Masters",
+      "korea-masters": "Korea Masters",
+      "world-tour-finals": "BWF World Tour Finals",
+      "asian-games": "Asian Games",
+      "syed-modi-international": "Syed Modi International",
+      "guwahati-masters": "Guwahati Masters",
+      "odisha-masters": "Odisha Masters",
+      "ruichang-china-masters": "Ruichang China Masters",
+      "orleans-masters": "Orléans Masters",
+      "asian-championships": "Kejuaraan Asia Bulu Tangkis",
+      "european-championships": "Kejuaraan Eropa Bulu Tangkis",
+      "thomas-and-uber-cup": "Piala Thomas & Uber",
+      "macau-open": "Macau Open",
+      "us-open": "US Open",
+      "canada-open": "Canada Open",
+      "abu-dhabi-masters": "Abu Dhabi Masters",
+      "kumamoto-japan-masters": "Kumamoto Masters Japan",
+      "kaohsiung-masters": "Kaohsiung Masters",
+      "philippine-open": "Philippine Open",
+      "china-super-100": "China Super 100",
+      "malaysia-super-100": "Malaysia Super 100",
+      "indonesia-super-100-1": "Indonesia Super 100 (I)",
+      "indonesia-super-100-2": "Indonesia Super 100 (II)",
+      "european-mixed-team-championships": "Kejuaraan Beregu Campuran Eropa",
+      "african-mixed-team-championships": "Kejuaraan Beregu Campuran Afrika",
+      "asian-mixed-team-championships": "Kejuaraan Beregu Campuran Asia",
+      "african-championships": "Kejuaraan Perorangan Afrika",
+      "pan-am-championships": "Kejuaraan Perorangan Pan Am",
+      "sudirman-cup": "Piala Sudirman BWF",
+      "india-super-100-2": "India Super 100 (II)",
+      "oceania-team-championships": "Kejuaraan Beregu Putra & Putri Oseania",
+      "oceania-championships": "Kejuaraan Oseania",
+      "pan-am-team-cup": "Piala Beregu Putra & Putri Pan Am"
+    },
+    "locations": {
+      "algiers": "Aljir",
+      "bangkok": "Bangkok",
+      "basel": "Basel",
+      "beijing": "Beijing",
+      "birmingham": "Birmingham",
+      "changzhou": "Changzhou",
+      "chengdu": "Chengdu",
+      "council-bluffs": "Council Bluffs",
+      "dubai": "Dubai",
+      "fuzhou": "Fuzhou",
+      "guatemala-city": "Kota Guatemala",
+      "guwahati": "Guwahati",
+      "hangzhou": "Hangzhou",
+      "ho-chi-minh-city": "Kota Ho Chi Minh",
+      "hong-kong": "Hong Kong",
+      "horsens": "Horsens",
+      "huelva": "Huelva",
+      "iksan": "Iksan",
+      "jakarta": "Jakarta",
+      "kaohsiung": "Kaohsiung",
+      "kuala-lumpur": "Kuala Lumpur",
+      "kumamoto": "Kumamoto",
+      "los-angeles": "Los Angeles",
+      "lucknow": "Lucknow",
+      "macau": "Makau",
+      "manila": "Manila",
+      "markham": "Markham",
+      "medan": "Medan",
+      "mississauga": "Mississauga",
+      "mulheim": "Mülheim",
+      "new-delhi": "New Delhi",
+      "ningbo": "Ningbo",
+      "odense": "Odense",
+      "odisha": "Odisha",
+      "orleans": "Orléans",
+      "paris": "Paris",
+      "pekanbaru": "Pekanbaru",
+      "qingdao": "Qingdao",
+      "ruichang": "Ruichang",
+      "saarbrucken": "Saarbrücken",
+      "seoul": "Seoul",
+      "shenzhen": "Shenzhen",
+      "singapore": "Singapura",
+      "suwon": "Suwon",
+      "sydney": "Sydney",
+      "taipei": "Taipei",
+      "tallinn": "Tallinn",
+      "tokyo": "Tokyo",
+      "vantaa": "Vantaa"
+    },
+    "eventTypes": {
+      "open": "Open",
+      "championship": "Kejuaraan",
+      "finals": "Finals",
+      "olympics": "Olimpiade",
+      "asiangames": "Asian Games"
+    },
+    "categories": {
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
+      "series": "Tur",
+      "all": "Semua"
+    },
+    "filters": {
+      "all": "Semua",
+      "major": "Utama",
+      "championship": "Kejuaraan",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
+    },
+    "options": {
+      "calendar": "Tambahkan jadwal ke aplikasi kalender Anda",
+      "timezonePicker": {
+        "showing": "Waktu ditampilkan dalam zona waktu",
+        "pick": "Pilih zona waktu",
+        "detect": "Deteksi otomatis"
+      },
+      "formatPicker": {
+        "title": "Format waktu",
+        "12hr": "12 jam",
+        "24hr": "24 jam"
+      },
+      "button": "Selesai"
+    },
+    "yearSelector": "Tahun",
+    "years": {
+      "title": "Pilih Tahun"
+    },
+    "timezones": {
+      "title": "Pengaturan Zona Waktu"
+    },
+    "languageSelector": "Pilih Bahasa",
+    "contribute": "Tambah Bahasa",
+    "javascript": "Kalender Bulu Tangkis memerlukan JavaScript agar berjalan dengan optimal.",
+    "header": {
+      "title": "Kalender Bulu Tangkis",
+      "subtitle": "Jadwal BWF {year}"
+    },
+    "form": {
+      "title": "Buat Kalender Pertandingan Bulu Tangkis",
+      "description": "Pilih jenis dan level turnamen yang ingin Anda ikuti, lalu buat kalender khusus.",
+      "eventTypes": "Jenis Turnamen",
+      "includeOpen": "Turnamen Open / World Tour",
+      "includeChampionship": "Kejuaraan (Kejuaraan Dunia, Kejuaraan Kontinental, dll.)",
+      "includeFinals": "World Tour Finals",
+      "includeOlympics": "Olimpiade",
+      "includeAsianGames": "Asian Games",
+      "minCategory": "Level Minimum",
+      "onlyMajor": "Hanya tampilkan turnamen utama",
+      "onlyMajorHint": "(Super 1000, Kejuaraan, Finals, Olimpiade, Asian Games)",
+      "sessionTypes": "Jenis Hari Pertandingan",
+      "includeGroup": "Fase Grup",
+      "includeSemifinal": "Semifinal",
+      "includeFinal": "Final",
+      "alarm": "Pengingat sebelum pertandingan",
+      "alarmMinutes": "menit",
+      "button": "Buat Kalender",
+      "nonOptionsSelected": "Pilih minimal satu jenis turnamen",
+      "includeUnknown": "Sertakan tanggal yang babaknya belum diumumkan",
+      "guideHint": "Baru pertama kali berlangganan? Baca panduan Apple / Google / Outlook & FAQ →"
+    },
+    "download": {
+      "title": "Unduh & Langganan Kalender",
+      "webcalTitle": "Langganan Kalender Otomatis",
+      "webcalDescription": "Setelah berlangganan, kalender Anda akan diperbarui otomatis saat jadwal atau waktu pertandingan berubah.",
+      "webcalButton": "Berlangganan Kalender",
+      "gcalTitle": "Tambahkan ke Google Calendar",
+      "gcalNotificationNotice": "Catatan: Google Calendar tidak mendukung waktu pengingat khusus dari tautan kalender.",
+      "gcalAddToGoogleCalendar": "Tambahkan ke Google Calendar",
+      "icsTitle": "Unduh File Kalender (.ics)",
+      "icsDescription": "Setelah mengunduh file kalender, Anda dapat mengimpornya ke Outlook, Apple Calendar, dan aplikasi lainnya.",
+      "icsButton": "Unduh File Kalender"
+    },
+    "calendar": {
+      "title": "Bulu Tangkis",
+      "event": "Akan Datang",
+      "description": "Turnamen",
+      "location": "Lokasi",
+      "alarm": "Segera dimulai",
+      "cityTbc": "Kota belum ditentukan",
+      "dateOnlyNotice": "Hanya tanggal yang diumumkan: pembagian babak dan jam mulai belum tersedia. Jadwal ditampilkan sebagai acara sepanjang hari tanpa pengingat jam tanding."
+    },
+    "calendarView": {
+      "viewSwitcher": "Mode tampilan",
+      "list": "Daftar",
+      "calendar": "Kalender",
+      "offSeason": "Kosong",
+      "eventCount": "{count} turnamen",
+      "emptyMonth": "Tidak ada turnamen yang cocok",
+      "sameDayEvents": "{count} turnamen",
+      "daysCount": "{count} hr",
+      "finalDay": "Final",
+      "scheduleTitle": "Jadwal Turnamen",
+      "close": "Tutup",
+      "tbcLocation": "TBC"
+    },
+    "footer": {
+      "coffee": "Dukung proyek ini, traktir kami kopi",
+      "super1000": "BWF Super 1000",
+      "guide": "Panduan Langganan & FAQ"
+    },
+    "tournamentPage": {
+      "home": "Beranda",
+      "h1": "{name} {year}",
+      "statDates": "Tanggal",
+      "statCity": "Kota Tuan Rumah",
+      "statLevel": "Level",
+      "statDuration": "Durasi",
+      "daysValue": "{days} hari",
+      "cityTbc": "TBC",
+      "subscribeCta": "Berlangganan Kalender",
+      "viewSuper1000Cta": "Lihat Super 1000 {year}",
+      "viewSeasonCta": "Kembali ke Jadwal {year}",
+      "dailyTitle": "Jadwal Harian",
+      "colDay": "Hari",
+      "colDate": "Tanggal",
+      "colStage": "Babak",
+      "pastEditionsTitle": "{name} — Edisi Lainnya",
+      "currentEdition": "Saat ini",
+      "sameMonthTitle": "Turnamen Lain di {month}",
+      "noSameMonth": "Tidak ada turnamen lain yang dijadwalkan bulan ini."
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "Jadwal BWF Super 1000 {year}",
+      "subtitle": "{count} turnamen Super 1000 dalam musim BWF World Tour {year}",
+      "colIndex": "#",
+      "colTournament": "Turnamen",
+      "colDates": "Tanggal",
+      "colCity": "Kota",
+      "colDetails": "Detail",
+      "viewDetail": "Lihat →",
+      "subscribeCta": "Berlangganan Super 1000 {year}",
+      "guideCta": "Panduan Langganan & FAQ",
+      "flagshipTitle": "Kejuaraan Utama Lainnya {year}",
+      "otherSeasonTitle": "Lihat Musim Lainnya"
+    },
+    "guidePage": {
+      "breadcrumb": "Panduan Langganan & FAQ",
+      "h1": "Panduan Langganan Kalender",
+      "subtitle": "Sinkronkan jadwal bulu tangkis BWF ke Apple Calendar, Google Calendar, atau Outlook dengan pembaruan jadwal otomatis.",
+      "tabApple": "Apple Calendar (iPhone / Mac)",
+      "tabGoogle": "Google Calendar",
+      "tabOutlook": "Outlook / Aplikasi Lain",
+      "appleSteps": {
+        "1": "Buka Pembuat Kalender lalu pilih level turnamen dan babak yang ingin Anda ikuti.",
+        "2": "Klik Buat Kalender, lalu ketuk Berlangganan Kalender di iPhone, iPad, atau Mac dan konfirmasi pada jendela sistem.",
+        "3": "Untuk menambahkan manual, salin tautan langganan lalu tempel di menu Tambah Kalender Berlangganan pada Apple Calendar."
+      },
+      "googleSteps": {
+        "1": "Buka Pembuat Kalender, pilih turnamen, klik Buat Kalender, lalu salin tautan langganannya.",
+        "2": "Buka calendar.google.com di desktop, klik '+' di samping 'Kalender lain', lalu pilih 'Dari URL'.",
+        "3": "Tempel tautan dan tambahkan kalender. Aplikasi Google Calendar di ponsel Anda akan otomatis tersinkronisasi."
+      },
+      "outlookSteps": {
+        "1": "Buka Pembuat Kalender, pilih turnamen Anda, lalu buat tautan langganan.",
+        "2": "Di Outlook Calendar, pilih 'Tambahkan kalender' → 'Berlangganan dari web', tempel tautan, dan beri nama kalender.",
+        "3": "Jika lebih suka impor sekali pakai, unduh file kalender lalu buka langsung."
+      },
+      "openGeneratorCta": "Buka Pembuat Kalender",
+      "viewSuper1000Cta": "Lihat Jadwal Super 1000 {year}",
+      "faqTitle": "Pertanyaan Umum",
+      "faq1Q": "Apa perbedaan antara berlangganan kalender dan mengunduh file?",
+      "faq1A": "Dengan berlangganan, kalender Anda terus diperbarui otomatis jika ada perubahan tanggal dan langsung berlanjut ke musim berikutnya. Mengunduh file hanya impor satu kali tanpa pembaruan otomatis.",
+      "faq2Q": "Mengapa beberapa turnamen mendatang tampil sebagai acara sepanjang hari tanpa jam mulai?",
+      "faq2A": "BWF biasanya baru mengumumkan jadwal babak dan jam mulai mendekati hari pertandingan. Sebelum itu, turnamen ditampilkan sepanjang hari dan otomatis diperbarui setelah jam tanding dirilis.",
+      "faq3Q": "Apakah pembaruan jadwal akan membuat acara ganda di kalender saya?",
+      "faq3A": "Tidak. Setiap hari pertandingan mempertahankan penanda tetap, sehingga perubahan tanggal atau babak langsung memperbarui acara yang sudah ada.",
+      "faq4Q": "Turnamen apa saja yang masuk dalam filter 'Turnamen Utama'?",
+      "faq4A": "Termasuk turnamen BWF Super 1000, Kejuaraan (Kejuaraan Dunia, Piala Sudirman, Piala Thomas & Uber, Kejuaraan Kontinental), BWF World Tour Finals, dan Olimpiade."
+    }
+  }
+}

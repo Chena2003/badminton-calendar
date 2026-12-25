@@ -138,6 +138,57 @@
       "oceania-championships": "大洋洲羽毛球錦標賽",
       "pan-am-team-cup": "泛美羽毛球男女團體盃"
     },
+    "locations": {
+      "algiers": "阿爾及爾",
+      "bangkok": "曼谷",
+      "basel": "巴塞爾",
+      "beijing": "北京",
+      "birmingham": "伯明翰",
+      "changzhou": "常州",
+      "chengdu": "成都",
+      "council-bluffs": "康瑟爾布拉夫斯",
+      "dubai": "杜拜",
+      "fuzhou": "福州",
+      "guatemala-city": "危地馬拉城",
+      "guwahati": "古瓦哈蒂",
+      "hangzhou": "杭州",
+      "ho-chi-minh-city": "胡志明市",
+      "hong-kong": "香港",
+      "horsens": "霍森斯",
+      "huelva": "韋爾瓦",
+      "iksan": "益山",
+      "jakarta": "雅加達",
+      "kaohsiung": "高雄",
+      "kuala-lumpur": "吉隆坡",
+      "kumamoto": "熊本",
+      "los-angeles": "洛杉磯",
+      "lucknow": "勒克瑙",
+      "macau": "澳門",
+      "manila": "馬尼拉",
+      "markham": "萬錦",
+      "medan": "棉蘭",
+      "mississauga": "密西沙加",
+      "mulheim": "魯爾河畔米爾海姆",
+      "new-delhi": "新德里",
+      "ningbo": "寧波",
+      "odense": "歐登塞",
+      "odisha": "奧迪沙",
+      "orleans": "奧爾良",
+      "paris": "巴黎",
+      "pekanbaru": "北干巴魯",
+      "qingdao": "青島",
+      "ruichang": "瑞昌",
+      "saarbrucken": "薩爾布呂肯",
+      "seoul": "首爾",
+      "shenzhen": "深圳",
+      "singapore": "新加坡",
+      "suwon": "水原",
+      "sydney": "雪梨",
+      "taipei": "台北",
+      "tallinn": "塔林",
+      "tokyo": "東京",
+      "vantaa": "萬塔"
+    },
     "eventTypes": {
       "open": "公開賽",
       "championship": "錦標賽",
@@ -188,9 +239,6 @@
     "languageSelector": "選擇語言",
     "contribute": "添加語言",
     "javascript": "羽毛球日曆需要啟用 JavaScript 以獲得最佳體驗。",
-    "footer": {
-      "coffee": "支持這個項目，給我們買杯咖啡吧"
-    },
     "header": {
       "title": "羽毛球賽程日曆",
       "subtitle": "{year}年世界羽聯賽程"
@@ -236,6 +284,7 @@
       "description": "賽事",
       "location": "地點",
       "alarm": "即將開始",
+      "cityTbc": "舉辦城市待定",
       "dateOnlyNotice": "目前僅公布賽事日期，輪次及具體開賽時間待定。日曆採用全天事件，不產生比賽開賽提醒。"
     },
     "calendarView": {
@@ -253,6 +302,7 @@
       "tbcLocation": "待定"
     },
     "footer": {
+      "coffee": "支持這個項目，給我們買杯咖啡吧",
       "super1000": "超級 1000 賽程",
       "guide": "訂閱指南與 FAQ"
     },
@@ -274,7 +324,7 @@
       "colStage": "輪次",
       "pastEditionsTitle": "歷年{name}",
       "currentEdition": "目前",
-      "sameMonthTitle": "{year} 年 {month} 月其他賽事",
+      "sameMonthTitle": "{month}其他賽事",
       "noSameMonth": "本月暫無其他賽事。"
     },
     "seriesPage": {

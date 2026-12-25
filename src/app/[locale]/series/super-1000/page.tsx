@@ -4,12 +4,13 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import Layout from 'components/Layout/Layout';
 import EventLevelBadge from 'components/Badges/EventLevelBadge';
 import MajorEventBadge from 'components/Badges/MajorEventBadge';
-import i18nConfig from '../../../../i18nConfig.js';
 import { calendarConfig } from '../../../../utils/calendar-data';
+import { LOCALE_CODES } from '../../../../utils/locale-registry';
 import { localizedPath } from '../../../../utils/page-alternates';
 import { pageMetadata } from '../../../../utils/page-metadata';
 import {
   buildSeasonGraphJsonLd,
+  extractLocations,
   extractRaceNames,
   getLocalizedLocation,
   getLocalizedTournamentName,
@@ -26,7 +27,7 @@ interface Props {
 }
 
 export function generateStaticParams(): Array<{ locale: string }> {
-  return i18nConfig.locales.map((locale) => ({ locale }));
+  return LOCALE_CODES.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -50,6 +51,7 @@ export default async function Super1000SeriesPage({ params }: Props) {
 
   const { year, tournaments, flagshipChampionships, seasonSource } = overview;
   const raceNames = extractRaceNames(messages);
+  const locations = extractLocations(messages);
 
   const pageTitle = t('share.super1000.title', {
     year: String(year),
@@ -74,6 +76,7 @@ export default async function Super1000SeriesPage({ params }: Props) {
     pageDescription,
     pagePath: '/series/super-1000',
     raceNames,
+    locations,
     breadcrumbs: [
       { name: t('tournamentPage.home'), url: `${origin}${localizedPath(locale)}` },
       {
@@ -134,7 +137,7 @@ export default async function Super1000SeriesPage({ params }: Props) {
                   );
                   const { startDate, endDate } = getTournamentDateRange(race);
                   const city =
-                    getLocalizedLocation(race, locale) ??
+                    getLocalizedLocation(race, locale, locations) ??
                     t('tournamentPage.cityTbc');
                   return (
                     <tr
@@ -195,7 +198,7 @@ export default async function Super1000SeriesPage({ params }: Props) {
                 );
                 const { startDate, endDate } = getTournamentDateRange(race);
                 const city =
-                  getLocalizedLocation(race, locale) ??
+                  getLocalizedLocation(race, locale, locations) ??
                   t('tournamentPage.cityTbc');
                 return (
                   <Link
@@ -210,7 +213,7 @@ export default async function Super1000SeriesPage({ params }: Props) {
                       />
                     </div>
                     <div className="text-base font-bold text-primary mb-1">
-                      {year} {name}
+                      {t('tournamentPage.h1', { year: String(year), name })}
                     </div>
                     <div className="text-xs text-muted">
                       {formatDateRangeText(startDate, endDate)} · {city}
@@ -242,5 +245,3 @@ export default async function Super1000SeriesPage({ params }: Props) {
     </>
   );
 }
-
-export const revalidate = 3600;

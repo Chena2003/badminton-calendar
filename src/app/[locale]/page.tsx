@@ -1,5 +1,5 @@
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
-import i18nConfig from '../../i18nConfig.js';
+import { LOCALE_CODES } from '../../utils/locale-registry';
 import { pageMetadata } from '../../utils/page-metadata';
 import {
   getDefaultDisplayYear,
@@ -7,6 +7,7 @@ import {
 } from '../../utils/calendar-data';
 import {
   buildSeasonGraphJsonLd,
+  extractLocations,
   extractRaceNames,
   serializeJsonLd,
   type SeasonDataset,
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export async function generateStaticParams(): Promise<{ locale: string }[]> {
-  return i18nConfig.locales.map((locale) => ({ locale }));
+  return LOCALE_CODES.map((locale) => ({ locale }));
 }
 
 export default async function Page({ params }: Props) {
@@ -45,6 +46,7 @@ export default async function Page({ params }: Props) {
     pageDescription: t('badminton.seo.description', { year: String(year) }),
     pagePath: '',
     raceNames: extractRaceNames(messages),
+    locations: extractLocations(messages),
     includeWebsite: true,
   });
 
@@ -59,4 +61,4 @@ export default async function Page({ params }: Props) {
   );
 }
 
-export const revalidate = 3600;
+export const revalidate = 86400;

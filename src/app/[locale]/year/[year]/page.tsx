@@ -1,13 +1,14 @@
 import { notFound } from 'next/navigation';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
-import i18nConfig from '../../../../i18nConfig.js';
+import { LOCALE_CODES } from '../../../../utils/locale-registry';
 import { pageMetadata } from '../../../../utils/page-metadata';
 import { localizedPath } from '../../../../utils/page-alternates';
 import Schedule from 'components/Schedule/Schedule';
 import { calendarConfig, loadCalendarYear } from '../../../../utils/calendar-data';
 import {
   buildSeasonGraphJsonLd,
+  extractLocations,
   extractRaceNames,
   serializeJsonLd,
   type SeasonDataset,
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams(): Promise<{ year: string; locale: string }[]> {
-  return i18nConfig.locales.flatMap((locale) =>
+  return LOCALE_CODES.flatMap((locale) =>
     calendarConfig.availableYears.map((year) => ({
       locale,
       year: String(year),
@@ -57,6 +58,7 @@ export default async function Year({ params }: Props) {
     pageDescription: t('share.season.description', { year }),
     pagePath: `/year/${year}`,
     raceNames: extractRaceNames(messages),
+    locations: extractLocations(messages),
     breadcrumbs: [
       { name: t('badminton.title'), url: `${origin}${localizedPath(locale)}` },
       { name: t('years.title'), url: `${origin}${localizedPath(locale, '/years')}` },
@@ -77,5 +79,3 @@ export default async function Year({ params }: Props) {
     </>
   );
 }
-
-export const revalidate = 3600;

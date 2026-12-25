@@ -138,6 +138,57 @@
       "oceania-championships": "大洋洲羽毛球锦标赛",
       "pan-am-team-cup": "泛美羽毛球男女团体杯"
     },
+    "locations": {
+      "algiers": "阿尔及尔",
+      "bangkok": "曼谷",
+      "basel": "巴塞尔",
+      "beijing": "北京",
+      "birmingham": "伯明翰",
+      "changzhou": "常州",
+      "chengdu": "成都",
+      "council-bluffs": "康瑟尔布拉夫斯",
+      "dubai": "迪拜",
+      "fuzhou": "福州",
+      "guatemala-city": "危地马拉城",
+      "guwahati": "古瓦哈蒂",
+      "hangzhou": "杭州",
+      "ho-chi-minh-city": "胡志明市",
+      "hong-kong": "香港",
+      "horsens": "霍森斯",
+      "huelva": "韦尔瓦",
+      "iksan": "益山",
+      "jakarta": "雅加达",
+      "kaohsiung": "高雄",
+      "kuala-lumpur": "吉隆坡",
+      "kumamoto": "熊本",
+      "los-angeles": "洛杉矶",
+      "lucknow": "勒克瑙",
+      "macau": "澳门",
+      "manila": "马尼拉",
+      "markham": "万锦",
+      "medan": "棉兰",
+      "mississauga": "密西沙加",
+      "mulheim": "鲁尔河畔米尔海姆",
+      "new-delhi": "新德里",
+      "ningbo": "宁波",
+      "odense": "欧登塞",
+      "odisha": "奥迪沙",
+      "orleans": "奥尔良",
+      "paris": "巴黎",
+      "pekanbaru": "北干巴鲁",
+      "qingdao": "青岛",
+      "ruichang": "瑞昌",
+      "saarbrucken": "萨尔布吕肯",
+      "seoul": "首尔",
+      "shenzhen": "深圳",
+      "singapore": "新加坡",
+      "suwon": "水原",
+      "sydney": "悉尼",
+      "taipei": "台北",
+      "tallinn": "塔林",
+      "tokyo": "东京",
+      "vantaa": "万塔"
+    },
     "eventTypes": {
       "open": "公开赛",
       "championship": "锦标赛",
@@ -188,9 +239,6 @@
     "languageSelector": "选择语言",
     "contribute": "添加语言",
     "javascript": "羽毛球日历需要启用 JavaScript 以获得最佳体验。",
-    "footer": {
-      "coffee": "支持这个项目，给我们买杯咖啡吧"
-    },
     "header": {
       "title": "羽毛球赛程日历",
       "subtitle": "{year}年世界羽联赛程"
@@ -236,6 +284,7 @@
       "description": "赛事",
       "location": "地点",
       "alarm": "即将开始",
+      "cityTbc": "举办城市待定",
       "dateOnlyNotice": "目前仅公布赛事日期，轮次和具体开赛时间待定。日历采用全天事件，不生成比赛开赛提醒。"
     },
     "calendarView": {
@@ -253,6 +302,7 @@
       "tbcLocation": "待定"
     },
     "footer": {
+      "coffee": "支持这个项目，给我们买杯咖啡吧",
       "super1000": "超级 1000 赛程",
       "guide": "订阅指南与 FAQ"
     },
@@ -274,7 +324,7 @@
       "colStage": "轮次",
       "pastEditionsTitle": "历年{name}",
       "currentEdition": "当前",
-      "sameMonthTitle": "{year} 年 {month} 月其他赛事",
+      "sameMonthTitle": "{month}其他赛事",
       "noSameMonth": "本月暂无其他赛事。"
     },
     "seriesPage": {

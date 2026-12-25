@@ -1,0 +1,380 @@
+{
+  "All": {
+    "date": "날짜",
+    "time": "시간",
+    "showPreviousRaces": "지난 대회 보기",
+    "hidePreviousRaces": "지난 대회 숨기기",
+    "badges": {
+      "tbc": "미정",
+      "tbc_title": "확정 대기",
+      "canceled": "취소됨",
+      "next": "다음 대회",
+      "major": "주요 대회"
+    },
+    "sessionTypes": {
+      "group": "예선·본선",
+      "semifinal": "준결승",
+      "final": "결승",
+      "unknown": "라운드 미정"
+    },
+    "schedule": {
+      "day1": "1일차",
+      "day2": "2일차",
+      "day3": "3일차",
+      "day4": "4일차",
+      "day5": "5일차",
+      "day6": "6일차",
+      "day7": "7일차",
+      "day8": "8일차",
+      "day9": "9일차",
+      "day10": "10일차",
+      "group": "예선·본선",
+      "semifinal": "준결승",
+      "final": "결승",
+      "day11": "11일차",
+      "day12": "12일차"
+    },
+    "badminton": {
+      "title": "배드민턴 대회 일정 캘린더",
+      "subtitle": "BWF 월드투어 및 국제 배드민턴 대회",
+      "footnote": "모든 시간은 현지 기준이며 변경될 수 있습니다.",
+      "seo": {
+        "description": "{year}년 BWF 배드민턴 대회 일정을 등급별로 확인하고 Apple 캘린더 또는 Google 캘린더에 간편하게 구독하세요.",
+        "keywords": "배드민턴,일정,캘린더,BWF,{year},월드투어,세계선수권",
+        "title": "배드민턴 일정 캘린더 | BWF 대회 날짜 및 캘린더 구독"
+      }
+    },
+    "share": {
+      "season": {
+        "title": "{year}년 BWF 배드민턴 일정",
+        "description": "{year} 시즌 BWF 월드투어, 세계배드민턴선수권대회, 월드투어 파이널의 대회 날짜와 개최 도시를 확인하세요."
+      },
+      "subscribe": {
+        "title": "배드민턴 캘린더 구독",
+        "description": "원하는 대회 등급과 라운드를 선택해 Apple 캘린더나 Google 캘린더에 구독하거나 캘린더 파일을 다운로드하세요."
+      },
+      "years": {
+        "title": "시즌별 배드민턴 일정",
+        "description": "시즌을 선택해 해당 연도의 배드민턴 대회 날짜와 개최지를 확인하세요."
+      },
+      "timezones": {
+        "title": "시간대별 배드민턴 일정",
+        "description": "표시할 시간대를 선택하세요. 종일 일정은 대회 현지 날짜를 유지합니다."
+      },
+      "timezone": {
+        "title": "{timezone} 기준 배드민턴 일정",
+        "description": "{timezone} 시간대로 배드민턴 일정을 확인합니다. 종일 일정은 대회 현지 날짜를 유지합니다."
+      },
+      "tournament": {
+        "title": "{year} {name} 일정·날짜 및 개최 도시",
+        "description": "{year} {name}({englishName})의 대회 날짜({dates}), 개최 도시({location}), 일별 일정을 확인하고 Apple / Google 캘린더에 구독하세요."
+      },
+      "super1000": {
+        "title": "{year} BWF Super 1000 일정 — 총 {count}개 대회",
+        "description": "{year} 시즌 BWF 월드투어 Super 1000 전체 {count}개 대회와 주요 선수권 일정·개최 도시 및 자동 캘린더 구독."
+      },
+      "guide": {
+        "title": "BWF 배드민턴 캘린더 구독 가이드 및 FAQ",
+        "description": "Apple 캘린더, Google 캘린더, Outlook에 BWF 배드민턴 일정을 추가하는 방법과 자주 묻는 질문을 안내합니다."
+      }
+    },
+    "races": {
+      "malaysia-open": "말레이시아 오픈",
+      "india-open": "인도 오픈",
+      "indonesia-masters": "인도네시아 마스터스",
+      "thailand-masters": "태국 마스터스",
+      "german-open": "독일 오픈",
+      "all-england-open": "전영 오픈",
+      "swiss-open": "스위스 오픈",
+      "china-open": "중국 오픈",
+      "singapore-open": "싱가포르 오픈",
+      "malaysia-masters": "말레이시아 마스터스",
+      "thailand-open": "태국 오픈",
+      "indonesia-open": "인도네시아 오픈",
+      "australia-open": "호주 오픈",
+      "japan-open": "일본 오픈",
+      "korea-open": "코리아 오픈",
+      "chinese-taipei-open": "대만 오픈",
+      "china-masters": "중국 마스터스",
+      "world-championships": "세계배드민턴선수권대회",
+      "hong-kong-open": "홍콩 오픈",
+      "vietnam-open": "베트남 오픈",
+      "arctic-open": "아틱 오픈",
+      "denmark-open": "덴마크 오픈",
+      "french-open": "프랑스 오픈",
+      "hylo-open": "하일로 오픈",
+      "fuzhou-china-masters": "푸저우 중국 마스터스",
+      "shenzhen-china-masters": "선전 중국 마스터스",
+      "korea-masters": "코리아 마스터스",
+      "world-tour-finals": "월드투어 파이널",
+      "asian-games": "아시안게임",
+      "syed-modi-international": "사예드 모디 인터내셔널",
+      "guwahati-masters": "구와하티 마스터스",
+      "odisha-masters": "오디샤 마스터스",
+      "ruichang-china-masters": "루이창 중국 마스터스",
+      "orleans-masters": "오를레앙 마스터스",
+      "asian-championships": "아시아배드민턴선수권대회",
+      "european-championships": "유럽배드민턴선수권대회",
+      "thomas-and-uber-cup": "토마스·우버컵",
+      "macau-open": "마카오 오픈",
+      "us-open": "US 오픈",
+      "canada-open": "캐나다 오픈",
+      "abu-dhabi-masters": "아부다비 마스터스",
+      "kumamoto-japan-masters": "구마모토 마스터스 재팬",
+      "kaohsiung-masters": "가오슝 마스터스",
+      "philippine-open": "필리핀 오픈",
+      "china-super-100": "중국 슈퍼 100",
+      "malaysia-super-100": "말레이시아 슈퍼 100",
+      "indonesia-super-100-1": "인도네시아 슈퍼 100 (1차)",
+      "indonesia-super-100-2": "인도네시아 슈퍼 100 (2차)",
+      "european-mixed-team-championships": "유럽 혼합단체선수권대회",
+      "african-mixed-team-championships": "아프리카 혼합단체선수권대회",
+      "asian-mixed-team-championships": "아시아 혼합단체선수권대회",
+      "african-championships": "아프리카 개인선수권대회",
+      "pan-am-championships": "팬아메리칸 개인선수권대회",
+      "sudirman-cup": "수디르만컵",
+      "india-super-100-2": "인도 슈퍼 100 (2차)",
+      "oceania-team-championships": "오세아니아 남녀단체선수권대회",
+      "oceania-championships": "오세아니아 선수권대회",
+      "pan-am-team-cup": "팬아메리칸 남녀단체컵"
+    },
+    "locations": {
+      "algiers": "알제",
+      "bangkok": "방콕",
+      "basel": "바젤",
+      "beijing": "베이징",
+      "birmingham": "버밍엄",
+      "changzhou": "창저우",
+      "chengdu": "청두",
+      "council-bluffs": "카운실블러프스",
+      "dubai": "두바이",
+      "fuzhou": "푸저우",
+      "guatemala-city": "과테말라시티",
+      "guwahati": "구와하티",
+      "hangzhou": "항저우",
+      "ho-chi-minh-city": "호찌민",
+      "hong-kong": "홍콩",
+      "horsens": "호르센스",
+      "huelva": "우엘바",
+      "iksan": "익산",
+      "jakarta": "자카르타",
+      "kaohsiung": "가오슝",
+      "kuala-lumpur": "쿠알라룸푸르",
+      "kumamoto": "구마모토",
+      "los-angeles": "로스앤젤레스",
+      "lucknow": "러크나우",
+      "macau": "마카오",
+      "manila": "마닐라",
+      "markham": "마컴",
+      "medan": "메단",
+      "mississauga": "미시소거",
+      "mulheim": "뮐하임",
+      "new-delhi": "뉴델리",
+      "ningbo": "닝보",
+      "odense": "오덴세",
+      "odisha": "오디샤",
+      "orleans": "오를레앙",
+      "paris": "파리",
+      "pekanbaru": "페칸바루",
+      "qingdao": "칭다오",
+      "ruichang": "루이창",
+      "saarbrucken": "자르브뤼켄",
+      "seoul": "서울",
+      "shenzhen": "선전",
+      "singapore": "싱가포르",
+      "suwon": "수원",
+      "sydney": "시드니",
+      "taipei": "타이베이",
+      "tallinn": "탈린",
+      "tokyo": "도쿄",
+      "vantaa": "반타"
+    },
+    "eventTypes": {
+      "open": "오픈",
+      "championship": "선수권",
+      "finals": "파이널",
+      "olympics": "올림픽",
+      "asiangames": "아시안게임"
+    },
+    "categories": {
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
+      "series": "투어",
+      "all": "전체"
+    },
+    "filters": {
+      "all": "전체",
+      "major": "주요 대회",
+      "championship": "선수권",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
+    },
+    "options": {
+      "calendar": "캘린더 앱에 대회 일정 추가하기",
+      "timezonePicker": {
+        "showing": "현재 표시 시간대",
+        "pick": "시간대 선택",
+        "detect": "자동 감지"
+      },
+      "formatPicker": {
+        "title": "시간 형식",
+        "12hr": "12시간제",
+        "24hr": "24시간제"
+      },
+      "button": "완료"
+    },
+    "yearSelector": "연도",
+    "years": {
+      "title": "시즌 선택"
+    },
+    "timezones": {
+      "title": "시간대 설정"
+    },
+    "languageSelector": "언어 선택",
+    "contribute": "언어 추가",
+    "javascript": "최적의 사용 경험을 위해 JavaScript를 활성화해 주세요.",
+    "header": {
+      "title": "배드민턴 대회 일정 캘린더",
+      "subtitle": "{year} BWF 일정"
+    },
+    "form": {
+      "title": "배드민턴 일정 캘린더 만들기",
+      "description": "관심 있는 대회 유형과 등급을 선택해 나만의 배드민턴 캘린더를 만들어 보세요.",
+      "eventTypes": "포함할 대회 유형",
+      "includeOpen": "월드투어 오픈",
+      "includeChampionship": "선수권 (세계선수권, 대륙선수권, 단체전 등)",
+      "includeFinals": "월드투어 파이널",
+      "includeOlympics": "올림픽",
+      "includeAsianGames": "아시안게임",
+      "minCategory": "최소 등급",
+      "onlyMajor": "주요 대회만 보기",
+      "onlyMajorHint": "(Super 1000, 선수권, 파이널, 올림픽, 아시안게임)",
+      "sessionTypes": "포함할 경기일",
+      "includeGroup": "예선·본선",
+      "includeSemifinal": "준결승",
+      "includeFinal": "결승",
+      "alarm": "경기 전 알림",
+      "alarmMinutes": "분 전",
+      "button": "캘린더 만들기",
+      "nonOptionsSelected": "최소 한 가지 대회 유형을 선택해 주세요",
+      "includeUnknown": "라운드가 아직 발표되지 않은 경기일 포함",
+      "guideHint": "처음 구독하시나요? Apple / Google / Outlook 가이드 및 FAQ 보기 →"
+    },
+    "download": {
+      "title": "캘린더 구독 및 다운로드",
+      "webcalTitle": "자동 동기화 캘린더 구독",
+      "webcalDescription": "구독하면 경기 날짜나 일정이 변경될 때 캘린더에 자동으로 반영됩니다.",
+      "webcalButton": "캘린더 구독하기",
+      "gcalTitle": "Google 캘린더에 추가",
+      "gcalNotificationNotice": "참고: Google 캘린더는 외부 구독 링크의 개별 알림 시간을 지원하지 않습니다.",
+      "gcalAddToGoogleCalendar": "Google 캘린더에 추가",
+      "icsTitle": "캘린더 파일(.ics) 다운로드",
+      "icsDescription": "다운로드한 파일을 Outlook, Apple 캘린더 등 원하는 앱으로 가져올 수 있습니다.",
+      "icsButton": "캘린더 파일 다운로드"
+    },
+    "calendar": {
+      "title": "배드민턴",
+      "event": "예정",
+      "description": "대회",
+      "location": "개최지",
+      "alarm": "곧 시작",
+      "cityTbc": "개최 도시 미정",
+      "dateOnlyNotice": "현재 대회 날짜만 발표되어 세부 라운드와 시작 시간은 미정입니다. 종일 일정으로 표시되며 경기 시작 알림은 생성되지 않습니다."
+    },
+    "calendarView": {
+      "viewSwitcher": "보기 전환",
+      "list": "목록",
+      "calendar": "달력",
+      "offSeason": "대회 없음",
+      "eventCount": "{count}개 대회",
+      "emptyMonth": "조건에 맞는 대회가 없습니다",
+      "sameDayEvents": "같은 날 {count}개",
+      "daysCount": "{count}일",
+      "finalDay": "결승일",
+      "scheduleTitle": "대회 일정",
+      "close": "닫기",
+      "tbcLocation": "미정"
+    },
+    "footer": {
+      "coffee": "이 프로젝트 응원하기",
+      "super1000": "BWF Super 1000",
+      "guide": "구독 가이드 & FAQ"
+    },
+    "tournamentPage": {
+      "home": "홈",
+      "h1": "{year} {name}",
+      "statDates": "대회 날짜",
+      "statCity": "개최 도시",
+      "statLevel": "등급",
+      "statDuration": "대회 기간",
+      "daysValue": "{days}일",
+      "cityTbc": "미정",
+      "subscribeCta": "캘린더 구독",
+      "viewSuper1000Cta": "{year} Super 1000 보기",
+      "viewSeasonCta": "{year} 전체 일정으로",
+      "dailyTitle": "일별 일정",
+      "colDay": "경기일",
+      "colDate": "날짜",
+      "colStage": "라운드",
+      "pastEditionsTitle": "{name} 역대 대회",
+      "currentEdition": "현재",
+      "sameMonthTitle": "{month} 기타 대회",
+      "noSameMonth": "이번 달에 다른 발표된 대회가 없습니다."
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "{year} BWF Super 1000 일정",
+      "subtitle": "{year} BWF 월드투어 Super 1000 총 {count}개 대회",
+      "colIndex": "#",
+      "colTournament": "대회명",
+      "colDates": "날짜",
+      "colCity": "개최 도시",
+      "colDetails": "상세",
+      "viewDetail": "보기 →",
+      "subscribeCta": "{year} Super 1000 구독하기",
+      "guideCta": "구독 가이드 & FAQ",
+      "flagshipTitle": "{year} 기타 주요 대회",
+      "otherSeasonTitle": "다른 시즌 보기"
+    },
+    "guidePage": {
+      "breadcrumb": "구독 가이드 & FAQ",
+      "h1": "캘린더 구독 가이드",
+      "subtitle": "BWF 배드민턴 대회 일정을 Apple 캘린더, Google 캘린더, Outlook에 동기화하고 일정 변경을 자동으로 받아보세요.",
+      "tabApple": "Apple 캘린더 (iPhone / Mac)",
+      "tabGoogle": "Google 캘린더",
+      "tabOutlook": "Outlook / 기타 앱",
+      "appleSteps": {
+        "1": "캘린더 만들기 페이지에서 구독할 대회 등급과 라운드를 선택하세요.",
+        "2": "‘캘린더 만들기’를 누른 뒤 iPhone, iPad, Mac에서 ‘캘린더 구독하기’를 눌러 시스템 창에서 확인하세요.",
+        "3": "수동으로 추가하려면 구독 링크를 복사해 Apple 캘린더의 ‘구독 캘린더 추가’에 붙여 넣으세요."
+      },
+      "googleSteps": {
+        "1": "캘린더 만들기 페이지에서 대회를 선택하고 ‘캘린더 만들기’를 누른 뒤 구독 링크를 복사하세요.",
+        "2": "PC 브라우저에서 calendar.google.com을 열고 왼쪽 ‘다른 캘린더’ 옆 ‘+’를 눌러 ‘URL로 추가’를 선택하세요.",
+        "3": "링크를 붙여 넣어 추가하면 모바일 Google 캘린더 앱에도 자동으로 동기화됩니다."
+      },
+      "outlookSteps": {
+        "1": "캘린더 만들기 페이지에서 원하는 대회를 선택해 구독 링크를 생성하세요.",
+        "2": "Outlook 캘린더에서 ‘캘린더 추가’ → ‘웹에서 구독’을 선택하고 링크를 붙여 넣은 뒤 이름을 지정하세요.",
+        "3": "일회성 가져오기만 원하면 캘린더 파일을 다운로드해 바로 열 수 있습니다."
+      },
+      "openGeneratorCta": "캘린더 만들기 열기",
+      "viewSuper1000Cta": "{year} Super 1000 일정 보기",
+      "faqTitle": "자주 묻는 질문",
+      "faq1Q": "캘린더 구독과 파일 다운로드의 차이는 무엇인가요?",
+      "faq1A": "구독을 이용하면 일정 변경 시 자동으로 동기화되고 다음 시즌 일정도 자연스럽게 이어집니다. 파일 다운로드는 일회성 가져오기여서 이후 변경 사항이 자동 반영되지 않습니다.",
+      "faq2Q": "일부 예정 대회가 시작 시간 없이 종일 일정으로 표시되는 이유는 무엇인가요?",
+      "faq2A": "BWF는 보통 대회 직전에 일별 라운드와 경기 시작 시간을 발표합니다. 발표 전까지는 종일 일정으로 표시되며 공식 발표 후 자동으로 업데이트됩니다.",
+      "faq3Q": "일정이 변경되면 캘린더에 중복 일정이 생기나요?",
+      "faq3A": "아니요. 각 경기일은 고유 식별자를 유지하므로 날짜나 라운드가 바뀌어도 기존 일정이 그대로 업데이트됩니다.",
+      "faq4Q": "‘주요 대회’ 필터에는 어떤 대회가 포함되나요?",
+      "faq4A": "BWF Super 1000 대회, 세계선수권·수디르만컵·토마스/우버컵·대륙선수권, BWF 월드투어 파이널, 올림픽 배드민턴이 포함됩니다."
+    }
+  }
+}

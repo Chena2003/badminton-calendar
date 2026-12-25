@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { NextRequest } from 'next/server';
 import { GET } from '../app/api/badminton-calendar/route';
 import { calendarDate, sessionEnd } from '../utils/calendar-date';
+import { LOCALE_CODES } from '../utils/locale-registry';
 
 const all = 'o=1&lc=all&c=1&f=1&y=1&g=1&sg=1&ss=1&sf=1&lang=en';
 async function request(query: string) {
@@ -56,14 +57,40 @@ describe('2027 calendar upgrade', () => {
     expect((await request(all + '&year=' + encodeURIComponent(year))).status).toBe(400);
   });
 
-  it.each(['lang=../en', 'lang=fr', 'a=NaN', 'a=-1', 'lc=900'])('rejects invalid input %s', async query => {
+  it.each(['lang=../en', 'lang=pt', 'lang=xx', 'a=NaN', 'a=-1', 'lc=900'])('rejects invalid input %s', async query => {
     expect((await request(query)).status).toBe(400);
   });
 
-  it.each(['en', 'zh', 'zh-HK'])('supports %s on the new data', async lang => {
+  it.each([...LOCALE_CODES])('supports %s on the 2027 data with valid ICS and localized fields', async lang => {
     const response = await request('o=1&c=1&f=1&lc=all&year=2027&lang=' + lang);
     expect(response.status).toBe(200);
-    expect((await response.text()).match(/BEGIN:VEVENT/g)).toHaveLength(312);
+    expect(response.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    const ics = unfold(await response.text());
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(312);
+    expect(ics).toContain('UID:2027-all-england-open-2027-day1');
+  });
+
+  it('exports localized tournament names and localized host cities in ICS across scripts', async () => {
+    const samples: Array<{ lang: string; expectedRace: string; expectedCity: string }> = [
+      { lang: 'ja', expectedRace: '全英オープン', expectedCity: 'バーミンガム' },
+      { lang: 'ko', expectedRace: '전영 오픈', expectedCity: '버밍엄' },
+      { lang: 'th', expectedRace: 'ออลอิงแลนด์ โอเพ่น', expectedCity: 'เบอร์มิงแฮม' },
+      { lang: 'hi', expectedRace: 'ऑल इंग्लैंड ओपन', expectedCity: 'नई दिल्ली' },
+      { lang: 'de', expectedRace: 'Badminton-WM', expectedCity: 'Mülheim an der Ruhr' },
+      { lang: 'fr', expectedRace: 'Championnats du monde', expectedCity: 'Bâle' },
+      { lang: 'es', expectedRace: 'Campeonato Mundial de Bádminton', expectedCity: 'Nueva Delhi' },
+      { lang: 'id', expectedRace: 'Kejuaraan Dunia BWF', expectedCity: 'Singapura' },
+    ];
+
+    for (const sample of samples) {
+      const response = await request(`o=1&c=1&f=1&lc=all&year=2027&lang=${sample.lang}`);
+      expect(response.status).toBe(200);
+      const ics = unfold(await response.text());
+      expect(ics).toContain(sample.expectedRace);
+      expect(ics).toContain(`LOCATION:${sample.expectedCity}`);
+      // Ensure non-Chinese ICS feeds never leak raw Chinese TBC strings
+      expect(ics).not.toContain('举办城市待定');
+    }
   });
 
   it.each(['America/Los_Angeles', 'Asia/Tokyo', 'Pacific/Honolulu'])('does not shift all-day dates in %s', zone => {

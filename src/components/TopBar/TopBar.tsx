@@ -1,11 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-
-const LanguageSelector = dynamic(
-  () => import('../../components/LanguageSelector/LanguageSelector'),
-  { ssr: false },
-);
+import LanguageSelector from '../../components/LanguageSelector/LanguageSelector';
 
 const YearSelector = dynamic(
   () => import('../../components/YearSelector/YearSelector'),

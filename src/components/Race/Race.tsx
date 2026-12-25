@@ -1,9 +1,13 @@
 'use client';
 
 import dayjs from 'dayjs';
-import { calendarDate, sessionEnd } from '../../utils/calendar-date';
-import dayjstimezone from 'dayjs/plugin/timezone';
-import dayjsutc from 'dayjs/plugin/utc';
+import { sessionEnd } from '../../utils/calendar-date';
+import { formatShortDate, formatTime } from '../../utils/locale-format';
+import {
+  resolveLocalizedLocationWithTranslator,
+  resolveLocalizedRaceNameWithTranslator,
+  tryTranslateKey,
+} from '../../utils/location-i18n';
 import { useTranslations, useLocale } from 'next-intl';
 import { usePlausible } from 'next-plausible';
 import React, { useState } from 'react';
@@ -17,9 +21,6 @@ import TBCBadge from '../Badges/TBCBadge';
 import RaceTR from '../Race/RaceTR';
 import Toggle from '../Toggle/Toggle';
 
-dayjs.extend(dayjsutc);
-dayjs.extend(dayjstimezone);
-
 export interface RaceRow {
   isNextRace: boolean;
   hasOccured: boolean;
@@ -27,7 +28,9 @@ export interface RaceRow {
   index: number;
   item: RaceModel;
   collapsed: boolean;
-  config: any;
+  config: {
+    featuredSessions: string[];
+  };
   currentTime: Date;
   timezone?: string;
 }
@@ -47,13 +50,10 @@ const Race = ({
 
   const { timezone: userTimezone, timeFormat } = useUserContext();
   const timezone = pageTimezone ?? userTimezone;
-  const [collapsed, setCollapsed] = useState<Boolean>(!isNextRace);
+  const resolvedTimeFormat: 12 | 24 = timeFormat == 12 ? 12 : 24;
+  const [collapsed, setCollapsed] = useState<boolean>(!isNextRace);
 
-  // 根据语言环境选择日期格式
-  const isChineseLocale = locale === 'zh' || locale === 'zh-HK';
-  const dateFormat = isChineseLocale ? 'M月D日' : 'D MMM';
-
-  const handleRowClick = (event: React.MouseEvent<HTMLTableRowElement>) => {
+  const handleRowClick = () => {
     plausible(!collapsed ? 'Closed Event' : 'Opened Event', {
       props: {
         event: item.slug,
@@ -63,20 +63,17 @@ const Race = ({
     setCollapsed(!collapsed);
   };
 
-  // Translate race title or fall back to name based on locale
-  const raceTitle =
-    item.localeKey &&
-    t(`races.${item.localeKey}`) != `All.races.${item.localeKey}`
-      ? t(`races.${item.localeKey}`)
-      : locale === 'en' && item.englishName
-      ? item.englishName
-      : item.name;
-
-  // Select location based on locale
+  const raceTitle = resolveLocalizedRaceNameWithTranslator(item, locale, t);
+  const localizedLocation = resolveLocalizedLocationWithTranslator(
+    item,
+    locale,
+    t,
+  );
   const raceLocation =
-    locale === 'en' && item.englishLocation
-      ? item.englishLocation
-      : item.location;
+    localizedLocation ??
+    (item.locationTbc
+      ? tryTranslateKey(t, 'calendar.cityTbc') ?? t('calendarView.tbcLocation')
+      : undefined);
 
   const hasMultipleFeaturedEvents = config.featuredSessions.length !== 1;
 
@@ -166,8 +163,11 @@ const Race = ({
                 {collapsed &&
                   item.sessions &&
                   item.sessions[config.featuredSessions[0]] &&
-                  calendarDate(item.sessions[config.featuredSessions[0]], timezone)
-                    .format(dateFormat)}
+                  formatShortDate(
+                    item.sessions[config.featuredSessions[0]],
+                    locale,
+                    timezone,
+                  )}
               </span>
             </td>
             <td
@@ -179,8 +179,12 @@ const Race = ({
                   {collapsed &&
                     item.sessions &&
                     item.sessions[config.featuredSessions[0]] &&
-                    calendarDate(item.sessions[config.featuredSessions[0]], timezone)
-                      .format(timeFormat == 12 ? 'h:mm A' : 'HH:mm')}
+                    formatTime(
+                      item.sessions[config.featuredSessions[0]],
+                      locale,
+                      resolvedTimeFormat,
+                      timezone,
+                    )}
                 </span>
               </div>
             </td>
@@ -189,16 +193,24 @@ const Race = ({
           <td className={`${titleRowClasses(race)} whitespace-nowrap`}>
             <div className="text-right pr-2 md:pr-4">
               <span className={titleRowTextClasses(race)}>
-                {item.sessions &&
-                calendarDate(item.sessions[firstEventSessionKey], timezone)
-                  .format(dateFormat) !=
-                  calendarDate(item.sessions[lastEventSessionKey], timezone)
-                    .format(dateFormat)
-                  ? `${calendarDate(item.sessions[firstEventSessionKey], timezone)
-                      .format(dateFormat)} - ${calendarDate(item.sessions[lastEventSessionKey], timezone)
-                      .format(dateFormat)}`
-                  : `${calendarDate(item.sessions[lastEventSessionKey], timezone)
-                      .format(dateFormat)}`}
+                {(() => {
+                  if (!item.sessions || !firstEventSessionKey || !lastEventSessionKey) {
+                    return '';
+                  }
+                  const firstLabel = formatShortDate(
+                    item.sessions[firstEventSessionKey],
+                    locale,
+                    timezone,
+                  );
+                  const lastLabel = formatShortDate(
+                    item.sessions[lastEventSessionKey],
+                    locale,
+                    timezone,
+                  );
+                  return firstLabel !== lastLabel
+                    ? `${firstLabel} - ${lastLabel}`
+                    : lastLabel;
+                })()}
               </span>
             </div>
           </td>
@@ -209,19 +221,16 @@ const Race = ({
     </tbody>
   );
 
-  function sessionRows(props: RaceRow, collapsed: Boolean) {
+  function sessionRows(props: RaceRow, isCollapsed: boolean) {
     if (Object.keys(props.item.sessions).length != 0) {
-      var rows: React.ReactElement[] = [];
+      const rows: React.ReactElement[] = [];
 
-      var keys = Object.keys(props.item.sessions);
+      const keys = Object.keys(props.item.sessions);
 
       keys.forEach(function (sessionKey) {
-        // Translate session title or fallback to session key
-
         const sessionTitle =
-          t(`schedule.${sessionKey}`) != `All.schedule.${sessionKey}`
-            ? t(`schedule.${sessionKey}`)
-            : sessionKey.replace(/./, (x) => x.toUpperCase());
+          tryTranslateKey(t, `schedule.${sessionKey}`) ??
+          sessionKey.replace(/./, (x) => x.toUpperCase());
 
         const hasOccured = sessionEnd(props.item.sessions[sessionKey])
           .isBefore(dayjs(props.currentTime));
@@ -233,7 +242,7 @@ const Race = ({
             date={props.item.sessions[sessionKey]}
             isNextRace={isNextRace}
             sessionTitle={sessionTitle}
-            collapsed={collapsed}
+            collapsed={isCollapsed}
             hasMultipleFeaturedEvents={hasMultipleFeaturedEvents}
             hasOccured={hasOccured}
             isFeaturedSession={config.featuredSessions.includes(sessionKey)}
