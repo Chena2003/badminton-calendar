@@ -37,8 +37,6 @@
     "badminton": {
       "title": "Badminton Schedule Calendar",
       "subtitle": "BWF World Tour and international tournaments",
-      "seasonLink": "{year} schedule",
-      "seasonSummary": "{year} season · {count} tournaments · {major} major events",
       "footnote": "All times are local and subject to change.",
       "seo": {
         "description": "Check the {year} badminton schedule, filter BWF tournaments by level and add events to Google Calendar or Apple Calendar with an ICS subscription.",

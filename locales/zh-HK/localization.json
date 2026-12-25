@@ -37,8 +37,6 @@
     "badminton": {
       "title": "羽毛球賽程日曆",
       "subtitle": "世界羽聯巡迴賽及國際羽毛球賽事",
-      "seasonLink": "{year} 年賽程",
-      "seasonSummary": "{year} 賽季共 {count} 站賽事，其中 {major} 站為重點賽事",
       "footnote": "所有時間均為當地時間,可能會有變動。",
       "seo": {
         "description": "查看 {year} 年世界羽聯羽毛球賽程，按賽事級別篩選比賽，查詢日期及舉辦地點。可訂閱至 Apple 日曆、Google 日曆或下載 ICS 檔案。",
