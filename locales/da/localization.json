@@ -1,0 +1,380 @@
+{
+  "All": {
+    "date": "Dato",
+    "time": "Tid",
+    "showPreviousRaces": "Vis tidligere turneringer",
+    "hidePreviousRaces": "Skjul tidligere turneringer",
+    "badges": {
+      "tbc": "Afventer",
+      "tbc_title": "Afventer bekræftelse",
+      "canceled": "Aflyst",
+      "next": "Næste",
+      "major": "Stor turnering"
+    },
+    "sessionTypes": {
+      "group": "Indledende runder",
+      "semifinal": "Semifinaler",
+      "final": "Finaler",
+      "unknown": "Runde ikke offentliggjort"
+    },
+    "schedule": {
+      "day1": "Dag 1",
+      "day2": "Dag 2",
+      "day3": "Dag 3",
+      "day4": "Dag 4",
+      "day5": "Dag 5",
+      "day6": "Dag 6",
+      "day7": "Dag 7",
+      "day8": "Dag 8",
+      "day9": "Dag 9",
+      "day10": "Dag 10",
+      "group": "Indledende runder",
+      "semifinal": "Semifinaler",
+      "final": "Finaler",
+      "day11": "Dag 11",
+      "day12": "Dag 12"
+    },
+    "badminton": {
+      "title": "Badmintonkalender",
+      "subtitle": "BWF World Tour og internationale turneringer",
+      "footnote": "Alle tider er lokale og kan ændres.",
+      "seo": {
+        "description": "Se BWF-badmintonkalenderen for {year}, filtrer turneringer efter niveau og abonner direkte i Apple Kalender eller Google Kalender.",
+        "keywords": "badminton,kalender,program,BWF,{year},denmark open,all england,VM i badminton",
+        "title": "BWF Badmintonkalender | Turneringer, datoer & kalenderabonnement"
+      }
+    },
+    "share": {
+      "season": {
+        "title": "BWF Badmintonkalender {year}",
+        "description": "Find datoer og værtsbyer for BWF World Tour {year}, VM i badminton og BWF World Tour Finals."
+      },
+      "subscribe": {
+        "title": "Abonner på badmintonkalenderen",
+        "description": "Vælg turneringsniveauer og runder, og abonner i Apple Kalender eller Google Kalender, eller hent en kalenderfil."
+      },
+      "years": {
+        "title": "Badmintonkalender efter sæson",
+        "description": "Vælg en sæson for at se datoer og værtsbyer for internationale badmintonturneringer."
+      },
+      "timezones": {
+        "title": "Badmintonkalender efter tidszone",
+        "description": "Vælg en tidszone til visning. Heldagsbegivenheder beholder turneringens lokale datoer."
+      },
+      "timezone": {
+        "title": "Badmintonkalender for {timezone}",
+        "description": "Se badmintonkalenderen i {timezone}. Heldagsbegivenheder beholder turneringens lokale datoer."
+      },
+      "tournament": {
+        "title": "{name} {year} — Datoer, værtsby og program",
+        "description": "Se datoer for {name} {year} ({dates}), værtsby ({location}) og dagsprogram. Abonner på BWF-kalenderen i Apple Kalender eller Google Kalender."
+      },
+      "super1000": {
+        "title": "BWF Super 1000 {year} — Alle {count} turneringer",
+        "description": "Komplet oversigt over BWF World Tour Super 1000 i {year} med datoer, værtsbyer, store mesterskaber og automatisk kalenderabonnement."
+      },
+      "guide": {
+        "title": "Guide til BWF-badmintonkalender & FAQ",
+        "description": "Trin-for-trin-guide til at tilføje BWF-turneringer i Apple Kalender, Google Kalender og Outlook samt svar på ofte stillede spørgsmål."
+      }
+    },
+    "races": {
+      "malaysia-open": "Malaysia Open",
+      "india-open": "India Open",
+      "indonesia-masters": "Indonesia Masters",
+      "thailand-masters": "Thailand Masters",
+      "german-open": "German Open",
+      "all-england-open": "All England",
+      "swiss-open": "Swiss Open",
+      "china-open": "China Open",
+      "singapore-open": "Singapore Open",
+      "malaysia-masters": "Malaysia Masters",
+      "thailand-open": "Thailand Open",
+      "indonesia-open": "Indonesia Open",
+      "australia-open": "Australian Open",
+      "japan-open": "Japan Open",
+      "korea-open": "Korea Open",
+      "chinese-taipei-open": "Taipei Open",
+      "china-masters": "China Masters",
+      "world-championships": "VM i badminton",
+      "hong-kong-open": "Hong Kong Open",
+      "vietnam-open": "Vietnam Open",
+      "arctic-open": "Arctic Open",
+      "denmark-open": "Denmark Open",
+      "french-open": "French Open",
+      "hylo-open": "HYLO Open",
+      "fuzhou-china-masters": "Fuzhou China Masters",
+      "shenzhen-china-masters": "Shenzhen China Masters",
+      "korea-masters": "Korea Masters",
+      "world-tour-finals": "BWF World Tour Finals",
+      "asian-games": "Asian Games",
+      "syed-modi-international": "Syed Modi International",
+      "guwahati-masters": "Guwahati Masters",
+      "odisha-masters": "Odisha Masters",
+      "ruichang-china-masters": "Ruichang China Masters",
+      "orleans-masters": "Orléans Masters",
+      "asian-championships": "Asiatiske mesterskaber",
+      "european-championships": "EM i badminton",
+      "thomas-and-uber-cup": "Thomas & Uber Cup",
+      "macau-open": "Macau Open",
+      "us-open": "US Open",
+      "canada-open": "Canada Open",
+      "abu-dhabi-masters": "Abu Dhabi Masters",
+      "kumamoto-japan-masters": "Kumamoto Masters Japan",
+      "kaohsiung-masters": "Kaohsiung Masters",
+      "philippine-open": "Philippine Open",
+      "china-super-100": "China Super 100",
+      "malaysia-super-100": "Malaysia Super 100",
+      "indonesia-super-100-1": "Indonesia Super 100 (1)",
+      "indonesia-super-100-2": "Indonesia Super 100 (2)",
+      "european-mixed-team-championships": "EM for blandede hold",
+      "african-mixed-team-championships": "Afrikamesterskaber for blandede hold",
+      "asian-mixed-team-championships": "Asienmesterskaber for blandede hold",
+      "african-championships": "Afrikamesterskaber (individuelt)",
+      "pan-am-championships": "Pan Am-mesterskaber (individuelt)",
+      "sudirman-cup": "Sudirman Cup",
+      "india-super-100-2": "India Super 100 (2)",
+      "oceania-team-championships": "Oceanien-holdmesterskaber (herrer & damer)",
+      "oceania-championships": "Oceanien-mesterskaber",
+      "pan-am-team-cup": "Pan Am-holdcup (herrer & damer)"
+    },
+    "locations": {
+      "algiers": "Algier",
+      "bangkok": "Bangkok",
+      "basel": "Basel",
+      "beijing": "Beijing",
+      "birmingham": "Birmingham",
+      "changzhou": "Changzhou",
+      "chengdu": "Chengdu",
+      "council-bluffs": "Council Bluffs",
+      "dubai": "Dubai",
+      "fuzhou": "Fuzhou",
+      "guatemala-city": "Guatemala City",
+      "guwahati": "Guwahati",
+      "hangzhou": "Hangzhou",
+      "ho-chi-minh-city": "Ho Chi Minh City",
+      "hong-kong": "Hongkong",
+      "horsens": "Horsens",
+      "huelva": "Huelva",
+      "iksan": "Iksan",
+      "jakarta": "Jakarta",
+      "kaohsiung": "Kaohsiung",
+      "kuala-lumpur": "Kuala Lumpur",
+      "kumamoto": "Kumamoto",
+      "los-angeles": "Los Angeles",
+      "lucknow": "Lucknow",
+      "macau": "Macao",
+      "manila": "Manila",
+      "markham": "Markham",
+      "medan": "Medan",
+      "mississauga": "Mississauga",
+      "mulheim": "Mülheim",
+      "new-delhi": "New Delhi",
+      "ningbo": "Ningbo",
+      "odense": "Odense",
+      "odisha": "Odisha",
+      "orleans": "Orléans",
+      "paris": "Paris",
+      "pekanbaru": "Pekanbaru",
+      "qingdao": "Qingdao",
+      "ruichang": "Ruichang",
+      "saarbrucken": "Saarbrücken",
+      "seoul": "Seoul",
+      "shenzhen": "Shenzhen",
+      "singapore": "Singapore",
+      "suwon": "Suwon",
+      "sydney": "Sydney",
+      "taipei": "Taipei",
+      "tallinn": "Tallinn",
+      "tokyo": "Tokyo",
+      "vantaa": "Vantaa"
+    },
+    "eventTypes": {
+      "open": "Open",
+      "championship": "Mesterskab",
+      "finals": "Finals",
+      "olympics": "OL",
+      "asiangames": "Asian Games"
+    },
+    "categories": {
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
+      "series": "Tour",
+      "all": "Alle"
+    },
+    "filters": {
+      "all": "Alle",
+      "major": "Store",
+      "championship": "Mesterskab",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
+    },
+    "options": {
+      "calendar": "Tilføj programmet til din kalenderapp",
+      "timezonePicker": {
+        "showing": "Viser tider i tidszonen",
+        "pick": "Vælg tidszone",
+        "detect": "Registrer automatisk"
+      },
+      "formatPicker": {
+        "title": "Tidsformat",
+        "12hr": "12-timers",
+        "24hr": "24-timers"
+      },
+      "button": "Færdig"
+    },
+    "yearSelector": "År",
+    "years": {
+      "title": "Vælg sæson"
+    },
+    "timezones": {
+      "title": "Tidszone"
+    },
+    "languageSelector": "Vælg sprog",
+    "contribute": "Tilføj sprog",
+    "javascript": "Aktiver JavaScript for den bedste oplevelse med Badmintonkalenderen.",
+    "header": {
+      "title": "Badmintonkalender",
+      "subtitle": "{year} BWF-program"
+    },
+    "form": {
+      "title": "Opret din badmintonkalender",
+      "description": "Vælg de turneringstyper og niveauer, du vil følge, og opret et personligt kalenderfeed.",
+      "eventTypes": "Medtag turneringstyper",
+      "includeOpen": "Open / World Tour",
+      "includeChampionship": "Mesterskaber (VM, EM, holdmesterskaber m.fl.)",
+      "includeFinals": "World Tour Finals",
+      "includeOlympics": "OL",
+      "includeAsianGames": "Asian Games",
+      "minCategory": "Mindste niveau",
+      "onlyMajor": "Vis kun store turneringer",
+      "onlyMajorHint": "(Super 1000, mesterskaber, Finals, OL, Asian Games)",
+      "sessionTypes": "Medtag kampdage",
+      "includeGroup": "Indledende runder",
+      "includeSemifinal": "Semifinaler",
+      "includeFinal": "Finaler",
+      "alarm": "Påmindelse før kamp",
+      "alarmMinutes": "minutter",
+      "button": "Opret kalender",
+      "nonOptionsSelected": "Vælg mindst én turneringstype",
+      "includeUnknown": "Medtag datoer hvor runder endnu ikke er offentliggjort",
+      "guideHint": "Første gang du abonnerer? Læs guiden til Apple / Google / Outlook & FAQ →"
+    },
+    "download": {
+      "title": "Abonner eller hent kalender",
+      "webcalTitle": "Automatisk kalenderabonnement",
+      "webcalDescription": "Når du abonnerer, synkroniseres kalenderen automatisk ved dato- eller programændringer.",
+      "webcalButton": "Abonner på kalender",
+      "gcalTitle": "Tilføj til Google Kalender",
+      "gcalNotificationNotice": "Bemærk: Google Kalender understøtter ikke egne påmindelsestider fra kalenderlinks.",
+      "gcalAddToGoogleCalendar": "Tilføj til Google Kalender",
+      "icsTitle": "Hent kalenderfil (.ics)",
+      "icsDescription": "Når du har hentet filen, kan du importere den i Outlook, Apple Kalender og andre apps.",
+      "icsButton": "Hent kalenderfil"
+    },
+    "calendar": {
+      "title": "Badminton",
+      "event": "Kommende",
+      "description": "Turnering",
+      "location": "By",
+      "alarm": "Starter snart",
+      "cityTbc": "Værtsby afventer",
+      "dateOnlyNotice": "Kun datoer er offentliggjort: runder og starttider er endnu ikke fastlagt. Begivenheder vises som heldagsbegivenheder uden kamppåmindelser."
+    },
+    "calendarView": {
+      "viewSwitcher": "Visning",
+      "list": "Liste",
+      "calendar": "Kalender",
+      "offSeason": "Ingen",
+      "eventCount": "{count} turn.",
+      "emptyMonth": "Ingen matchende turneringer",
+      "sameDayEvents": "{count} turn.",
+      "daysCount": "{count} d.",
+      "finalDay": "Finaler",
+      "scheduleTitle": "Turneringsprogram",
+      "close": "Luk",
+      "tbcLocation": "Afventer"
+    },
+    "footer": {
+      "coffee": "Støt projektet med en kop kaffe",
+      "super1000": "BWF Super 1000",
+      "guide": "Abonnementsguide & FAQ"
+    },
+    "tournamentPage": {
+      "home": "Forside",
+      "h1": "{name} {year}",
+      "statDates": "Datoer",
+      "statCity": "Værtsby",
+      "statLevel": "Niveau",
+      "statDuration": "Varighed",
+      "daysValue": "{days} dage",
+      "cityTbc": "Afventer",
+      "subscribeCta": "Abonner på kalender",
+      "viewSuper1000Cta": "Se Super 1000 {year}",
+      "viewSeasonCta": "Tilbage til {year}-programmet",
+      "dailyTitle": "Dagsprogram",
+      "colDay": "Dag",
+      "colDate": "Dato",
+      "colStage": "Runde",
+      "pastEditionsTitle": "{name} — Tidligere udgaver",
+      "currentEdition": "Aktuel",
+      "sameMonthTitle": "Andre turneringer i {month}",
+      "noSameMonth": "Ingen andre offentliggjorte turneringer i denne måned."
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "BWF Super 1000 {year}",
+      "subtitle": "{count} Super 1000-turneringer i BWF World Tour-sæsonen {year}",
+      "colIndex": "#",
+      "colTournament": "Turnering",
+      "colDates": "Datoer",
+      "colCity": "Værtsby",
+      "colDetails": "Detaljer",
+      "viewDetail": "Se →",
+      "subscribeCta": "Abonner på Super 1000 {year}",
+      "guideCta": "Abonnementsguide & FAQ",
+      "flagshipTitle": "Øvrige store mesterskaber i {year}",
+      "otherSeasonTitle": "Se andre sæsoner"
+    },
+    "guidePage": {
+      "breadcrumb": "Abonnementsguide & FAQ",
+      "h1": "Guide til kalenderabonnement",
+      "subtitle": "Synkroniser BWF-badmintonturneringer med Apple Kalender, Google Kalender eller Outlook med automatiske opdateringer.",
+      "tabApple": "Apple Kalender (iPhone / Mac)",
+      "tabGoogle": "Google Kalender",
+      "tabOutlook": "Outlook / Andre apps",
+      "appleSteps": {
+        "1": "Åbn kalenderbyggeren og vælg de turneringsniveauer og runder, du vil følge.",
+        "2": "Klik på Opret kalender, tryk derefter på Abonner på kalender på iPhone, iPad eller Mac og bekræft i vinduet.",
+        "3": "Vil du tilføje manuelt, så kopier linket og indsæt det under Tilføj abonnementskalender i Apple Kalender."
+      },
+      "googleSteps": {
+        "1": "Åbn kalenderbyggeren, vælg dine turneringer, klik på Opret kalender og kopier abonnementslinket.",
+        "2": "Åbn calendar.google.com på computer, klik på '+' ved 'Andre kalendere' og vælg 'Fra webadresse'.",
+        "3": "Indsæt linket og tilføj kalenderen. Google Kalender på din mobil synkroniserer automatisk."
+      },
+      "outlookSteps": {
+        "1": "Åbn kalenderbyggeren, vælg dine turneringer og generer dit abonnementslink.",
+        "2": "I Outlook Kalender vælger du 'Tilføj kalender' → 'Abonner fra internettet', indsætter linket og navngiver kalenderen.",
+        "3": "Foretrækker du en engangsimport, kan du blot hente kalenderfilen og åbne den direkte."
+      },
+      "openGeneratorCta": "Åbn kalenderbyggeren",
+      "viewSuper1000Cta": "Se Super 1000-program {year}",
+      "faqTitle": "Ofte stillede spørgsmål",
+      "faq1Q": "Hvad er forskellen på at abonnere og hente en kalenderfil?",
+      "faq1A": "Et abonnement opdateres automatisk ved datoændringer og fortsætter gnidningsfrit ind i næste sæson. En hentet fil er en engangsimport uden automatiske opdateringer.",
+      "faq2Q": "Hvorfor vises nogle kommende turneringer som heldagsbegivenheder uden starttid?",
+      "faq2A": "BWF offentliggør typisk først de daglige runder og kamptider tættere på turneringsstart. Indtil da vises dagene som heldagsbegivenheder og opdateres automatisk senere.",
+      "faq3Q": "Giver opdateringer dubletter i min kalender?",
+      "faq3A": "Nej. Hver kampdag har en fast reference, så ændringer af dato eller runde opdaterer de eksisterende begivenheder direkte.",
+      "faq4Q": "Hvilke turneringer indgår i filteret 'Store'?",
+      "faq4A": "Det dækker BWF Super 1000-turneringer, mesterskaber (VM, Sudirman Cup, Thomas & Uber Cup, EM m.fl.), BWF World Tour Finals og OL."
+    }
+  }
+}

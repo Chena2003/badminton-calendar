@@ -3,6 +3,12 @@ import { createEvents, type EventAttributes } from 'ics';
 import dayjs from 'dayjs';
 import { getSubscriptionYears } from '../../../../build/calendar-years';
 import { calendarConfig, loadCalendarYear } from '../../../utils/calendar-data';
+import { isChineseLocale, isSupportedLocale } from '../../../utils/locale-registry';
+import {
+  resolveLocalizedLocation,
+  resolveLocalizedRaceName,
+} from '../../../utils/location-i18n';
+import { localizedPath } from '../../../utils/page-alternates';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -33,7 +39,7 @@ export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
     const language = searchParams.get('lang') || 'zh';
-    if (!['zh', 'zh-HK', 'en'].includes(language)) {
+    if (!isSupportedLocale(language)) {
       return NextResponse.json({error: 'Unsupported language'}, {status: 400});
     }
     const alarmMinutes = Number(searchParams.get('a') || '0');
@@ -94,9 +100,13 @@ export async function GET(request: NextRequest) {
         for (const [dayKey, dateStr] of Object.entries(race.sessions || {})) {
           const sessionType = race.sessionTypes?.[dayKey] || 'group';
           if (!(sessionFilters[sessionType] ?? filters.includeUnknown)) continue;
-          const raceName = strings.races?.[race.localeKey] ||
-            (language === 'en' ? race.englishName || race.name : race.name);
-          const location = language === 'en' ? race.englishLocation || race.location : race.location;
+          const raceName = resolveLocalizedRaceName(race, language, strings.races);
+          const location =
+            resolveLocalizedLocation(race, language, strings.locations) ??
+            strings.calendar?.cityTbc ??
+            (isChineseLocale(language)
+              ? race.location
+              : race.englishLocation || race.location);
           const sessionName = sessionType === 'unknown'
             ? (strings.schedule?.[dayKey] || dayKey) + ' — ' + strings.sessionTypes.unknown
             : strings.sessionTypes?.[sessionType] || config.sessionTypes[sessionType]?.name || sessionType;
@@ -112,7 +122,7 @@ export async function GET(request: NextRequest) {
             description: raceName + '\n' + location +
               (race.dateOnly ? '\n' + strings.calendar.dateOnlyNotice : ''),
             location,
-            url: 'https://' + config.url + '/year/' + year + '#' + race.slug,
+            url: 'https://' + config.url + localizedPath(language, '/year/' + year) + '#' + race.slug,
             uid: year + '-' + race.slug + '-' + dayKey,
             productId: config.url,
             status: race.canceled ? 'CANCELLED' : race.tbc ? 'TENTATIVE' : 'CONFIRMED',

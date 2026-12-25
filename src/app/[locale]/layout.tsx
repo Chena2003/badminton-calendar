@@ -12,7 +12,7 @@ import {
   getMessages,
   setRequestLocale,
 } from 'next-intl/server';
-import i18nConfig from '../../i18nConfig.js';
+import { isAppLocale } from '../../routing';
 import { calendarConfig } from '../../utils/calendar-data';
 
 interface Props {
@@ -52,7 +52,7 @@ const leagueSpartan = League_Spartan({
 export default async function RootLayout({ children, params }: Props) {
   const { locale } = await params;
 
-  if (!i18nConfig.locales.includes(locale as any)) notFound();
+  if (!isAppLocale(locale)) notFound();
 
   setRequestLocale(locale);
 

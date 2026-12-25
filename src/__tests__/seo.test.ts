@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, test, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import robots from '../app/robots';
@@ -17,6 +19,21 @@ import {
   getDefaultDisplayYear,
   loadCalendarYear,
 } from '../utils/calendar-data';
+import {
+  detectLocaleFromAcceptLanguage,
+  LOCALE_CODES,
+  OG_LOCALE_MAP,
+} from '../utils/locale-registry';
+import {
+  normalizeLocationKey,
+  resolveLocalizedLocation,
+  resolveLocalizedRaceName,
+} from '../utils/location-i18n';
+import {
+  formatMonthTitle,
+  formatShortDate,
+  formatWeekdayNarrowList,
+} from '../utils/locale-format';
 import {
   buildSeasonGraphJsonLd,
   serializeJsonLd,
@@ -41,8 +58,9 @@ describe('calendar search metadata', () => {
     expect(current.description).toContain(String(getDefaultDisplayYear()));
     expect(current.keywords).toContain('BWF');
     expect(current.openGraph?.locale).toBe('zh_CN');
+    expect(current.openGraph?.alternateLocale).toHaveLength(LOCALE_CODES.length - 1);
     expect(current.openGraph?.alternateLocale).toEqual(
-      expect.arrayContaining(['en_US', 'zh_HK']),
+      expect.arrayContaining(['en_US', 'zh_HK', 'ja_JP', 'id_ID', 'th_TH', 'de_DE']),
     );
     expect(current.twitter?.title).toBe(current.title);
 
@@ -70,6 +88,48 @@ describe('calendar search metadata', () => {
     expect(season?.lastModified).toBeInstanceOf(Date);
   });
 
+  test('sitemap includes all 13 locales with symmetric hreflang alternates and x-default', async () => {
+    const entries = await sitemap();
+    const expectedLanguages = [...LOCALE_CODES, 'x-default'];
+
+    // Spot-check homepage across all 13 locales for strict bidirectional hreflang symmetry
+    const homeUrls = new Set(
+      LOCALE_CODES.map((code) =>
+        code === 'en'
+          ? `https://${calendarConfig.url}/`
+          : `https://${calendarConfig.url}/${code}`,
+      ),
+    );
+    const homeEntries = entries.filter((entry) => homeUrls.has(entry.url));
+    expect(homeEntries).toHaveLength(LOCALE_CODES.length);
+
+    const referenceAlternates = homeEntries[0].alternates?.languages;
+    expect(referenceAlternates).toBeDefined();
+    expect(Object.keys(referenceAlternates!).sort()).toEqual(
+      expectedLanguages.sort(),
+    );
+    expect(referenceAlternates!['x-default']).toBe(
+      `https://${calendarConfig.url}/`,
+    );
+
+    for (const entry of homeEntries) {
+      expect(entry.alternates?.languages).toEqual(referenceAlternates);
+    }
+
+    // Spot-check a 2027 tournament page across all 13 locales
+    for (const code of LOCALE_CODES) {
+      const expectedUrl =
+        code === 'en'
+          ? `https://${calendarConfig.url}/tournament/all-england-open-2027`
+          : `https://${calendarConfig.url}/${code}/tournament/all-england-open-2027`;
+      const match = entries.find((entry) => entry.url === expectedUrl);
+      expect(match).toBeDefined();
+      expect(Object.keys(match?.alternates?.languages ?? {})).toHaveLength(
+        LOCALE_CODES.length + 1,
+      );
+    }
+  });
+
   test('robots explicitly welcomes search and AI citation crawlers', () => {
     const config = robots();
     const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
@@ -85,6 +145,124 @@ describe('calendar search metadata', () => {
       ]),
     );
     expect(config.sitemap).toBe(`https://${calendarConfig.url}/sitemap.xml`);
+  });
+});
+
+describe('13-locale registry, location normalization, and Intl formatting', () => {
+  test('detectLocaleFromAcceptLanguage handles weights, scripts, and legacy Indonesian code', () => {
+    expect(detectLocaleFromAcceptLanguage('ja-JP,ja;q=0.9,en;q=0.8')).toBe('ja');
+    expect(detectLocaleFromAcceptLanguage('id-ID,id;q=0.9')).toBe('id');
+    expect(detectLocaleFromAcceptLanguage('in-ID,en;q=0.8')).toBe('id');
+    expect(detectLocaleFromAcceptLanguage('zh-TW,zh;q=0.9')).toBe('zh-HK');
+    expect(detectLocaleFromAcceptLanguage('zh-Hant-HK,zh;q=0.9')).toBe('zh-HK');
+    expect(detectLocaleFromAcceptLanguage('zh-Hans-SG,en;q=0.8')).toBe('zh');
+    expect(detectLocaleFromAcceptLanguage('fr-CA;q=0.5,ko-KR;q=0.9')).toBe('ko');
+    expect(detectLocaleFromAcceptLanguage('ja;q=0,de-AT;q=0.8')).toBe('de');
+    expect(detectLocaleFromAcceptLanguage('ms-MY,en;q=0.7')).toBe('ms');
+    expect(detectLocaleFromAcceptLanguage('th-TH,th;q=0.9')).toBe('th');
+    expect(detectLocaleFromAcceptLanguage('hi-IN,en;q=0.8')).toBe('hi');
+    expect(detectLocaleFromAcceptLanguage('da-DK,da;q=0.9')).toBe('da');
+    expect(detectLocaleFromAcceptLanguage('es-MX,es;q=0.9')).toBe('es');
+    expect(detectLocaleFromAcceptLanguage('fr-FR,fr;q=0.9')).toBe('fr');
+    expect(detectLocaleFromAcceptLanguage('pt-BR,pt;q=0.9')).toBe('en');
+    expect(detectLocaleFromAcceptLanguage(null)).toBe('en');
+  });
+
+  test('normalizeLocationKey resolves diacritics, aliases, and TBC placeholders', () => {
+    expect(normalizeLocationKey('Mülheim')).toBe('mulheim');
+    expect(normalizeLocationKey('Mülheim an der Ruhr')).toBe('mulheim');
+    expect(normalizeLocationKey('Mulheim')).toBe('mulheim');
+    expect(normalizeLocationKey('Saarbrücken')).toBe('saarbrucken');
+    expect(normalizeLocationKey('Saarbrucken')).toBe('saarbrucken');
+    expect(normalizeLocationKey('New Delhi, India')).toBe('new-delhi');
+    expect(normalizeLocationKey('Huelva, Spain')).toBe('huelva');
+    expect(normalizeLocationKey('Horsens, Denmark')).toBe('horsens');
+    expect(normalizeLocationKey('City TBC')).toBeNull();
+    expect(normalizeLocationKey('举办城市待定')).toBeNull();
+  });
+
+  test('non-Chinese locales fall back to English instead of Chinese when keys are absent', () => {
+    const sampleRace = {
+      name: '全英公开赛',
+      englishName: 'All England Open',
+      location: '伯明翰',
+      englishLocation: 'Birmingham',
+      localeKey: 'unknown-event',
+    };
+
+    expect(resolveLocalizedRaceName(sampleRace, 'ja', {})).toBe('All England Open');
+    expect(resolveLocalizedRaceName(sampleRace, 'de', {})).toBe('All England Open');
+    expect(resolveLocalizedRaceName(sampleRace, 'zh', {})).toBe('全英公开赛');
+    expect(resolveLocalizedLocation(sampleRace, 'ja', {})).toBe('Birmingham');
+    expect(resolveLocalizedLocation(sampleRace, 'th', {})).toBe('Birmingham');
+    expect(resolveLocalizedLocation(sampleRace, 'zh-HK', {})).toBe('伯明翰');
+  });
+
+  test('Intl date helpers stay Gregorian for Thai and return 7 weekdays for all 13 locales', () => {
+    expect(formatMonthTitle(2027, 3, 'th')).toContain('2027');
+    expect(formatMonthTitle(2027, 3, 'th')).not.toContain('2570');
+    expect(formatShortDate('2027-03-04', 'en')).toBe('4 Mar');
+    expect(formatShortDate('2027-03-04', 'ja')).toBe('3月4日');
+    expect(formatShortDate('2027-03-04', 'ko')).toBe('3월 4일');
+    expect(formatShortDate('2027-01-06', 'hi')).toBe('6 जन.');
+    expect(formatShortDate('2027-10-12', 'hi')).toBe('12 अक्तू.');
+
+    for (const code of LOCALE_CODES) {
+      expect(OG_LOCALE_MAP[code]).toBeTruthy();
+      const weekdays = formatWeekdayNarrowList(code);
+      expect(weekdays).toHaveLength(7);
+      expect(weekdays.every((w) => w.length > 0)).toBe(true);
+    }
+  });
+
+  test('all 13 locale JSON bundles align 100% with en keys and cover 2025-2027 races and cities', async () => {
+    const flatten = (obj: Record<string, unknown>, prefix = ''): Record<string, unknown> => {
+      const out: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(obj)) {
+        const key = prefix ? `${prefix}.${k}` : k;
+        if (v && typeof v === 'object' && !Array.isArray(v)) {
+          Object.assign(out, flatten(v as Record<string, unknown>, key));
+        } else {
+          out[key] = v;
+        }
+      }
+      return out;
+    };
+
+    const loadLocale = (code: string) =>
+      JSON.parse(
+        fs.readFileSync(
+          path.join(process.cwd(), 'locales', code, 'localization.json'),
+          'utf-8',
+        ),
+      ) as { All: { races: Record<string, string>; locations: Record<string, string> } };
+
+    const enFlat = flatten(loadLocale('en') as unknown as Record<string, unknown>);
+    const enKeys = Object.keys(enFlat).sort();
+
+    const seasons = await Promise.all(
+      calendarConfig.availableYears.map((y) => loadCalendarYear(y) as Promise<SeasonDataset>),
+    );
+    const allRaces = seasons.flatMap((s) => s.races);
+
+    for (const code of LOCALE_CODES) {
+      const bundle = loadLocale(code);
+      const flat = flatten(bundle as unknown as Record<string, unknown>);
+      expect(Object.keys(flat).sort()).toEqual(enKeys);
+      for (const val of Object.values(flat)) {
+        expect(typeof val).toBe('string');
+        expect((val as string).trim().length).toBeGreaterThan(0);
+      }
+
+      for (const race of allRaces) {
+        expect(bundle.All.races[race.localeKey]).toBeTruthy();
+        if (!race.locationTbc) {
+          const cityKey = normalizeLocationKey(race.englishLocation || race.location);
+          expect(cityKey).toBeTruthy();
+          expect(bundle.All.locations[cityKey!]).toBeTruthy();
+        }
+      }
+    }
   });
 });
 
@@ -132,7 +310,7 @@ describe('GEO structured data and AI discovery endpoints', () => {
     expect(allEngland?.item.alternateName).toBe('All England Open 2027');
   });
 
-  test('/llms.txt and /llms-full.txt serve valid UTF-8 Markdown with 2027 schedule data', async () => {
+  test('/llms.txt and /llms-full.txt serve valid UTF-8 Markdown listing all 13 locales and 2027 schedule data', async () => {
     const summaryRes = await getLlmsTxt();
     expect(summaryRes.status).toBe(200);
     expect(summaryRes.headers.get('content-type')).toContain('text/plain');
@@ -140,6 +318,9 @@ describe('GEO structured data and AI discovery endpoints', () => {
     expect(summaryText).toContain('badminton-calendar.com/api/badminton-calendar');
     expect(summaryText).toContain('2027 BWF Badminton Schedule');
     expect(summaryText).toContain('llms-full.txt');
+    for (const code of LOCALE_CODES) {
+      expect(summaryText).toContain(`lang=${code}`);
+    }
 
     const fullRes = await getLlmsFullTxt();
     expect(fullRes.status).toBe(200);
@@ -160,10 +341,10 @@ describe('GEO structured data and AI discovery endpoints', () => {
     expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
   });
 
-  test('middleware skips forced Accept-Language redirect for crawlers on canonical root', () => {
+  test('middleware redirects browsers for all non-English locales while skipping redirects for crawlers', () => {
     const crawlerReq = new NextRequest('https://badminton-calendar.com/', {
       headers: {
-        'accept-language': 'zh-CN,zh;q=0.9',
+        'accept-language': 'ja-JP,ja;q=0.9',
         'user-agent': 'Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)',
       },
     });
@@ -171,15 +352,35 @@ describe('GEO structured data and AI discovery endpoints', () => {
     expect(crawlerRes.status).not.toBe(302);
     expect(crawlerRes.headers.get('location')).toBeNull();
 
-    const browserReq = new NextRequest('https://badminton-calendar.com/', {
-      headers: {
-        'accept-language': 'zh-CN,zh;q=0.9',
-        'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0',
-      },
-    });
-    const browserRes = middleware(browserReq);
-    expect(browserRes.status).toBe(302);
-    expect(browserRes.headers.get('location')).toBe('https://badminton-calendar.com/zh');
+    const browserCases: Array<[string, string]> = [
+      ['zh-CN,zh;q=0.9', '/zh'],
+      ['zh-TW,zh;q=0.9', '/zh-HK'],
+      ['id-ID,id;q=0.9', '/id'],
+      ['ja-JP,ja;q=0.9', '/ja'],
+      ['ko-KR,ko;q=0.9', '/ko'],
+      ['ms-MY,ms;q=0.9', '/ms'],
+      ['th-TH,th;q=0.9', '/th'],
+      ['hi-IN,hi;q=0.9', '/hi'],
+      ['da-DK,da;q=0.9', '/da'],
+      ['de-DE,de;q=0.9', '/de'],
+      ['es-ES,es;q=0.9', '/es'],
+      ['fr-FR,fr;q=0.9', '/fr'],
+    ];
+
+    for (const [header, expectedPath] of browserCases) {
+      const browserReq = new NextRequest('https://badminton-calendar.com/', {
+        headers: {
+          'accept-language': header,
+          'user-agent':
+            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130.0.0.0',
+        },
+      });
+      const browserRes = middleware(browserReq);
+      expect(browserRes.status).toBe(302);
+      expect(browserRes.headers.get('location')).toBe(
+        `https://badminton-calendar.com${expectedPath}`,
+      );
+    }
   });
 
   test('new tournament, Super 1000 series, and guide pages emit localized metadata and appear in sitemap & llms.txt', async () => {

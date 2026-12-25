@@ -1,9 +1,12 @@
+const localesConfig = require('./config/locales.json');
+
+const locales = localesConfig.locales.map((item) => item.code);
+const languageNames = Object.fromEntries(
+  localesConfig.locales.map((item) => [item.code, item.nativeName]),
+);
+
 module.exports = {
-  locales: ['zh', 'zh-HK', 'en'],
-  languageNames: {
-    zh: '简体中文',
-    'zh-HK': '繁體中文',
-    en: 'English',
-  },
-  defaultLocale: 'zh',
+  locales,
+  languageNames,
+  defaultLocale: localesConfig.defaultLocale,
 };

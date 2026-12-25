@@ -1,0 +1,109 @@
+{
+  "defaultLocale": "en",
+  "locales": [
+    {
+      "code": "en",
+      "nativeName": "English",
+      "ogLocale": "en_US",
+      "intlLocale": "en-US",
+      "script": "latin",
+      "acceptPrefixes": ["en"]
+    },
+    {
+      "code": "zh",
+      "nativeName": "简体中文",
+      "ogLocale": "zh_CN",
+      "intlLocale": "zh-CN",
+      "script": "cjk-hans",
+      "acceptPrefixes": ["zh-cn", "zh-sg", "zh-hans", "zh"]
+    },
+    {
+      "code": "zh-HK",
+      "nativeName": "繁體中文",
+      "ogLocale": "zh_HK",
+      "intlLocale": "zh-HK",
+      "script": "cjk-hant",
+      "acceptPrefixes": ["zh-hk", "zh-tw", "zh-mo", "zh-hant"]
+    },
+    {
+      "code": "id",
+      "nativeName": "Bahasa Indonesia",
+      "ogLocale": "id_ID",
+      "intlLocale": "id-ID",
+      "script": "latin",
+      "acceptPrefixes": ["id", "in"]
+    },
+    {
+      "code": "ja",
+      "nativeName": "日本語",
+      "ogLocale": "ja_JP",
+      "intlLocale": "ja-JP",
+      "script": "cjk-jp",
+      "acceptPrefixes": ["ja"]
+    },
+    {
+      "code": "ko",
+      "nativeName": "한국어",
+      "ogLocale": "ko_KR",
+      "intlLocale": "ko-KR",
+      "script": "hangul",
+      "acceptPrefixes": ["ko"]
+    },
+    {
+      "code": "ms",
+      "nativeName": "Bahasa Melayu",
+      "ogLocale": "ms_MY",
+      "intlLocale": "ms-MY",
+      "script": "latin",
+      "acceptPrefixes": ["ms"]
+    },
+    {
+      "code": "th",
+      "nativeName": "ไทย",
+      "ogLocale": "th_TH",
+      "intlLocale": "th-TH",
+      "script": "thai",
+      "acceptPrefixes": ["th"]
+    },
+    {
+      "code": "hi",
+      "nativeName": "हिन्दी",
+      "ogLocale": "hi_IN",
+      "intlLocale": "hi-IN",
+      "script": "devanagari",
+      "acceptPrefixes": ["hi"]
+    },
+    {
+      "code": "da",
+      "nativeName": "Dansk",
+      "ogLocale": "da_DK",
+      "intlLocale": "da-DK",
+      "script": "latin",
+      "acceptPrefixes": ["da"]
+    },
+    {
+      "code": "de",
+      "nativeName": "Deutsch",
+      "ogLocale": "de_DE",
+      "intlLocale": "de-DE",
+      "script": "latin",
+      "acceptPrefixes": ["de"]
+    },
+    {
+      "code": "es",
+      "nativeName": "Español",
+      "ogLocale": "es_ES",
+      "intlLocale": "es-ES",
+      "script": "latin",
+      "acceptPrefixes": ["es"]
+    },
+    {
+      "code": "fr",
+      "nativeName": "Français",
+      "ogLocale": "fr_FR",
+      "intlLocale": "fr-FR",
+      "script": "latin",
+      "acceptPrefixes": ["fr"]
+    }
+  ]
+}

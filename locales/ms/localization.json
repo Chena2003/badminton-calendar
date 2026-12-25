@@ -1,0 +1,380 @@
+{
+  "All": {
+    "date": "Tarikh",
+    "time": "Masa",
+    "showPreviousRaces": "Tunjuk Perlawanan Lepas",
+    "hidePreviousRaces": "Sembunyi Perlawanan Lepas",
+    "badges": {
+      "tbc": "TBC",
+      "tbc_title": "Akan Disahkan",
+      "canceled": "Dibatalkan",
+      "next": "Seterusnya",
+      "major": "Acara Utama"
+    },
+    "sessionTypes": {
+      "group": "Peringkat Kumpulan",
+      "semifinal": "Separuh Akhir",
+      "final": "Akhir",
+      "unknown": "Pusingan belum diumumkan"
+    },
+    "schedule": {
+      "day1": "Hari 1",
+      "day2": "Hari 2",
+      "day3": "Hari 3",
+      "day4": "Hari 4",
+      "day5": "Hari 5",
+      "day6": "Hari 6",
+      "day7": "Hari 7",
+      "day8": "Hari 8",
+      "day9": "Hari 9",
+      "day10": "Hari 10",
+      "group": "Peringkat Kumpulan",
+      "semifinal": "Separuh Akhir",
+      "final": "Akhir",
+      "day11": "Hari 11",
+      "day12": "Hari 12"
+    },
+    "badminton": {
+      "title": "Kalendar Jadual Badminton",
+      "subtitle": "Jelajah Dunia BWF dan kejohanan antarabangsa",
+      "footnote": "Semua masa adalah waktu tempatan dan tertakluk kepada perubahan.",
+      "seo": {
+        "description": "Semak jadual badminton BWF {year}, tapis kejohanan mengikut peringkat dan langgan ke Apple Calendar atau Google Calendar.",
+        "keywords": "badminton,jadual,kalendar,BWF,{year},terbuka,kejohanan dunia",
+        "title": "Kalendar Badminton BWF | Jadual Kejohanan & Langganan Kalendar"
+      }
+    },
+    "share": {
+      "season": {
+        "title": "Jadual Badminton BWF {year}",
+        "description": "Semak tarikh dan bandar tuan rumah untuk Jelajah Dunia BWF {year}, Kejohanan Dunia BWF dan Pusingan Akhir Jelajah Dunia."
+      },
+      "subscribe": {
+        "title": "Langgan Kalendar Badminton",
+        "description": "Pilih peringkat kejohanan dan pusingan, kemudian langgan di Apple Calendar atau Google Calendar, atau muat turun fail kalendar."
+      },
+      "years": {
+        "title": "Jadual Badminton Mengikut Musim",
+        "description": "Pilih musim untuk melihat tarikh dan lokasi kejohanan badminton."
+      },
+      "timezones": {
+        "title": "Jadual Badminton Mengikut Zon Masa",
+        "description": "Pilih zon masa untuk perlawanan badminton. Acara sepanjang hari mengekalkan tarikh tempatan kejohanan."
+      },
+      "timezone": {
+        "title": "Jadual Badminton untuk {timezone}",
+        "description": "Lihat kalendar badminton dalam zon masa {timezone}. Acara sepanjang hari mengekalkan tarikh tempatan kejohanan."
+      },
+      "tournament": {
+        "title": "Jadual, Tarikh & Bandar Tuan Rumah {name} {year}",
+        "description": "Lihat tarikh {name} {year} ({dates}), bandar tuan rumah ({location}), dan jadual harian. Langgan kalendar BWF di Apple Calendar atau Google Calendar."
+      },
+      "super1000": {
+        "title": "Jadual BWF Super 1000 {year} — Semua {count} Kejohanan",
+        "description": "Tarikh lengkap BWF World Tour Super 1000 {year}, bandar tuan rumah, dan kejohanan utama dengan langganan kalendar automatik."
+      },
+      "guide": {
+        "title": "Panduan Langganan Kalendar Badminton BWF & Soalan Lazim",
+        "description": "Panduan langkah demi langkah menambah jadual kejohanan badminton BWF ke Apple Calendar, Google Calendar dan Outlook beserta soalan lazim."
+      }
+    },
+    "races": {
+      "malaysia-open": "Terbuka Malaysia",
+      "india-open": "Terbuka India",
+      "indonesia-masters": "Indonesia Masters",
+      "thailand-masters": "Thailand Masters",
+      "german-open": "Terbuka Jerman",
+      "all-england-open": "Terbuka Seluruh England",
+      "swiss-open": "Terbuka Switzerland",
+      "china-open": "Terbuka China",
+      "singapore-open": "Terbuka Singapura",
+      "malaysia-masters": "Malaysia Masters",
+      "thailand-open": "Terbuka Thailand",
+      "indonesia-open": "Terbuka Indonesia",
+      "australia-open": "Terbuka Australia",
+      "japan-open": "Terbuka Jepun",
+      "korea-open": "Terbuka Korea",
+      "chinese-taipei-open": "Terbuka Taipei",
+      "china-masters": "China Masters",
+      "world-championships": "Kejohanan Dunia BWF",
+      "hong-kong-open": "Terbuka Hong Kong",
+      "vietnam-open": "Terbuka Vietnam",
+      "arctic-open": "Terbuka Artik",
+      "denmark-open": "Terbuka Denmark",
+      "french-open": "Terbuka Perancis",
+      "hylo-open": "Terbuka HYLO",
+      "fuzhou-china-masters": "Fuzhou China Masters",
+      "shenzhen-china-masters": "Shenzhen China Masters",
+      "korea-masters": "Korea Masters",
+      "world-tour-finals": "Pusingan Akhir Jelajah Dunia BWF",
+      "asian-games": "Sukan Asia",
+      "syed-modi-international": "Antarabangsa Syed Modi",
+      "guwahati-masters": "Guwahati Masters",
+      "odisha-masters": "Odisha Masters",
+      "ruichang-china-masters": "Ruichang China Masters",
+      "orleans-masters": "Orléans Masters",
+      "asian-championships": "Kejohanan Badminton Asia",
+      "european-championships": "Kejohanan Badminton Eropah",
+      "thomas-and-uber-cup": "Piala Thomas & Uber",
+      "macau-open": "Terbuka Macau",
+      "us-open": "Terbuka AS",
+      "canada-open": "Terbuka Kanada",
+      "abu-dhabi-masters": "Abu Dhabi Masters",
+      "kumamoto-japan-masters": "Kumamoto Masters Jepun",
+      "kaohsiung-masters": "Kaohsiung Masters",
+      "philippine-open": "Terbuka Filipina",
+      "china-super-100": "China Super 100",
+      "malaysia-super-100": "Malaysia Super 100",
+      "indonesia-super-100-1": "Indonesia Super 100 (1)",
+      "indonesia-super-100-2": "Indonesia Super 100 (2)",
+      "european-mixed-team-championships": "Kejohanan Berpasukan Campuran Eropah",
+      "african-mixed-team-championships": "Kejohanan Berpasukan Campuran Afrika",
+      "asian-mixed-team-championships": "Kejohanan Berpasukan Campuran Asia",
+      "african-championships": "Kejohanan Individu Afrika",
+      "pan-am-championships": "Kejohanan Individu Pan Am",
+      "sudirman-cup": "Piala Sudirman BWF",
+      "india-super-100-2": "India Super 100 (2)",
+      "oceania-team-championships": "Kejohanan Berpasukan Lelaki & Wanita Oceania",
+      "oceania-championships": "Kejohanan Oceania",
+      "pan-am-team-cup": "Piala Berpasukan Lelaki & Wanita Pan Am"
+    },
+    "locations": {
+      "algiers": "Algiers",
+      "bangkok": "Bangkok",
+      "basel": "Basel",
+      "beijing": "Beijing",
+      "birmingham": "Birmingham",
+      "changzhou": "Changzhou",
+      "chengdu": "Chengdu",
+      "council-bluffs": "Council Bluffs",
+      "dubai": "Dubai",
+      "fuzhou": "Fuzhou",
+      "guatemala-city": "Bandar Guatemala",
+      "guwahati": "Guwahati",
+      "hangzhou": "Hangzhou",
+      "ho-chi-minh-city": "Bandar Ho Chi Minh",
+      "hong-kong": "Hong Kong",
+      "horsens": "Horsens",
+      "huelva": "Huelva",
+      "iksan": "Iksan",
+      "jakarta": "Jakarta",
+      "kaohsiung": "Kaohsiung",
+      "kuala-lumpur": "Kuala Lumpur",
+      "kumamoto": "Kumamoto",
+      "los-angeles": "Los Angeles",
+      "lucknow": "Lucknow",
+      "macau": "Macau",
+      "manila": "Manila",
+      "markham": "Markham",
+      "medan": "Medan",
+      "mississauga": "Mississauga",
+      "mulheim": "Mülheim",
+      "new-delhi": "New Delhi",
+      "ningbo": "Ningbo",
+      "odense": "Odense",
+      "odisha": "Odisha",
+      "orleans": "Orléans",
+      "paris": "Paris",
+      "pekanbaru": "Pekanbaru",
+      "qingdao": "Qingdao",
+      "ruichang": "Ruichang",
+      "saarbrucken": "Saarbrücken",
+      "seoul": "Seoul",
+      "shenzhen": "Shenzhen",
+      "singapore": "Singapura",
+      "suwon": "Suwon",
+      "sydney": "Sydney",
+      "taipei": "Taipei",
+      "tallinn": "Tallinn",
+      "tokyo": "Tokyo",
+      "vantaa": "Vantaa"
+    },
+    "eventTypes": {
+      "open": "Terbuka",
+      "championship": "Kejohanan",
+      "finals": "Akhir",
+      "olympics": "Olimpik",
+      "asiangames": "Sukan Asia"
+    },
+    "categories": {
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
+      "series": "Jelajah",
+      "all": "Semua"
+    },
+    "filters": {
+      "all": "Semua",
+      "major": "Utama",
+      "championship": "Kejohanan",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
+    },
+    "options": {
+      "calendar": "Tambah jadual ke aplikasi kalendar anda",
+      "timezonePicker": {
+        "showing": "Masa dipaparkan dalam zon masa",
+        "pick": "Pilih zon masa",
+        "detect": "Kesan automatik"
+      },
+      "formatPicker": {
+        "title": "Format masa",
+        "12hr": "12 jam",
+        "24hr": "24 jam"
+      },
+      "button": "Selesai"
+    },
+    "yearSelector": "Tahun",
+    "years": {
+      "title": "Pilih Tahun"
+    },
+    "timezones": {
+      "title": "Tetapan Zon Masa"
+    },
+    "languageSelector": "Pilih Bahasa",
+    "contribute": "Tambah Bahasa",
+    "javascript": "Kalendar Badminton memerlukan JavaScript diaktifkan untuk pengalaman terbaik.",
+    "header": {
+      "title": "Kalendar Badminton",
+      "subtitle": "Jadual BWF {year}"
+    },
+    "form": {
+      "title": "Jana Kalendar Perlawanan Badminton",
+      "description": "Pilih jenis dan peringkat kejohanan yang ingin diikuti, kemudian jana kalendar tersuai anda.",
+      "eventTypes": "Jenis Kejohanan",
+      "includeOpen": "Terbuka / Jelajah Dunia",
+      "includeChampionship": "Kejohanan (Kejohanan Dunia, Kejohanan Benua, dll.)",
+      "includeFinals": "Pusingan Akhir",
+      "includeOlympics": "Olimpik",
+      "includeAsianGames": "Sukan Asia",
+      "minCategory": "Peringkat Minimum",
+      "onlyMajor": "Papar acara utama sahaja",
+      "onlyMajorHint": "(Super 1000, Kejohanan, Pusingan Akhir, Olimpik, Sukan Asia)",
+      "sessionTypes": "Jenis Hari Perlawanan",
+      "includeGroup": "Peringkat Kumpulan",
+      "includeSemifinal": "Separuh Akhir",
+      "includeFinal": "Akhir",
+      "alarm": "Peringatan sebelum perlawanan",
+      "alarmMinutes": "minit",
+      "button": "Jana Kalendar",
+      "nonOptionsSelected": "Sila pilih sekurang-kurangnya satu jenis kejohanan",
+      "includeUnknown": "Sertakan tarikh dengan pusingan yang belum diumumkan",
+      "guideHint": "Kali pertama melanggan? Baca panduan Apple / Google / Outlook & FAQ →"
+    },
+    "download": {
+      "title": "Muat Turun & Langgan Kalendar",
+      "webcalTitle": "Langganan Kalendar Automatik",
+      "webcalDescription": "Selepas melanggan, kalendar anda akan disegerakkan secara automatik apabila tarikh atau jadual dikemas kini.",
+      "webcalButton": "Langgan Kalendar",
+      "gcalTitle": "Tambah ke Google Calendar",
+      "gcalNotificationNotice": "Nota: Google Calendar tidak menyokong masa peringatan tersuai daripada pautan kalendar.",
+      "gcalAddToGoogleCalendar": "Tambah ke Google Calendar",
+      "icsTitle": "Muat Turun Fail Kalendar (.ics)",
+      "icsDescription": "Selepas memuat turun fail kalendar, anda boleh mengimportnya ke Outlook, Apple Calendar dan aplikasi lain.",
+      "icsButton": "Muat Turun Fail Kalendar"
+    },
+    "calendar": {
+      "title": "Badminton",
+      "event": "Akan Datang",
+      "description": "Kejohanan",
+      "location": "Lokasi",
+      "alarm": "Akan bermula",
+      "cityTbc": "Bandar belum ditentukan",
+      "dateOnlyNotice": "Tarikh sahaja: pecahan pusingan dan masa mula belum diumumkan. Acara dipaparkan sepanjang hari tanpa peringatan masa perlawanan."
+    },
+    "calendarView": {
+      "viewSwitcher": "Mod paparan",
+      "list": "Senarai",
+      "calendar": "Kalendar",
+      "offSeason": "Tiada acara",
+      "eventCount": "{count} acara",
+      "emptyMonth": "Tiada kejohanan sepadan",
+      "sameDayEvents": "{count} acara",
+      "daysCount": "{count}h",
+      "finalDay": "Akhir",
+      "scheduleTitle": "Jadual Kejohanan",
+      "close": "Tutup",
+      "tbcLocation": "TBC"
+    },
+    "footer": {
+      "coffee": "Sokong projek ini, belanja kami secawan kopi",
+      "super1000": "BWF Super 1000",
+      "guide": "Panduan Langganan & FAQ"
+    },
+    "tournamentPage": {
+      "home": "Utama",
+      "h1": "{name} {year}",
+      "statDates": "Tarikh",
+      "statCity": "Bandar Tuan Rumah",
+      "statLevel": "Peringkat",
+      "statDuration": "Tempoh",
+      "daysValue": "{days} hari",
+      "cityTbc": "TBC",
+      "subscribeCta": "Langgan Kalendar",
+      "viewSuper1000Cta": "Lihat Super 1000 {year}",
+      "viewSeasonCta": "Kembali ke Jadual {year}",
+      "dailyTitle": "Jadual Harian",
+      "colDay": "Hari",
+      "colDate": "Tarikh",
+      "colStage": "Pusingan",
+      "pastEditionsTitle": "{name} — Edisi Lain",
+      "currentEdition": "Semasa",
+      "sameMonthTitle": "Kejohanan Lain pada {month}",
+      "noSameMonth": "Tiada kejohanan lain yang diumumkan pada bulan ini."
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "Jadual BWF Super 1000 {year}",
+      "subtitle": "{count} kejohanan Super 1000 dalam musim Jelajah Dunia BWF {year}",
+      "colIndex": "#",
+      "colTournament": "Kejohanan",
+      "colDates": "Tarikh",
+      "colCity": "Bandar",
+      "colDetails": "Butiran",
+      "viewDetail": "Lihat →",
+      "subscribeCta": "Langgan Super 1000 {year}",
+      "guideCta": "Panduan Langganan & FAQ",
+      "flagshipTitle": "Kejohanan Utama Lain {year}",
+      "otherSeasonTitle": "Lihat Musim Lain"
+    },
+    "guidePage": {
+      "breadcrumb": "Panduan Langganan & FAQ",
+      "h1": "Panduan Langganan Kalendar",
+      "subtitle": "Segerakkan kejohanan badminton BWF ke Apple Calendar, Google Calendar atau Outlook dengan kemas kini jadual automatik.",
+      "tabApple": "Apple Calendar (iPhone / Mac)",
+      "tabGoogle": "Google Calendar",
+      "tabOutlook": "Outlook / Aplikasi Lain",
+      "appleSteps": {
+        "1": "Buka Penjana Kalendar dan pilih peringkat kejohanan serta pusingan yang ingin diikuti.",
+        "2": "Klik Jana Kalendar, kemudian ketik Langgan Kalendar pada iPhone, iPad atau Mac dan sahkan pada tetingkap sistem.",
+        "3": "Untuk menambah secara manual, salin pautan langganan dan tampal di bawah Tambah Kalendar Langganan dalam Apple Calendar."
+      },
+      "googleSteps": {
+        "1": "Buka Penjana Kalendar, pilih kejohanan anda, klik Jana Kalendar dan salin pautan langganan.",
+        "2": "Buka calendar.google.com pada komputer, klik '+' di sebelah 'Kalendar lain', dan pilih 'Dari URL'.",
+        "3": "Tampal pautan dan tambah kalendar. Aplikasi Google Calendar pada telefon anda akan disegerakkan secara automatik."
+      },
+      "outlookSteps": {
+        "1": "Buka Penjana Kalendar, pilih kejohanan anda dan jana pautan langganan.",
+        "2": "Dalam Outlook Calendar, pilih 'Tambah kalendar' → 'Langgan daripada web', tampal pautan dan namakan kalendar anda.",
+        "3": "Jika anda lebih gemar import sekali sahaja, muat turun fail kalendar dan buka terus."
+      },
+      "openGeneratorCta": "Buka Penjana Kalendar",
+      "viewSuper1000Cta": "Lihat Jadual Super 1000 {year}",
+      "faqTitle": "Soalan Lazim",
+      "faq1Q": "Apakah perbezaan antara melanggan kalendar dan memuat turun fail?",
+      "faq1A": "Melanggan memastikan kalendar anda sentiasa dikemas kini secara automatik apabila tarikh berubah dan bersambung ke musim seterusnya. Memuat turun fail hanyalah import sekali sahaja tanpa kemas kini automatik.",
+      "faq2Q": "Mengapa sesetengah kejohanan akan datang dipaparkan sebagai acara sepanjang hari tanpa masa mula?",
+      "faq2A": "BWF biasanya hanya mengumumkan jadual pusingan harian dan masa mula perlawanan apabila kejohanan semakin hampir. Sebelum itu, acara dipaparkan sepanjang hari dan dikemas kini automatik setelah masa diumumkan.",
+      "faq3Q": "Adakah kemas kini jadual akan mencipta acara pendua dalam kalendar saya?",
+      "faq3A": "Tidak. Setiap hari perlawanan mengekalkan pengecam tetap supaya perubahan tarikh atau pusingan mengemas kini acara sedia ada sahaja.",
+      "faq4Q": "Kejohanan manakah yang termasuk dalam penapis 'Acara Utama'?",
+      "faq4A": "Acara utama merangkumi kejohanan BWF Super 1000, Kejohanan (Kejohanan Dunia, Piala Sudirman, Piala Thomas & Uber, Kejohanan Benua), Pusingan Akhir Jelajah Dunia BWF dan Sukan Olimpik."
+    }
+  }
+}

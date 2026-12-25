@@ -32,6 +32,11 @@ export async function getAllTournamentSlugs(): Promise<string[]> {
   return entries.map((entry) => entry.race.slug);
 }
 
+export async function getTournamentSlugsByYear(year: number): Promise<string[]> {
+  const data = (await loadCalendarYear(year)) as SeasonDataset;
+  return data.races.map((race) => race.slug);
+}
+
 export async function getTournamentBySlug(
   slug: string,
 ): Promise<TournamentEntry | undefined> {

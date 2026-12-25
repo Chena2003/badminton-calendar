@@ -1,14 +1,14 @@
 import Image from 'next/image';
-import headerLogo from './header-logo.png';
+import logo from '../../../_public/badminton/logo.png';
 
 export default function Logo() {
   return (
     <div className="flex items-center justify-center">
       <Image
-        src={headerLogo}
+        src={logo}
         alt="Badminton Calendar Logo"
-        sizes="(min-width: 48rem) 80px, 64px"
-        className="w-16 h-16 object-contain md:w-20 md:h-20"
+        sizes="(min-width: 48rem) 96px, 80px"
+        className="w-20 h-20 object-contain md:w-24 md:h-24"
         priority
       />
     </div>

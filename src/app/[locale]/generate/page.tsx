@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import i18nConfig from '../../../i18nConfig.js';
 import { calendarConfig } from '../../../utils/calendar-data';
+import { LOCALE_CODES } from '../../../utils/locale-registry';
 import { localizedPath } from '../../../utils/page-alternates';
 import { pageMetadata } from '../../../utils/page-metadata';
 import {
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
 type Params = { locale: string };
 
 export function generateStaticParams(): Params[] {
-  return i18nConfig.locales.map((locale) => ({ locale }));
+  return LOCALE_CODES.map((locale) => ({ locale }));
 }
 
 export default async function Generate({ params }: { params: Promise<Params> }) {
@@ -55,5 +55,3 @@ export default async function Generate({ params }: { params: Promise<Params> }) 
     </>
   );
 }
-
-export const revalidate = 3600;

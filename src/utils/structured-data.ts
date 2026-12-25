@@ -1,4 +1,10 @@
 import { calendarConfig, loadCalendarYear } from './calendar-data';
+import {
+  extractLocations,
+  extractRaceNamesMap,
+  resolveLocalizedLocation,
+  resolveLocalizedRaceName,
+} from './location-i18n';
 import { localizedPath } from './page-alternates';
 
 export interface SeasonSource {
@@ -57,20 +63,10 @@ export function serializeJsonLd(data: JsonLdNode): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-export function extractRaceNames(messages: unknown): Record<string, string> {
-  if (!messages || typeof messages !== 'object') return {};
-  const allSection = (messages as Record<string, unknown>).All;
-  if (!allSection || typeof allSection !== 'object') return {};
-  const racesSection = (allSection as Record<string, unknown>).races;
-  if (!racesSection || typeof racesSection !== 'object') return {};
+export { extractLocations };
 
-  const result: Record<string, string> = {};
-  for (const [key, value] of Object.entries(racesSection as Record<string, unknown>)) {
-    if (typeof value === 'string') {
-      result[key] = value;
-    }
-  }
-  return result;
+export function extractRaceNames(messages: unknown): Record<string, string> {
+  return extractRaceNamesMap(messages);
 }
 
 export function getTournamentDateRange(
@@ -88,8 +84,7 @@ export function getLocalizedTournamentName(
   translatedName?: string,
 ): string {
   if (translatedName) return translatedName;
-  if (locale === 'en' && race.englishName) return race.englishName;
-  return race.name;
+  return resolveLocalizedRaceName(race, locale);
 }
 
 export function getAlternateTournamentName(
@@ -105,16 +100,9 @@ export function getAlternateTournamentName(
 export function getLocalizedLocation(
   race: TournamentRecord,
   locale: string,
+  locationsMap?: Readonly<Record<string, string>>,
 ): string | undefined {
-  if (race.locationTbc) return undefined;
-  const location =
-    locale === 'en' && race.englishLocation
-      ? race.englishLocation
-      : race.location;
-  if (!location || location === '举办城市待定' || location === 'City TBC') {
-    return undefined;
-  }
-  return location;
+  return resolveLocalizedLocation(race, locale, locationsMap);
 }
 
 export function getEventLevelLabel(race: TournamentRecord): string {
@@ -187,6 +175,7 @@ export function buildSeasonGraphJsonLd(params: {
   pageDescription: string;
   pagePath: string;
   raceNames?: Record<string, string>;
+  locations?: Record<string, string>;
   includeWebsite?: boolean;
   breadcrumbs?: Array<{ name: string; url: string }>;
 }): JsonLdNode {
@@ -199,6 +188,7 @@ export function buildSeasonGraphJsonLd(params: {
     pageDescription,
     pagePath,
     raceNames,
+    locations,
     includeWebsite = false,
     breadcrumbs,
   } = params;
@@ -214,7 +204,7 @@ export function buildSeasonGraphJsonLd(params: {
       raceNames?.[race.localeKey],
     );
     const alternateName = getAlternateTournamentName(race, primaryName, locale);
-    const locationName = getLocalizedLocation(race, locale);
+    const locationName = getLocalizedLocation(race, locale, locations);
     const { startDate, endDate } = getTournamentDateRange(race);
 
     const eventNode: JsonLdNode = {
@@ -418,12 +408,22 @@ export function buildTournamentDetailGraphJsonLd(params: {
   primaryName: string;
   description: string;
   breadcrumbs: Array<{ name: string; url: string }>;
+  locations?: Record<string, string>;
   faqs?: Array<{ question: string; answer: string }>;
 }): JsonLdNode {
-  const { locale, year, race, primaryName, description, breadcrumbs, faqs } = params;
+  const {
+    locale,
+    year,
+    race,
+    primaryName,
+    description,
+    breadcrumbs,
+    locations,
+    faqs,
+  } = params;
   const pageUrl = `${SITE_ORIGIN}${localizedPath(locale, `/tournament/${race.slug}`)}`;
   const alternateName = getAlternateTournamentName(race, primaryName, locale);
-  const locationName = getLocalizedLocation(race, locale);
+  const locationName = getLocalizedLocation(race, locale, locations);
   const { startDate, endDate } = getTournamentDateRange(race);
 
   const eventNode: JsonLdNode = {

@@ -1,0 +1,380 @@
+{
+  "All": {
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "showPreviousRaces": "Vergangene Turniere anzeigen",
+    "hidePreviousRaces": "Vergangene Turniere ausblenden",
+    "badges": {
+      "tbc": "Offen",
+      "tbc_title": "Noch nicht bestätigt",
+      "canceled": "Abgesagt",
+      "next": "Als Nächstes",
+      "major": "Top-Turnier"
+    },
+    "sessionTypes": {
+      "group": "Vorrunde",
+      "semifinal": "Halbfinale",
+      "final": "Finale",
+      "unknown": "Runde noch offen"
+    },
+    "schedule": {
+      "day1": "Tag 1",
+      "day2": "Tag 2",
+      "day3": "Tag 3",
+      "day4": "Tag 4",
+      "day5": "Tag 5",
+      "day6": "Tag 6",
+      "day7": "Tag 7",
+      "day8": "Tag 8",
+      "day9": "Tag 9",
+      "day10": "Tag 10",
+      "group": "Vorrunde",
+      "semifinal": "Halbfinale",
+      "final": "Finale",
+      "day11": "Tag 11",
+      "day12": "Tag 12"
+    },
+    "badminton": {
+      "title": "Badminton-Turnierkalender",
+      "subtitle": "BWF World Tour und internationale Turniere",
+      "footnote": "Alle Zeitangaben sind Ortszeiten; Änderungen vorbehalten.",
+      "seo": {
+        "description": "Entdecke den BWF-Badminton-Kalender {year}, filtere Turniere nach Kategorie und abonniere alle Termine für Apple Kalender oder Google Kalender.",
+        "keywords": "badminton,kalender,turniere,spielplan,BWF,{year},german open,hylo open,badminton-wm",
+        "title": "BWF Badminton-Kalender | Turniertermine & Kalender-Abo"
+      }
+    },
+    "share": {
+      "season": {
+        "title": "BWF Badminton-Kalender {year}",
+        "description": "Alle Termine und Austragungsorte der BWF World Tour {year}, Badminton-WM und BWF World Tour Finals auf einen Blick."
+      },
+      "subscribe": {
+        "title": "Badminton-Kalender abonnieren",
+        "description": "Wähle Turnierkategorien und Spieltage aus und abonniere den Kalender in Apple Kalender oder Google Kalender oder lade die Kalenderdatei herunter."
+      },
+      "years": {
+        "title": "Badminton-Spielpläne nach Saison",
+        "description": "Wähle eine Saison, um alle Badminton-Turniertermine und Austragungsorte zu sehen."
+      },
+      "timezones": {
+        "title": "Badminton-Spielpläne nach Zeitzone",
+        "description": "Wähle deine Zeitzone. Ganztägige Turniertage behalten das lokale Veranstaltungsdatum."
+      },
+      "timezone": {
+        "title": "Badminton-Kalender für {timezone}",
+        "description": "Badminton-Turnierplan in der Zeitzone {timezone}. Ganztägige Turniertage behalten das lokale Datum."
+      },
+      "tournament": {
+        "title": "{name} {year} — Termine, Spielort & Zeitplan",
+        "description": "Alle Termine von {name} {year} ({dates}), Austragungsort ({location}) und Tagesplan. Direkt in Apple Kalender oder Google Kalender abonnieren."
+      },
+      "super1000": {
+        "title": "BWF Super 1000 {year} — Alle {count} Turniere",
+        "description": "Alle BWF World Tour Super 1000 Turniere {year}, Austragungsorte und großen Meisterschaften mit automatischem Kalender-Abo."
+      },
+      "guide": {
+        "title": "Anleitung: BWF-Badminton-Kalender abonnieren & FAQ",
+        "description": "Schritt-für-Schritt-Anleitung für Apple Kalender, Google Kalender und Outlook sowie Antworten auf häufige Fragen."
+      }
+    },
+    "races": {
+      "malaysia-open": "Malaysia Open",
+      "india-open": "India Open",
+      "indonesia-masters": "Indonesia Masters",
+      "thailand-masters": "Thailand Masters",
+      "german-open": "German Open",
+      "all-england-open": "All England Open",
+      "swiss-open": "Swiss Open",
+      "china-open": "China Open",
+      "singapore-open": "Singapore Open",
+      "malaysia-masters": "Malaysia Masters",
+      "thailand-open": "Thailand Open",
+      "indonesia-open": "Indonesia Open",
+      "australia-open": "Australian Open",
+      "japan-open": "Japan Open",
+      "korea-open": "Korea Open",
+      "chinese-taipei-open": "Taipei Open",
+      "china-masters": "China Masters",
+      "world-championships": "Badminton-WM",
+      "hong-kong-open": "Hong Kong Open",
+      "vietnam-open": "Vietnam Open",
+      "arctic-open": "Arctic Open",
+      "denmark-open": "Denmark Open",
+      "french-open": "French Open",
+      "hylo-open": "HYLO Open",
+      "fuzhou-china-masters": "Fuzhou China Masters",
+      "shenzhen-china-masters": "Shenzhen China Masters",
+      "korea-masters": "Korea Masters",
+      "world-tour-finals": "BWF World Tour Finals",
+      "asian-games": "Asienspiele",
+      "syed-modi-international": "Syed Modi International",
+      "guwahati-masters": "Guwahati Masters",
+      "odisha-masters": "Odisha Masters",
+      "ruichang-china-masters": "Ruichang China Masters",
+      "orleans-masters": "Orléans Masters",
+      "asian-championships": "Asienmeisterschaft",
+      "european-championships": "Badminton-EM",
+      "thomas-and-uber-cup": "Thomas & Uber Cup",
+      "macau-open": "Macau Open",
+      "us-open": "US Open",
+      "canada-open": "Canada Open",
+      "abu-dhabi-masters": "Abu Dhabi Masters",
+      "kumamoto-japan-masters": "Kumamoto Masters Japan",
+      "kaohsiung-masters": "Kaohsiung Masters",
+      "philippine-open": "Philippine Open",
+      "china-super-100": "China Super 100",
+      "malaysia-super-100": "Malaysia Super 100",
+      "indonesia-super-100-1": "Indonesia Super 100 (1)",
+      "indonesia-super-100-2": "Indonesia Super 100 (2)",
+      "european-mixed-team-championships": "EM der gemischten Mannschaften",
+      "african-mixed-team-championships": "Afrikameisterschaft (Mixed-Team)",
+      "asian-mixed-team-championships": "Asienmeisterschaft (Mixed-Team)",
+      "african-championships": "Afrikameisterschaft (Einzel)",
+      "pan-am-championships": "Panamerika-Meisterschaft (Einzel)",
+      "sudirman-cup": "Sudirman Cup",
+      "india-super-100-2": "India Super 100 (2)",
+      "oceania-team-championships": "Ozeanien-Teammeisterschaft (Herren & Damen)",
+      "oceania-championships": "Ozeanienmeisterschaft",
+      "pan-am-team-cup": "Panamerika-Teamcup (Herren & Damen)"
+    },
+    "locations": {
+      "algiers": "Algier",
+      "bangkok": "Bangkok",
+      "basel": "Basel",
+      "beijing": "Peking",
+      "birmingham": "Birmingham",
+      "changzhou": "Changzhou",
+      "chengdu": "Chengdu",
+      "council-bluffs": "Council Bluffs",
+      "dubai": "Dubai",
+      "fuzhou": "Fuzhou",
+      "guatemala-city": "Guatemala-Stadt",
+      "guwahati": "Guwahati",
+      "hangzhou": "Hangzhou",
+      "ho-chi-minh-city": "Ho-Chi-Minh-Stadt",
+      "hong-kong": "Hongkong",
+      "horsens": "Horsens",
+      "huelva": "Huelva",
+      "iksan": "Iksan",
+      "jakarta": "Jakarta",
+      "kaohsiung": "Kaohsiung",
+      "kuala-lumpur": "Kuala Lumpur",
+      "kumamoto": "Kumamoto",
+      "los-angeles": "Los Angeles",
+      "lucknow": "Lucknow",
+      "macau": "Macau",
+      "manila": "Manila",
+      "markham": "Markham",
+      "medan": "Medan",
+      "mississauga": "Mississauga",
+      "mulheim": "Mülheim an der Ruhr",
+      "new-delhi": "Neu-Delhi",
+      "ningbo": "Ningbo",
+      "odense": "Odense",
+      "odisha": "Odisha",
+      "orleans": "Orléans",
+      "paris": "Paris",
+      "pekanbaru": "Pekanbaru",
+      "qingdao": "Qingdao",
+      "ruichang": "Ruichang",
+      "saarbrucken": "Saarbrücken",
+      "seoul": "Seoul",
+      "shenzhen": "Shenzhen",
+      "singapore": "Singapur",
+      "suwon": "Suwon",
+      "sydney": "Sydney",
+      "taipei": "Taipeh",
+      "tallinn": "Tallinn",
+      "tokyo": "Tokio",
+      "vantaa": "Vantaa"
+    },
+    "eventTypes": {
+      "open": "Open",
+      "championship": "Meisterschaft",
+      "finals": "Finals",
+      "olympics": "Olympia",
+      "asiangames": "Asienspiele"
+    },
+    "categories": {
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
+      "series": "Tour",
+      "all": "Alle"
+    },
+    "filters": {
+      "all": "Alle",
+      "major": "Top-Events",
+      "championship": "Meisterschaft",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
+    },
+    "options": {
+      "calendar": "Turnierplan in deiner Kalender-App abonnieren",
+      "timezonePicker": {
+        "showing": "Aktuelle Zeitzone",
+        "pick": "Zeitzone wählen",
+        "detect": "Automatisch erkennen"
+      },
+      "formatPicker": {
+        "title": "Zeitformat",
+        "12hr": "12-Stunden",
+        "24hr": "24-Stunden"
+      },
+      "button": "Fertig"
+    },
+    "yearSelector": "Jahr",
+    "years": {
+      "title": "Saison wählen"
+    },
+    "timezones": {
+      "title": "Zeitzone"
+    },
+    "languageSelector": "Sprache wählen",
+    "contribute": "Sprache hinzufügen",
+    "javascript": "Bitte aktiviere JavaScript für die beste Darstellung des Badminton-Kalenders.",
+    "header": {
+      "title": "Badminton-Kalender",
+      "subtitle": "BWF-Turnierplan {year}"
+    },
+    "form": {
+      "title": "Eigenen Badminton-Kalender erstellen",
+      "description": "Wähle die gewünschten Turnierarten und Kategorien aus, um deinen persönlichen Kalender zu erstellen.",
+      "eventTypes": "Turnierarten auswählen",
+      "includeOpen": "Open / World Tour",
+      "includeChampionship": "Meisterschaften (WM, EM, Team-Wettbewerbe usw.)",
+      "includeFinals": "World Tour Finals",
+      "includeOlympics": "Olympische Spiele",
+      "includeAsianGames": "Asienspiele",
+      "minCategory": "Mindestkategorie",
+      "onlyMajor": "Nur Top-Turniere anzeigen",
+      "onlyMajorHint": "(Super 1000, Meisterschaften, Finals, Olympia, Asienspiele)",
+      "sessionTypes": "Spieltage einbeziehen",
+      "includeGroup": "Vorrunde",
+      "includeSemifinal": "Halbfinale",
+      "includeFinal": "Finale",
+      "alarm": "Erinnerung vor Spielbeginn",
+      "alarmMinutes": "Minuten",
+      "button": "Kalender erstellen",
+      "nonOptionsSelected": "Bitte wähle mindestens eine Turnierart aus",
+      "includeUnknown": "Termine ohne veröffentlichte Runden einbeziehen",
+      "guideHint": "Zum ersten Mal dabei? Anleitung für Apple / Google / Outlook & FAQ lesen →"
+    },
+    "download": {
+      "title": "Kalender abonnieren & herunterladen",
+      "webcalTitle": "Automatisches Kalender-Abo",
+      "webcalDescription": "Mit dem Abo aktualisiert sich dein Kalender automatisch, sobald sich Termine oder Zeiten ändern.",
+      "webcalButton": "Kalender abonnieren",
+      "gcalTitle": "Zu Google Kalender hinzufügen",
+      "gcalNotificationNotice": "Hinweis: Google Kalender unterstützt keine individuellen Erinnerungen aus Kalender-Abos.",
+      "gcalAddToGoogleCalendar": "Zu Google Kalender hinzufügen",
+      "icsTitle": "Kalenderdatei (.ics) herunterladen",
+      "icsDescription": "Nach dem Download kannst du die Datei in Outlook, Apple Kalender oder andere Apps importieren.",
+      "icsButton": "Kalenderdatei herunterladen"
+    },
+    "calendar": {
+      "title": "Badminton",
+      "event": "Bevorstehend",
+      "description": "Turnier",
+      "location": "Ort",
+      "alarm": "Beginnt bald",
+      "cityTbc": "Austragungsort offen",
+      "dateOnlyNotice": "Bisher sind nur die Turniertage bekannt, Runden und Startzeiten folgen noch. Einträge erscheinen ganztägig ohne Spielbeginn-Erinnerung."
+    },
+    "calendarView": {
+      "viewSwitcher": "Ansicht",
+      "list": "Liste",
+      "calendar": "Kalender",
+      "offSeason": "Spielfrei",
+      "eventCount": "{count} Turniere",
+      "emptyMonth": "Keine passenden Turniere",
+      "sameDayEvents": "{count} Turniere",
+      "daysCount": "{count} T.",
+      "finalDay": "Finale",
+      "scheduleTitle": "Turnierplan",
+      "close": "Schließen",
+      "tbcLocation": "Offen"
+    },
+    "footer": {
+      "coffee": "Projekt unterstützen",
+      "super1000": "BWF Super 1000",
+      "guide": "Abo-Anleitung & FAQ"
+    },
+    "tournamentPage": {
+      "home": "Startseite",
+      "h1": "{name} {year}",
+      "statDates": "Zeitraum",
+      "statCity": "Austragungsort",
+      "statLevel": "Kategorie",
+      "statDuration": "Dauer",
+      "daysValue": "{days} Tage",
+      "cityTbc": "Offen",
+      "subscribeCta": "Kalender abonnieren",
+      "viewSuper1000Cta": "Super 1000 {year} ansehen",
+      "viewSeasonCta": "Zurück zur Saison {year}",
+      "dailyTitle": "Tagesplan",
+      "colDay": "Tag",
+      "colDate": "Datum",
+      "colStage": "Runde",
+      "pastEditionsTitle": "{name} — Weitere Ausgaben",
+      "currentEdition": "Aktuell",
+      "sameMonthTitle": "Weitere Turniere im {month}",
+      "noSameMonth": "In diesem Monat sind keine weiteren Turniere gelistet."
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "BWF Super 1000 {year}",
+      "subtitle": "{count} Super-1000-Turniere in der BWF World Tour Saison {year}",
+      "colIndex": "#",
+      "colTournament": "Turnier",
+      "colDates": "Zeitraum",
+      "colCity": "Austragungsort",
+      "colDetails": "Details",
+      "viewDetail": "Ansehen →",
+      "subscribeCta": "Super 1000 {year} abonnieren",
+      "guideCta": "Abo-Anleitung & FAQ",
+      "flagshipTitle": "Weitere große Meisterschaften {year}",
+      "otherSeasonTitle": "Weitere Saisons ansehen"
+    },
+    "guidePage": {
+      "breadcrumb": "Abo-Anleitung & FAQ",
+      "h1": "Anleitung zum Kalender-Abo",
+      "subtitle": "Synchronisiere BWF-Badmintonturniere mit Apple Kalender, Google Kalender oder Outlook — inklusive automatischer Updates.",
+      "tabApple": "Apple Kalender (iPhone / Mac)",
+      "tabGoogle": "Google Kalender",
+      "tabOutlook": "Outlook / Weitere Apps",
+      "appleSteps": {
+        "1": "Öffne den Kalender-Generator und wähle gewünschte Turnierkategorien und Runden aus.",
+        "2": "Klicke auf Kalender erstellen, tippe auf iPhone, iPad oder Mac auf Kalender abonnieren und bestätige im Systemdialog.",
+        "3": "Alternativ kannst du den Abo-Link kopieren und in Apple Kalender unter „Kalenderabonnement hinzufügen“ einfügen."
+      },
+      "googleSteps": {
+        "1": "Öffne den Kalender-Generator, wähle deine Turniere aus, klicke auf Kalender erstellen und kopiere den Abo-Link.",
+        "2": "Öffne calendar.google.com am Computer, klicke auf '+' neben „Weitere Kalender“ und wähle „Per URL“.",
+        "3": "Füge den Link ein und füge den Kalender hinzu. Deine Google-Kalender-App auf dem Smartphone synchronisiert automatisch."
+      },
+      "outlookSteps": {
+        "1": "Öffne den Kalender-Generator, wähle deine Turniere aus und erstelle deinen Abo-Link.",
+        "2": "Wähle in Outlook Kalender „Kalender hinzufügen“ → „Aus dem Web abonnieren“, füge den Link ein und vergib einen Namen.",
+        "3": "Für einen einmaligen Import kannst du einfach die Kalenderdatei herunterladen und direkt öffnen."
+      },
+      "openGeneratorCta": "Kalender-Generator öffnen",
+      "viewSuper1000Cta": "Super 1000 {year} ansehen",
+      "faqTitle": "Häufig gestellte Fragen",
+      "faq1Q": "Was ist der Unterschied zwischen Abonnieren und Herunterladen?",
+      "faq1A": "Ein Abo aktualisiert sich bei Terminänderungen automatisch und läuft nahtlos in die nächste Saison weiter. Ein Dateidownload ist ein einmaliger Import ohne automatische Updates.",
+      "faq2Q": "Warum erscheinen manche kommenden Turniere ganztägig ohne Startzeit?",
+      "faq2A": "Die BWF veröffentlicht genaue Rundenpläne und Anspielzeiten meist erst kurz vor Turnierbeginn. Bis dahin werden die Tage ganztägig angezeigt und später automatisch aktualisiert.",
+      "faq3Q": "Entstehen bei Spielplan-Updates doppelte Einträge im Kalender?",
+      "faq3A": "Nein. Jeder Spieltag behält eine feste Kennung, sodass Änderungen bestehende Einträge sauber aktualisieren.",
+      "faq4Q": "Welche Turniere umfasst der Filter „Top-Events“?",
+      "faq4A": "Enthalten sind alle BWF Super 1000 Turniere, Meisterschaften (WM, Sudirman Cup, Thomas & Uber Cup, Kontinentalmeisterschaften), die BWF World Tour Finals und Olympia."
+    }
+  }
+}

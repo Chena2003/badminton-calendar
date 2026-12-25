@@ -1,0 +1,380 @@
+{
+  "All": {
+    "date": "तारीख",
+    "time": "समय",
+    "showPreviousRaces": "पिछले मैच दिखाएं",
+    "hidePreviousRaces": "पिछले मैच छिपाएं",
+    "badges": {
+      "tbc": "तय नहीं",
+      "tbc_title": "पुष्टि होनी बाकी",
+      "canceled": "रद्द",
+      "next": "अगला",
+      "major": "प्रमुख इवेंट"
+    },
+    "sessionTypes": {
+      "group": "ग्रुप चरण",
+      "semifinal": "सेमीफाइनल",
+      "final": "फाइनल",
+      "unknown": "राउंड घोषित नहीं"
+    },
+    "schedule": {
+      "day1": "दिन 1",
+      "day2": "दिन 2",
+      "day3": "दिन 3",
+      "day4": "दिन 4",
+      "day5": "दिन 5",
+      "day6": "दिन 6",
+      "day7": "दिन 7",
+      "day8": "दिन 8",
+      "day9": "दिन 9",
+      "day10": "दिन 10",
+      "group": "ग्रुप चरण",
+      "semifinal": "सेमीफाइनल",
+      "final": "फाइनल",
+      "day11": "दिन 11",
+      "day12": "दिन 12"
+    },
+    "badminton": {
+      "title": "बैडमिंटन शेड्यूल कैलेंडर",
+      "subtitle": "BWF वर्ल्ड टूर और अंतर्राष्ट्रीय टूर्नामेंट",
+      "footnote": "सभी समय स्थानीय हैं और बदल सकते हैं।",
+      "seo": {
+        "description": "{year} का BWF बैडमिंटन शेड्यूल देखें, स्तर के अनुसार टूर्नामेंट फ़िल्टर करें और Apple Calendar या Google Calendar में सब्सक्राइब करें।",
+        "keywords": "बैडमिंटन,शेड्यूल,कैलेंडर,BWF,{year},ओपन,विश्व चैंपियनशिप",
+        "title": "BWF बैडमिंटन कैलेंडर | टूर्नामेंट तिथियां और कैलेंडर सब्सक्रिप्शन"
+      }
+    },
+    "share": {
+      "season": {
+        "title": "{year} BWF बैडमिंटन शेड्यूल",
+        "description": "{year} BWF वर्ल्ड टूर, विश्व बैडमिंटन चैंपियनशिप और वर्ल्ड टूर फाइनल्स की तिथियां और मेज़बान शहर देखें।"
+      },
+      "subscribe": {
+        "title": "बैडमिंटन कैलेंडर सब्सक्राइब करें",
+        "description": "टूर्नामेंट स्तर और राउंड चुनें, फिर Apple Calendar या Google Calendar में सब्सक्राइब करें या कैलेंडर फ़ाइल डाउनलोड करें।"
+      },
+      "years": {
+        "title": "सीज़न के अनुसार बैडमिंटन शेड्यूल",
+        "description": "बैडमिंटन टूर्नामेंट की तारीखें और मेज़बान शहर देखने के लिए सीज़न चुनें।"
+      },
+      "timezones": {
+        "title": "टाइम ज़ोन के अनुसार बैडमिंटन शेड्यूल",
+        "description": "बैडमिंटन मैचों के लिए टाइम ज़ोन चुनें। पूरे दिन के इवेंट अपनी स्थानीय टूर्नामेंट तारीख पर ही रहते हैं।"
+      },
+      "timezone": {
+        "title": "{timezone} के लिए बैडमिंटन शेड्यूल",
+        "description": "{timezone} में बैडमिंटन कैलेंडर देखें। पूरे दिन के इवेंट अपनी स्थानीय टूर्नामेंट तारीख पर ही रहते हैं।"
+      },
+      "tournament": {
+        "title": "{name} {year} शेड्यूल, तारीखें और मेज़बान शहर",
+        "description": "{name} {year} ({englishName}) की तारीखें ({dates}), मेज़बान शहर ({location}) और दैनिक कार्यक्रम देखें। Apple / Google Calendar में सब्सक्राइब करें।"
+      },
+      "super1000": {
+        "title": "{year} BWF Super 1000 शेड्यूल — सभी {count} टूर्नामेंट",
+        "description": "{year} BWF वर्ल्ड टूर Super 1000 के सभी {count} टूर्नामेंट की तारीखें, मेज़बान शहर और प्रमुख चैंपियनशिप लाइव कैलेंडर सब्सक्रिप्शन के साथ।"
+      },
+      "guide": {
+        "title": "BWF बैडमिंटन कैलेंडर सब्सक्रिप्शन गाइड और FAQ",
+        "description": "Apple Calendar, Google Calendar और Outlook में BWF बैडमिंटन शेड्यूल जोड़ने की चरण-दर-चरण गाइड और सामान्य प्रश्न।"
+      }
+    },
+    "races": {
+      "malaysia-open": "मलेशिया ओपन",
+      "india-open": "इंडिया ओपन",
+      "indonesia-masters": "इंडोनेशिया मास्टर्स",
+      "thailand-masters": "थाईलैंड मास्टर्स",
+      "german-open": "जर्मन ओपन",
+      "all-england-open": "ऑल इंग्लैंड ओपन",
+      "swiss-open": "स्विस ओपन",
+      "china-open": "चाइना ओपन",
+      "singapore-open": "सिंगापुर ओपन",
+      "malaysia-masters": "मलेशिया मास्टर्स",
+      "thailand-open": "थाईलैंड ओपन",
+      "indonesia-open": "इंडोनेशिया ओपन",
+      "australia-open": "ऑस्ट्रेलियन ओपन",
+      "japan-open": "जापान ओपन",
+      "korea-open": "कोरिया ओपन",
+      "chinese-taipei-open": "ताइपे ओपन",
+      "china-masters": "चाइना मास्टर्स",
+      "world-championships": "विश्व बैडमिंटन चैंपियनशिप",
+      "hong-kong-open": "हांगकांग ओपन",
+      "vietnam-open": "वियतनाम ओपन",
+      "arctic-open": "आर्कटिक ओपन",
+      "denmark-open": "डेनमार्क ओपन",
+      "french-open": "फ्रेंच ओपन",
+      "hylo-open": "हाइलो ओपन",
+      "fuzhou-china-masters": "फ़ुझोउ चाइना मास्टर्स",
+      "shenzhen-china-masters": "शेन्ज़ेन चाइना मास्टर्स",
+      "korea-masters": "कोरिया मास्टर्स",
+      "world-tour-finals": "BWF वर्ल्ड टूर फाइनल्स",
+      "asian-games": "एशियाई खेल",
+      "syed-modi-international": "सैयद मोदी इंटरनेशनल",
+      "guwahati-masters": "गुवाहाटी मास्टर्स",
+      "odisha-masters": "ओडिशा मास्टर्स",
+      "ruichang-china-masters": "रुइचांग चाइना मास्टर्स",
+      "orleans-masters": "ऑरलियन्स मास्टर्स",
+      "asian-championships": "एशियाई बैडमिंटन चैंपियनशिप",
+      "european-championships": "यूरोपीय बैडमिंटन चैंपियनशिप",
+      "thomas-and-uber-cup": "थॉमस और उबेर कप",
+      "macau-open": "मकाऊ ओपन",
+      "us-open": "यूएस ओपन",
+      "canada-open": "कनाडा ओपन",
+      "abu-dhabi-masters": "अबू धाबी मास्टर्स",
+      "kumamoto-japan-masters": "कुमामोटो मास्टर्स जापान",
+      "kaohsiung-masters": "काऊशुंग मास्टर्स",
+      "philippine-open": "फिलीपीन ओपन",
+      "china-super-100": "चाइना सुपर 100",
+      "malaysia-super-100": "मलेशिया सुपर 100",
+      "indonesia-super-100-1": "इंडोनेशिया सुपर 100 (1)",
+      "indonesia-super-100-2": "इंडोनेशिया सुपर 100 (2)",
+      "european-mixed-team-championships": "यूरोपीय मिश्रित टीम चैंपियनशिप",
+      "african-mixed-team-championships": "अफ़्रीकी मिश्रित टीम चैंपियनशिप",
+      "asian-mixed-team-championships": "एशियाई मिश्रित टीम चैंपियनशिप",
+      "african-championships": "अफ़्रीकी व्यक्तिगत चैंपियनशिप",
+      "pan-am-championships": "पैन एम व्यक्तिगत चैंपियनशिप",
+      "sudirman-cup": "सुदीरमन कप",
+      "india-super-100-2": "इंडिया सुपर 100 (2)",
+      "oceania-team-championships": "ओशिनिया पुरुष व महिला टीम चैंपियनशिप",
+      "oceania-championships": "ओशिनिया चैंपियनशिप",
+      "pan-am-team-cup": "पैन एम पुरुष व महिला टीम कप"
+    },
+    "locations": {
+      "algiers": "अल्जीयर्स",
+      "bangkok": "बैंकॉक",
+      "basel": "बासेल",
+      "beijing": "बीजिंग",
+      "birmingham": "बर्मिंघम",
+      "changzhou": "चांगझोउ",
+      "chengdu": "चेंगदू",
+      "council-bluffs": "काउंसिल ब्लफ़्स",
+      "dubai": "दुबई",
+      "fuzhou": "फ़ुझोउ",
+      "guatemala-city": "ग्वाटेमाला सिटी",
+      "guwahati": "गुवाहाटी",
+      "hangzhou": "हांगझोउ",
+      "ho-chi-minh-city": "हो ची मिन्ह सिटी",
+      "hong-kong": "हांगकांग",
+      "horsens": "हॉर्सेंस",
+      "huelva": "हुएल्वा",
+      "iksan": "इकसान",
+      "jakarta": "जकार्ता",
+      "kaohsiung": "काऊशुंग",
+      "kuala-lumpur": "कुआलालंपुर",
+      "kumamoto": "कुमामोटो",
+      "los-angeles": "लॉस एंजेलिस",
+      "lucknow": "लखनऊ",
+      "macau": "मकाऊ",
+      "manila": "मनीला",
+      "markham": "मार्खम",
+      "medan": "मेदान",
+      "mississauga": "मिसिसॉगा",
+      "mulheim": "मुल्हेम",
+      "new-delhi": "नई दिल्ली",
+      "ningbo": "निंगबो",
+      "odense": "ओडेंस",
+      "odisha": "ओडिशा",
+      "orleans": "ऑरलियन्स",
+      "paris": "पेरिस",
+      "pekanbaru": "पेकनबारू",
+      "qingdao": "क़िंगदाओ",
+      "ruichang": "रुइचांग",
+      "saarbrucken": "सारब्रुकेन",
+      "seoul": "सियोल",
+      "shenzhen": "शेन्ज़ेन",
+      "singapore": "सिंगापुर",
+      "suwon": "सुवोन",
+      "sydney": "सिडनी",
+      "taipei": "ताइपे",
+      "tallinn": "तेलिन",
+      "tokyo": "टोक्यो",
+      "vantaa": "वंता"
+    },
+    "eventTypes": {
+      "open": "ओपन",
+      "championship": "चैंपियनशिप",
+      "finals": "फाइनल्स",
+      "olympics": "ओलंपिक",
+      "asiangames": "एशियाई खेल"
+    },
+    "categories": {
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
+      "series": "टूर",
+      "all": "सभी"
+    },
+    "filters": {
+      "all": "सभी",
+      "major": "प्रमुख",
+      "championship": "चैंपियनशिप",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
+    },
+    "options": {
+      "calendar": "अपने कैलेंडर ऐप में शेड्यूल जोड़ें",
+      "timezonePicker": {
+        "showing": "अभी इस टाइम ज़ोन में समय दिख रहा है",
+        "pick": "टाइम ज़ोन चुनें",
+        "detect": "ऑटो-डिटेक्ट"
+      },
+      "formatPicker": {
+        "title": "समय प्रारूप",
+        "12hr": "12-घंटे",
+        "24hr": "24-घंटे"
+      },
+      "button": "पूर्ण"
+    },
+    "yearSelector": "वर्ष",
+    "years": {
+      "title": "वर्ष चुनें"
+    },
+    "timezones": {
+      "title": "टाइम ज़ोन सेटिंग्स"
+    },
+    "languageSelector": "भाषा चुनें",
+    "contribute": "भाषा जोड़ें",
+    "javascript": "बेहतरीन अनुभव के लिए कृपया JavaScript चालू करें।",
+    "header": {
+      "title": "बैडमिंटन शेड्यूल कैलेंडर",
+      "subtitle": "{year} BWF शेड्यूल"
+    },
+    "form": {
+      "title": "बैडमिंटन मैच कैलेंडर बनाएं",
+      "description": "अपनी पसंद के टूर्नामेंट प्रकार और स्तर चुनें और कस्टम कैलेंडर तैयार करें।",
+      "eventTypes": "टूर्नामेंट प्रकार शामिल करें",
+      "includeOpen": "ओपन / वर्ल्ड टूर",
+      "includeChampionship": "चैंपियनशिप (विश्व चैंपियनशिप, महाद्वीपीय चैंपियनशिप आदि)",
+      "includeFinals": "वर्ल्ड टूर फाइनल्स",
+      "includeOlympics": "ओलंपिक",
+      "includeAsianGames": "एशियाई खेल",
+      "minCategory": "न्यूनतम स्तर",
+      "onlyMajor": "केवल प्रमुख इवेंट दिखाएं",
+      "onlyMajorHint": "(Super 1000, चैंपियनशिप, फाइनल्स, ओलंपिक, एशियाई खेल)",
+      "sessionTypes": "मैच दिन के प्रकार शामिल करें",
+      "includeGroup": "ग्रुप चरण",
+      "includeSemifinal": "सेमीफाइनल",
+      "includeFinal": "फाइनल",
+      "alarm": "मैच से पहले रिमाइंडर",
+      "alarmMinutes": "मिनट",
+      "button": "कैलेंडर बनाएं",
+      "nonOptionsSelected": "कृपया कम से कम एक टूर्नामेंट प्रकार चुनें",
+      "includeUnknown": "वे तारीखें भी शामिल करें जिनके राउंड अभी घोषित नहीं हुए हैं",
+      "guideHint": "पहली बार सब्सक्राइब कर रहे हैं? Apple / Google / Outlook गाइड और FAQ पढ़ें →"
+    },
+    "download": {
+      "title": "कैलेंडर डाउनलोड व सब्सक्राइब करें",
+      "webcalTitle": "ऑटो-सिंक कैलेंडर सब्सक्रिप्शन",
+      "webcalDescription": "सब्सक्राइब करने पर मैच की तारीख या शेड्यूल बदलने पर आपका कैलेंडर अपने आप अपडेट हो जाएगा।",
+      "webcalButton": "कैलेंडर सब्सक्राइब करें",
+      "gcalTitle": "Google Calendar में जोड़ें",
+      "gcalNotificationNotice": "नोट: Google Calendar सब्सक्रिप्शन लिंक के कस्टम अलार्म समय का समर्थन नहीं करता।",
+      "gcalAddToGoogleCalendar": "Google Calendar में जोड़ें",
+      "icsTitle": "कैलेंडर फ़ाइल (.ics) डाउनलोड करें",
+      "icsDescription": "कैलेंडर फ़ाइल डाउनलोड करके आप इसे Outlook, Apple Calendar या अन्य ऐप्स में इम्पोर्ट कर सकते हैं।",
+      "icsButton": "कैलेंडर फ़ाइल डाउनलोड करें"
+    },
+    "calendar": {
+      "title": "बैडमिंटन",
+      "event": "आगामी",
+      "description": "टूर्नामेंट",
+      "location": "स्थान",
+      "alarm": "जल्द शुरू होगा",
+      "cityTbc": "मेज़बान शहर तय होना बाकी",
+      "dateOnlyNotice": "अभी केवल तारीखें घोषित हुई हैं, राउंड और शुरू होने का समय तय नहीं है। ये पूरे दिन के इवेंट के रूप में दिखते हैं और इनमें मैच-समय अलार्म नहीं होता।"
+    },
+    "calendarView": {
+      "viewSwitcher": "दृश्य मोड",
+      "list": "सूची",
+      "calendar": "कैलेंडर",
+      "offSeason": "कोई मैच नहीं",
+      "eventCount": "{count} टूर्नामेंट",
+      "emptyMonth": "कोई मेल खाता टूर्नामेंट नहीं",
+      "sameDayEvents": "{count} इवेंट",
+      "daysCount": "{count} दिन",
+      "finalDay": "फाइनल",
+      "scheduleTitle": "टूर्नामेंट शेड्यूल",
+      "close": "बंद करें",
+      "tbcLocation": "तय नहीं"
+    },
+    "footer": {
+      "coffee": "इस प्रोजेक्ट को सपोर्ट करें",
+      "super1000": "BWF Super 1000",
+      "guide": "सब्सक्रिप्शन गाइड और FAQ"
+    },
+    "tournamentPage": {
+      "home": "होम",
+      "h1": "{name} {year}",
+      "statDates": "तारीखें",
+      "statCity": "मेज़बान शहर",
+      "statLevel": "स्तर",
+      "statDuration": "अवधि",
+      "daysValue": "{days} दिन",
+      "cityTbc": "तय नहीं",
+      "subscribeCta": "कैलेंडर सब्सक्राइब करें",
+      "viewSuper1000Cta": "{year} Super 1000 देखें",
+      "viewSeasonCta": "{year} शेड्यूल पर लौटें",
+      "dailyTitle": "दैनिक शेड्यूल",
+      "colDay": "दिन",
+      "colDate": "तारीख",
+      "colStage": "राउंड",
+      "pastEditionsTitle": "{name} — पिछले संस्करण",
+      "currentEdition": "वर्तमान",
+      "sameMonthTitle": "{month} के अन्य टूर्नामेंट",
+      "noSameMonth": "इस महीने कोई अन्य घोषित टूर्नामेंट नहीं है।"
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "{year} BWF Super 1000 शेड्यूल",
+      "subtitle": "{year} BWF वर्ल्ड टूर सीज़न के {count} Super 1000 टूर्नामेंट",
+      "colIndex": "#",
+      "colTournament": "टूर्नामेंट",
+      "colDates": "तारीखें",
+      "colCity": "मेज़बान शहर",
+      "colDetails": "विवरण",
+      "viewDetail": "देखें →",
+      "subscribeCta": "{year} Super 1000 सब्सक्राइब करें",
+      "guideCta": "सब्सक्रिप्शन गाइड और FAQ",
+      "flagshipTitle": "{year} की अन्य प्रमुख चैंपियनशिप",
+      "otherSeasonTitle": "अन्य सीज़न देखें"
+    },
+    "guidePage": {
+      "breadcrumb": "सब्सक्रिप्शन गाइड और FAQ",
+      "h1": "कैलेंडर सब्सक्रिप्शन गाइड",
+      "subtitle": "स्वचालित अपडेट के साथ BWF बैडमिंटन टूर्नामेंट को Apple Calendar, Google Calendar या Outlook में सिंक करें।",
+      "tabApple": "Apple Calendar (iPhone / Mac)",
+      "tabGoogle": "Google Calendar",
+      "tabOutlook": "Outlook / अन्य ऐप्स",
+      "appleSteps": {
+        "1": "कैलेंडर जनरेटर खोलें और अपनी पसंद के टूर्नामेंट स्तर तथा राउंड चुनें।",
+        "2": "कैलेंडर बनाएं पर क्लिक करें, फिर iPhone, iPad या Mac पर कैलेंडर सब्सक्राइब करें टैप कर पुष्टि करें।",
+        "3": "मैन्युअल रूप से जोड़ने के लिए सब्सक्रिप्शन लिंक कॉपी करें और Apple Calendar में सब्सक्रिप्शन कैलेंडर जोड़ें में पेस्ट करें।"
+      },
+      "googleSteps": {
+        "1": "कैलेंडर जनरेटर खोलें, अपने टूर्नामेंट चुनें, कैलेंडर बनाएं क्लिक करें और सब्सक्रिप्शन लिंक कॉपी करें।",
+        "2": "डेस्कटॉप पर calendar.google.com खोलें, 'अन्य कैलेंडर' के पास '+' दबाएं और 'URL से' चुनें।",
+        "3": "लिंक पेस्ट करके कैलेंडर जोड़ें। आपके फ़ोन का Google Calendar ऐप अपने आप सिंक हो जाएगा।"
+      },
+      "outlookSteps": {
+        "1": "कैलेंडर जनरेटर खोलें, अपने टूर्नामेंट चुनें और सब्सक्रिप्शन लिंक तैयार करें।",
+        "2": "Outlook Calendar में 'कैलेंडर जोड़ें' → 'वेब से सब्सक्राइब करें' चुनें, लिंक पेस्ट करें और कैलेंडर को नाम दें।",
+        "3": "यदि आप केवल एक बार इम्पोर्ट करना चाहते हैं, तो कैलेंडर फ़ाइल डाउनलोड करके सीधे खोलें।"
+      },
+      "openGeneratorCta": "कैलेंडर जनरेटर खोलें",
+      "viewSuper1000Cta": "{year} Super 1000 शेड्यूल देखें",
+      "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
+      "faq1Q": "कैलेंडर सब्सक्राइब करने और फ़ाइल डाउनलोड करने में क्या अंतर है?",
+      "faq1A": "सब्सक्रिप्शन तारीख बदलने पर अपने आप अपडेट होता है और अगले सीज़न में भी जारी रहता है। फ़ाइल डाउनलोड केवल एक बार का इम्पोर्ट है जो अपने आप अपडेट नहीं होता।",
+      "faq2Q": "कुछ आगामी टूर्नामेंट बिना शुरू होने के समय के पूरे दिन के इवेंट क्यों दिखते हैं?",
+      "faq2A": "BWF आमतौर पर टूर्नामेंट के करीब आने पर ही दैनिक राउंड और मैच समय घोषित करता है। तब तक ये पूरे दिन के इवेंट के रूप में दिखते हैं और समय आने पर अपने आप अपडेट हो जाते हैं।",
+      "faq3Q": "क्या शेड्यूल अपडेट होने पर मेरे कैलेंडर में डुप्लीकेट इवेंट बनेंगे?",
+      "faq3A": "नहीं। हर मैच दिन की पहचान स्थायी रहती है, इसलिए तारीख या राउंड बदलने पर मौजूदा एंट्री ही अपडेट होती है।",
+      "faq4Q": "'प्रमुख इवेंट' फ़िल्टर में कौन से टूर्नामेंट शामिल हैं?",
+      "faq4A": "इसमें BWF Super 1000 टूर्नामेंट, चैंपियनशिप (विश्व चैंपियनशिप, सुदीरमन कप, थॉमस और उबेर कप, महाद्वीपीय चैंपियनशिप), BWF वर्ल्ड टूर फाइनल्स और ओलंपिक शामिल हैं।"
+    }
+  }
+}

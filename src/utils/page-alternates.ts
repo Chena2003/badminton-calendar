@@ -1,8 +1,8 @@
 import { calendarConfig } from './calendar-data';
-import i18nConfig from '../i18nConfig';
+import { DEFAULT_LOCALE, LOCALE_CODES } from './locale-registry';
 
 export function localizedPath(locale: string, path = '') {
-  return locale === 'en' ? path || '/' : `/${locale}${path}`;
+  return locale === DEFAULT_LOCALE ? path || '/' : `/${locale}${path}`;
 }
 
 export function pageAlternates(locale: string, path = '') {
@@ -11,8 +11,10 @@ export function pageAlternates(locale: string, path = '') {
   return {
     canonical: urlFor(locale),
     languages: {
-      ...Object.fromEntries(i18nConfig.locales.map(language => [language, urlFor(language)])),
-      'x-default': urlFor('en'),
+      ...Object.fromEntries(
+        LOCALE_CODES.map((language) => [language, urlFor(language)]),
+      ),
+      'x-default': urlFor(DEFAULT_LOCALE),
     },
   };
 }

@@ -1,19 +1,23 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import dayjs from 'dayjs';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
 import EventLevelBadge from 'components/Badges/EventLevelBadge';
 import MajorEventBadge from 'components/Badges/MajorEventBadge';
 import CanceledBadge from 'components/Badges/CanceledBadge';
 import TBCBadge from 'components/Badges/TBCBadge';
-import i18nConfig from '../../../../i18nConfig.js';
 import { calendarConfig } from '../../../../utils/calendar-data';
+import {
+  formatMonthTitle,
+  formatWeekdayShort,
+} from '../../../../utils/locale-format';
+import { LOCALE_CODES } from '../../../../utils/locale-registry';
 import { localizedPath } from '../../../../utils/page-alternates';
 import { pageMetadata } from '../../../../utils/page-metadata';
 import {
   buildTournamentDetailGraphJsonLd,
+  extractLocations,
   extractRaceNames,
   getEventLevelLabel,
   getLocalizedLocation,
@@ -23,56 +27,25 @@ import {
 } from '../../../../utils/structured-data';
 import {
   formatDateRangeText,
-  getAllTournamentSlugs,
   getHistoricalEditions,
   getSameMonthTournaments,
   getTournamentBySlug,
   getTournamentDayCount,
+  getTournamentSlugsByYear,
 } from '../../../../utils/tournament-pages';
 
 interface Props {
   params: Promise<{ locale: string; slug: string }>;
 }
 
-const WEEKDAYS_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-const WEEKDAYS_ZH_HK = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTHS_EN = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-function formatWeekday(dateStr: string, locale: string): string {
-  const day = dayjs(dateStr).day();
-  if (Number.isNaN(day)) return '';
-  if (locale === 'zh') return WEEKDAYS_ZH[day] ?? '';
-  if (locale === 'zh-HK') return WEEKDAYS_ZH_HK[day] ?? '';
-  return WEEKDAYS_EN[day] ?? '';
-}
-
-function formatMonthLabel(year: number, monthNumber: number | undefined, locale: string): string {
-  if (!monthNumber || monthNumber < 1 || monthNumber > 12) return String(year);
-  if (locale === 'en') {
-    return `${MONTHS_EN[monthNumber - 1]} ${year}`;
-  }
-  return String(monthNumber);
-}
+export const dynamicParams = true;
 
 export async function generateStaticParams(): Promise<
   Array<{ locale: string; slug: string }>
 > {
-  const slugs = await getAllTournamentSlugs();
-  return i18nConfig.locales.flatMap((locale) =>
+  // Pre-render the active output season at build time; historical seasons render on demand and cache permanently.
+  const slugs = await getTournamentSlugsByYear(calendarConfig.calendarOutputYear);
+  return LOCALE_CODES.flatMap((locale) =>
     slugs.map((slug) => ({ locale, slug })),
   );
 }
@@ -88,9 +61,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     getMessages({ locale }),
   ]);
   const raceNames = extractRaceNames(messages);
+  const locations = extractLocations(messages);
   const name = getLocalizedTournamentName(race, locale, raceNames[race.localeKey]);
   const { startDate, endDate } = getTournamentDateRange(race);
-  const location = getLocalizedLocation(race, locale) ?? t('tournamentPage.cityTbc');
+  const location =
+    getLocalizedLocation(race, locale, locations) ?? t('tournamentPage.cityTbc');
 
   return pageMetadata(locale, `/tournament/${slug}`, 'share.tournament', {
     year: String(year),
@@ -120,13 +95,14 @@ export default async function TournamentDetailPage({ params }: Props) {
   ]);
 
   const raceNames = extractRaceNames(messages);
+  const locations = extractLocations(messages);
   const primaryName = getLocalizedTournamentName(
     race,
     locale,
     raceNames[race.localeKey],
   );
   const englishName = race.englishName || race.name;
-  const locationName = getLocalizedLocation(race, locale);
+  const locationName = getLocalizedLocation(race, locale, locations);
   const displayLocation = locationName ?? t('tournamentPage.cityTbc');
   const datesText = formatDateRangeText(startDate, endDate);
 
@@ -165,6 +141,7 @@ export default async function TournamentDetailPage({ params }: Props) {
     primaryName,
     description: metaDescription,
     breadcrumbs,
+    locations,
   });
 
   const sessions = Object.entries(race.sessions ?? {});
@@ -295,7 +272,7 @@ export default async function TournamentDetailPage({ params }: Props) {
                       `All.sessionTypes.${stageKey}`
                         ? t(`sessionTypes.${stageKey}`)
                         : stageKey;
-                    const weekday = formatWeekday(dateStr, locale);
+                    const weekday = formatWeekdayShort(dateStr, locale);
 
                     return (
                       <tr
@@ -337,7 +314,7 @@ export default async function TournamentDetailPage({ params }: Props) {
                     {pastEditions.map((edition) => {
                       const range = getTournamentDateRange(edition.race);
                       const loc =
-                        getLocalizedLocation(edition.race, locale) ??
+                        getLocalizedLocation(edition.race, locale, locations) ??
                         t('tournamentPage.cityTbc');
                       const isCurrent = edition.race.slug === race.slug;
                       return (
@@ -383,8 +360,9 @@ export default async function TournamentDetailPage({ params }: Props) {
           <section className="bg-card border border-themed rounded-lg p-5 shadow-xs">
             <h3 className="text-lg font-bold normal-case mb-3">
               {t('tournamentPage.sameMonthTitle', {
-                year: String(year),
-                month: formatMonthLabel(year, monthNumber, locale),
+                month: monthNumber
+                  ? formatMonthTitle(year, monthNumber, locale)
+                  : String(year),
               })}
             </h3>
             {sameMonthEvents.length === 0 ? (
@@ -445,5 +423,3 @@ export default async function TournamentDetailPage({ params }: Props) {
     </>
   );
 }
-
-export const revalidate = 3600;

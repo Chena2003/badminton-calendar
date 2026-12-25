@@ -3,8 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
 import Card from 'components/Card/Card';
 import Link from 'next/link';
-import i18nConfig from '../../../i18nConfig.js';
 import { calendarConfig } from '../../../utils/calendar-data';
+import { LOCALE_CODES } from '../../../utils/locale-registry';
 import { timezonePages } from '../../../utils/timezone-pages';
 import { localizedPath } from '../../../utils/page-alternates';
 import { pageMetadata } from '../../../utils/page-metadata';
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams(): Promise<{ locale: string }[]> {
-  return i18nConfig.locales.map((locale) => ({ locale }));
+  return LOCALE_CODES.map((locale) => ({ locale }));
 }
 
 export default async function Timezones({ params }: Props) {
@@ -64,5 +64,3 @@ export default async function Timezones({ params }: Props) {
     </>
   );
 }
-
-export const revalidate = 3600;

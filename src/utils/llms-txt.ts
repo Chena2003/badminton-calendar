@@ -1,4 +1,6 @@
 import { calendarConfig, getDefaultDisplayYear, loadCalendarYear } from './calendar-data';
+import { LOCALE_CODES, LOCALE_LIST } from './locale-registry';
+import { localizedPath } from './page-alternates';
 import {
   getEventLevelLabel,
   getTournamentDateRange,
@@ -54,20 +56,26 @@ export async function generateLlmsTxt(): Promise<string> {
     }),
   );
 
+  const localeSummary = LOCALE_LIST.map(
+    (entry) => `${entry.nativeName} (${entry.code})`,
+  ).join(', ');
+  const langParamList = LOCALE_CODES.map((code) => `\`lang=${code}\``).join(' | ');
+  const localeHomeLinks = LOCALE_LIST.map(
+    (entry) =>
+      `- [Homepage — ${entry.nativeName} (${entry.code})](${SITE_ORIGIN}${localizedPath(entry.code)}): Full ${defaultYear} interactive schedule and calendar view in ${entry.nativeName}.`,
+  );
+
   const lines: string[] = [
     '# Badminton Schedule Calendar (羽毛球赛程日历)',
     '',
-    `> Multilingual BWF World Tour and international badminton tournament schedule and customizable ICS calendar subscription service (${SITE_ORIGIN}). Covers ${calendarConfig.availableYears.join(', ')} seasons in English (en), Simplified Chinese (zh), and Traditional Chinese (zh-HK).`,
+    `> Multilingual BWF World Tour and international badminton tournament schedule and customizable ICS calendar subscription service (${SITE_ORIGIN}). Covers ${calendarConfig.availableYears.join(', ')} seasons across ${LOCALE_LIST.length} languages: ${localeSummary}.`,
     '',
     '## Key Pages',
     '',
-    `- [Homepage — Default Season (${defaultYear}) (EN)](${SITE_ORIGIN}/): Full interactive schedule and calendar view in English.`,
-    `- [Homepage — Simplified Chinese (ZH)](${SITE_ORIGIN}/zh): 简体中文羽毛球赛程日历首页。`,
-    `- [Homepage — Traditional Chinese (ZH-HK)](${SITE_ORIGIN}/zh-HK): 繁體中文羽毛球賽程日曆首頁。`,
+    ...localeHomeLinks,
     `- [Calendar Subscription Generator (EN)](${SITE_ORIGIN}/generate): Customize tournament levels, rounds, and reminders for Apple Calendar, Google Calendar, Outlook, or ICS download.`,
-    `- [Calendar Subscription Generator (ZH)](${SITE_ORIGIN}/zh/generate): 自定义筛选赛事级别和轮次，生成 Apple/Google 日历订阅链接或下载 ICS 文件。`,
-    `- [BWF Super 1000 Series Hub](${SITE_ORIGIN}/series/super-1000) ([中文](${SITE_ORIGIN}/zh/series/super-1000) | [繁體](${SITE_ORIGIN}/zh-HK/series/super-1000)): All Super 1000 stops and flagship championships for the active season.`,
-    `- [Calendar Subscription Guide & FAQ](${SITE_ORIGIN}/guide) ([中文](${SITE_ORIGIN}/zh/guide) | [繁體](${SITE_ORIGIN}/zh-HK/guide)): Setup instructions for Apple Calendar, Google Calendar, Outlook, and FAQ.`,
+    `- [BWF Super 1000 Series Hub](${SITE_ORIGIN}/series/super-1000) ([中文](${SITE_ORIGIN}/zh/series/super-1000) | [繁體](${SITE_ORIGIN}/zh-HK/series/super-1000) | [日本語](${SITE_ORIGIN}/ja/series/super-1000)): All Super 1000 stops and flagship championships for the active season.`,
+    `- [Calendar Subscription Guide & FAQ](${SITE_ORIGIN}/guide) ([中文](${SITE_ORIGIN}/zh/guide) | [繁體](${SITE_ORIGIN}/zh-HK/guide) | [日本語](${SITE_ORIGIN}/ja/guide)): Setup instructions for Apple Calendar, Google Calendar, Outlook, and FAQ.`,
     `- [All Seasons Index](${SITE_ORIGIN}/years): Browse available badminton seasons.`,
     `- [Full Structured Schedule (Markdown)](${SITE_ORIGIN}/llms-full.txt): Complete tournament tables across all published seasons for AI retrieval and citation.`,
     '',
@@ -78,7 +86,7 @@ export async function generateLlmsTxt(): Promise<string> {
   for (const stat of seasonStats) {
     const freshness = stat.retrievedOn ? `, last verified ${stat.retrievedOn}` : '';
     lines.push(
-      `- [${stat.year} BWF Badminton Schedule](${SITE_ORIGIN}/year/${stat.year}) ([中文](${SITE_ORIGIN}/zh/year/${stat.year}) | [繁體](${SITE_ORIGIN}/zh-HK/year/${stat.year})): ${stat.count} tournaments (${stat.majorCount} major events${freshness}).`,
+      `- [${stat.year} BWF Badminton Schedule](${SITE_ORIGIN}/year/${stat.year}) ([中文](${SITE_ORIGIN}/zh/year/${stat.year}) | [繁體](${SITE_ORIGIN}/zh-HK/year/${stat.year}) | [日本語](${SITE_ORIGIN}/ja/year/${stat.year})): ${stat.count} tournaments (${stat.majorCount} major events${freshness}).`,
     );
   }
 
@@ -94,7 +102,7 @@ export async function generateLlmsTxt(): Promise<string> {
     '- **Fixed-year export**: Pass `year=2027` (or any year in `' +
       calendarConfig.availableYears.join(', ') +
       '`).',
-    '- **Language**: `lang=en` | `lang=zh` | `lang=zh-HK`.',
+    `- **Language** (${LOCALE_CODES.length} locales): ${langParamList}.`,
     '- **Tournament filters**: `o=1` (BWF World Tour Opens), `lc=all|100|300|500|750|1000` (minimum Super level), `c=1` (Championships), `f=1` (World Tour Finals), `y=1` (Olympics), `g=1` (Asian Games), `m=1` (Major events only: Super 1000, Championships, Finals, Olympics).',
     '- **Round filters**: `sg=1` (Group stage), `ss=1` (Semifinals), `sf=1` (Finals), `su=1` (Unpublished rounds; set `su=0` to exclude).',
     '- **Reminders**: `a=<minutes>` (0–10080). Note: `dateOnly` all-day events are exported as `VALUE=DATE` all-day calendar entries with next-day `DTEND` and no fabricated start times or alarms.',

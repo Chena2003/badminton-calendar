@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
-import i18nConfig from '../i18nConfig.js';
 import { calendarConfig } from '../utils/calendar-data';
+import { LOCALE_CODES } from '../utils/locale-registry';
 import { pageAlternates } from '../utils/page-alternates';
 import {
   getLatestDataLastModified,
@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = [...staticPaths, ...yearPaths, ...tournamentPaths];
 
   return paths.flatMap(({ path, lastModified }) =>
-    i18nConfig.locales.map((locale) => {
+    LOCALE_CODES.map((locale) => {
       const { canonical, languages } = pageAlternates(locale, path);
       return {
         url: canonical,

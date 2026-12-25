@@ -1,11 +1,17 @@
-import dayjs from 'dayjs';
-import { calendarDate } from '../../utils/calendar-date';
+'use client';
+
 import { useLocale, useTranslations } from 'next-intl';
 import { FunctionComponent } from 'react';
 import { useUserContext } from '../../components/UserContext';
+import {
+  formatShortDate,
+  formatShortDateTime,
+  formatTime,
+} from '../../utils/locale-format';
+import { tryTranslateKey } from '../../utils/location-i18n';
 
 export interface RaceRowTR {
-  collapsed: Boolean;
+  collapsed: boolean;
   hasOccured: boolean;
   hasMultipleFeaturedEvents: boolean;
   isNextRace: boolean;
@@ -34,24 +40,15 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
   const t = useTranslations('All');
   const locale = useLocale();
 
-  if (locale != 'en') {
-    dayjs.locale(locale);
-  }
-
-  var eventName = event;
-  if (t(eventLocaleKey) != eventLocaleKey) {
-    eventName = t(eventLocaleKey);
-  }
+  const translatedEvent = tryTranslateKey(t, eventLocaleKey);
+  const eventName =
+    translatedEvent && translatedEvent !== eventLocaleKey
+      ? translatedEvent
+      : event;
 
   const { timezone: userTimezone, timeFormat } = useUserContext();
   const timezone = pageTimezone ?? userTimezone;
-
-  // 根据语言环境选择日期格式
-  const isChineseLocale = locale === 'zh' || locale === 'zh-HK';
-  const dateFormat = isChineseLocale ? 'M月D日' : 'D MMM';
-  const dateTimeFormat = isChineseLocale
-    ? (timeFormat == 12 ? 'M月D日 h:mm A' : 'M月D日 HH:mm')
-    : (timeFormat == 12 ? 'D MMM h:mm A' : 'D MMM HH:mm');
+  const resolvedTimeFormat: 12 | 24 = timeFormat == 12 ? 12 : 24;
 
   const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(date);
 
@@ -64,8 +61,9 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
         <td className="p-4">{sessionTitle}</td>
         <td className="text-right">
           <div className="pr-2 md:pr-4">
-            {calendarDate(date, timezone)
-              .format(dateOnly ? dateFormat : dateTimeFormat)}
+            {dateOnly
+              ? formatShortDate(date, locale, timezone)
+              : formatShortDateTime(date, locale, resolvedTimeFormat, timezone)}
           </div>
         </td>
       </tr>
@@ -83,11 +81,13 @@ const RaceTR: FunctionComponent<RaceRowTR> = ({
           className="text-right md:text-left"
           headers={`date_header ${slug}-header`}
         >
-          {calendarDate(date, timezone).format(dateFormat)}
+          {formatShortDate(date, locale, timezone)}
         </td>
         <td className="" headers={`time_header ${slug}-header`}>
-          <div className={`text-right md:text-left pr-2 md:pr-0`}>
-            {dateOnly ? '—' : calendarDate(date, timezone).format(timeFormat == 12 ? 'h:mm A' : 'HH:mm')}
+          <div className="text-right md:text-left pr-2 md:pr-0">
+            {dateOnly
+              ? '—'
+              : formatTime(date, locale, resolvedTimeFormat, timezone)}
           </div>
         </td>
       </tr>

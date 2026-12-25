@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
 import SubscriptionPlatformGuide from 'components/Guide/SubscriptionPlatformGuide';
-import i18nConfig from '../../../i18nConfig.js';
 import { calendarConfig } from '../../../utils/calendar-data';
+import { LOCALE_CODES } from '../../../utils/locale-registry';
 import { localizedPath } from '../../../utils/page-alternates';
 import { pageMetadata } from '../../../utils/page-metadata';
 import {
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function generateStaticParams(): Array<{ locale: string }> {
-  return i18nConfig.locales.map((locale) => ({ locale }));
+  return LOCALE_CODES.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -119,5 +119,3 @@ export default async function SubscriptionGuidePage({ params }: Props) {
     </>
   );
 }
-
-export const revalidate = 3600;
