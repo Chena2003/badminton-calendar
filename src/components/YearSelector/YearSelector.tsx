@@ -7,7 +7,11 @@ import { localizedPath } from '../../utils/page-alternates';
 import { useRouter, useParams} from 'next/navigation'
 import {usePlausible} from "next-plausible";
 
-const YearSelector = () => {
+export interface YearSelectorProps {
+	year?: string | number;
+}
+
+const YearSelector = ({ year: pageYear }: YearSelectorProps) => {
 	const plausible = usePlausible();
 	const router = useRouter()
     const params = useParams<{ year: string; }>()
@@ -22,7 +26,7 @@ const YearSelector = () => {
 	}
 	
 	const defaultYear = getDefaultDisplayYear();
-	const currentValue = params.year ?? defaultYear;
+	const currentValue = params.year ?? (pageYear !== undefined ? String(pageYear) : String(defaultYear));
 
 	const onChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
 		

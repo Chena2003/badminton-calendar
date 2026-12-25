@@ -12,11 +12,15 @@ const YearSelector = dynamic(
   { ssr: false },
 );
 
-function TopBar() {
+interface TopBarProps {
+  year?: string | number;
+}
+
+function TopBar({ year }: TopBarProps) {
   return (
     <div className="w-full bg-dark-green">
       <div className="max-w-screen-lg mx-auto py-4 px-2 flex items-center justify-center md:justify-end gap-2">
-        <YearSelector />
+        <YearSelector year={year} />
         <LanguageSelector />
       </div>
     </div>

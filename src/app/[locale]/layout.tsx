@@ -13,6 +13,7 @@ import {
   setRequestLocale,
 } from 'next-intl/server';
 import i18nConfig from '../../i18nConfig.js';
+import { calendarConfig } from '../../utils/calendar-data';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'All' });
 
   return {
+    metadataBase: new URL(`https://${calendarConfig.url}`),
     manifest: '/site.webmanifest',
     icons: {
       icon: '/favicon.ico',

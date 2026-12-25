@@ -138,6 +138,7 @@ export async function GET(request: NextRequest) {
         'Content-Disposition': 'attachment; filename="badminton-calendar' +
           (requestedYear ? '-' + requestedYear : '') + '.ics"',
         'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     });
   } catch (error) {

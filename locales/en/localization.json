@@ -64,6 +64,18 @@
       "timezone": {
         "title": "Badminton Schedule for {timezone}",
         "description": "View the badminton calendar in {timezone}. All-day events keep their local tournament dates."
+      },
+      "tournament": {
+        "title": "{name} {year} Schedule, Dates & Host City",
+        "description": "View {name} {year} dates ({dates}), host city ({location}), and daily match schedule. Subscribe to BWF badminton calendars in Apple Calendar or Google Calendar."
+      },
+      "super1000": {
+        "title": "{year} BWF Super 1000 Schedule — All {count} Tournaments",
+        "description": "Complete {year} BWF World Tour Super 1000 dates, host cities, and flagship championships with live ICS calendar subscriptions."
+      },
+      "guide": {
+        "title": "How to Subscribe to the BWF Badminton Calendar (ICS Guide & FAQ)",
+        "description": "Step-by-step guide to adding BWF badminton tournament schedules to Apple Calendar, Google Calendar, and Outlook, plus FAQ on rolling subscriptions and all-day events."
       }
     },
     "races": {
@@ -134,13 +146,23 @@
       "asiangames": "Asian Games"
     },
     "categories": {
-      "100": "100 Points",
-      "300": "300 Points",
-      "500": "500 Points",
-      "750": "750 Points",
-      "1000": "1000 Points",
+      "100": "Super 100",
+      "300": "Super 300",
+      "500": "Super 500",
+      "750": "Super 750",
+      "1000": "Super 1000",
       "series": "Tour",
       "all": "All"
+    },
+    "filters": {
+      "all": "All",
+      "major": "Major",
+      "championship": "Championship",
+      "1000": "S1000",
+      "750": "S750",
+      "500": "S500",
+      "300": "S300",
+      "100": "S100"
     },
     "options": {
       "calendar": "Add schedule to your calendar app",
@@ -184,7 +206,7 @@
       "includeAsianGames": "Asian Games",
       "minCategory": "Minimum Level",
       "onlyMajor": "Show only major events",
-      "onlyMajorHint": "(1000 Points Open, Championships, Finals, Olympics, Asian Games)",
+      "onlyMajorHint": "(Super 1000, Championships, Finals, Olympics, Asian Games)",
       "sessionTypes": "Include Match Day Types",
       "includeGroup": "Group Stage",
       "includeSemifinal": "Semifinals",
@@ -193,7 +215,8 @@
       "alarmMinutes": "minutes",
       "button": "Generate Calendar",
       "nonOptionsSelected": "Please select at least one event type",
-      "includeUnknown": "Include dates with rounds not yet announced"
+      "includeUnknown": "Include dates with rounds not yet announced",
+      "guideHint": "First time subscribing? Read the Apple / Google / Outlook guide & FAQ →"
     },
     "download": {
       "title": "Download Calendar",
@@ -228,6 +251,80 @@
       "scheduleTitle": "Tournament Schedule",
       "close": "Close",
       "tbcLocation": "TBC"
+    },
+    "footer": {
+      "super1000": "BWF Super 1000",
+      "guide": "Subscription Guide & FAQ"
+    },
+    "tournamentPage": {
+      "home": "Home",
+      "h1": "{name} {year}",
+      "statDates": "Dates",
+      "statCity": "Host City",
+      "statLevel": "Level",
+      "statDuration": "Duration",
+      "daysValue": "{days} days",
+      "cityTbc": "TBC",
+      "subscribeCta": "Subscribe to Calendar",
+      "viewSuper1000Cta": "View {year} Super 1000",
+      "viewSeasonCta": "Back to {year} Schedule",
+      "dailyTitle": "Daily Schedule",
+      "colDay": "Day",
+      "colDate": "Date",
+      "colStage": "Stage",
+      "pastEditionsTitle": "{name} — Past Editions",
+      "currentEdition": "Current",
+      "sameMonthTitle": "Other Events in {month}",
+      "noSameMonth": "No other published events this month."
+    },
+    "seriesPage": {
+      "breadcrumb": "BWF Super 1000",
+      "h1": "{year} BWF Super 1000 Schedule",
+      "subtitle": "{count} Super 1000 tournaments in the {year} BWF World Tour season",
+      "colIndex": "#",
+      "colTournament": "Tournament",
+      "colDates": "Dates",
+      "colCity": "Host City",
+      "colDetails": "Details",
+      "viewDetail": "View →",
+      "subscribeCta": "Subscribe to {year} Super 1000",
+      "guideCta": "Subscription Guide & FAQ",
+      "flagshipTitle": "Other {year} Flagship Championships",
+      "otherSeasonTitle": "Browse Other Seasons"
+    },
+    "guidePage": {
+      "breadcrumb": "Subscription Guide & FAQ",
+      "h1": "Calendar Subscription Guide",
+      "subtitle": "Sync BWF badminton tournaments to Apple Calendar, Google Calendar, or Outlook with automatic schedule updates.",
+      "tabApple": "Apple Calendar (iPhone / Mac)",
+      "tabGoogle": "Google Calendar",
+      "tabOutlook": "Outlook / Other Apps",
+      "appleSteps": {
+        "1": "Open the Calendar Generator and select the tournament levels and rounds you want to follow.",
+        "2": "Click Generate Calendar, then tap Subscribe to Calendar on iPhone, iPad, or Mac and confirm in the system prompt.",
+        "3": "To add manually, copy the subscription link and paste it under Add Subscription Calendar in Apple Calendar."
+      },
+      "googleSteps": {
+        "1": "Open the Calendar Generator, choose your tournaments, click Generate Calendar, and copy the subscription link.",
+        "2": "Open calendar.google.com on desktop, click '+' next to 'Other calendars', and select 'From URL'.",
+        "3": "Paste the link and add the calendar. Your mobile Google Calendar app will sync automatically."
+      },
+      "outlookSteps": {
+        "1": "Open the Calendar Generator, choose your tournaments, and generate your subscription link.",
+        "2": "In Outlook Calendar, choose 'Add calendar' → 'Subscribe from web', paste the link, and name your calendar.",
+        "3": "If you prefer a one-time import, download the calendar file and open it directly."
+      },
+      "openGeneratorCta": "Open Calendar Generator",
+      "viewSuper1000Cta": "View {year} Super 1000 Schedule",
+      "faqTitle": "Frequently Asked Questions",
+      "faq1Q": "What is the difference between subscribing and downloading a calendar file?",
+      "faq1A": "Subscribing keeps your calendar synced automatically whenever dates change and rolls smoothly into the next season. Downloading a file is a one-time import that does not auto-update.",
+      "faq2Q": "Why do some upcoming tournaments appear as all-day events without start times?",
+      "faq2A": "BWF typically announces daily round splits and match start times closer to the event. Until then, tournaments appear as all-day entries and update automatically once times are published.",
+      "faq3Q": "Will schedule updates create duplicate events in my calendar?",
+      "faq3A": "No. Each match day keeps a stable identifier, so date or round changes update existing entries in place.",
+      "faq4Q": "Which tournaments are included in the 'Major Event' filter?",
+      "faq4A": "Major events include BWF Super 1000 tournaments, Championships (World Championships, Sudirman Cup, Thomas & Uber Cup, Continental Championships), BWF World Tour Finals, and the Olympic Games."
     }
   }
 }

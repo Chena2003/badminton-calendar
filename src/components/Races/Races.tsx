@@ -23,19 +23,20 @@ type ViewMode = 'list' | 'calendar';
 interface FilterTagConfig {
   key: CalendarFilterKey;
   labelKey: string;
+  titleKey?: string;
   dotColor?: string;
   isRing?: boolean;
 }
 
 const filterTags: readonly FilterTagConfig[] = [
-  { key: 'all', labelKey: 'categories.all' },
-  { key: 'major', labelKey: 'badges.major', dotColor: '#dc2626', isRing: true },
-  { key: 'championship', labelKey: 'eventTypes.championship', dotColor: '#1d4ed8' },
-  { key: '1000', labelKey: 'categories.1000', dotColor: '#f59e0b' },
-  { key: '750', labelKey: 'categories.750', dotColor: '#4f46e5' },
-  { key: '500', labelKey: 'categories.500', dotColor: '#059669' },
-  { key: '300', labelKey: 'categories.300', dotColor: '#0284c7' },
-  { key: '100', labelKey: 'categories.100', dotColor: '#6b7280' },
+  { key: 'all', labelKey: 'filters.all' },
+  { key: 'major', labelKey: 'filters.major', titleKey: 'badges.major', dotColor: '#dc2626', isRing: true },
+  { key: 'championship', labelKey: 'filters.championship', dotColor: '#1d4ed8' },
+  { key: '1000', labelKey: 'filters.1000', titleKey: 'categories.1000', dotColor: '#f59e0b' },
+  { key: '750', labelKey: 'filters.750', titleKey: 'categories.750', dotColor: '#4f46e5' },
+  { key: '500', labelKey: 'filters.500', titleKey: 'categories.500', dotColor: '#059669' },
+  { key: '300', labelKey: 'filters.300', titleKey: 'categories.300', dotColor: '#0284c7' },
+  { key: '100', labelKey: 'filters.100', titleKey: 'categories.100', dotColor: '#6b7280' },
 ];
 
 function matchesFilter(item: RaceModel, filter: CalendarFilterKey): boolean {
@@ -84,12 +85,13 @@ const Races = ({ year, races, config, timezone }: Props) => {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4">
         <div className="flex flex-wrap items-center gap-2">
-          {filterTags.map(({ key, labelKey, dotColor, isRing }) => {
+          {filterTags.map(({ key, labelKey, titleKey, dotColor, isRing }) => {
             const isActive = activeFilter === key;
             return (
               <button
                 key={key}
                 type="button"
+                title={titleKey ? t(titleKey) : undefined}
                 aria-pressed={isActive}
                 onClick={() => {
                   setActiveFilter(key);

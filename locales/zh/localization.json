@@ -64,6 +64,18 @@
       "timezone": {
         "title": "{timezone} 时区的羽毛球赛程",
         "description": "使用 {timezone} 时区查看羽毛球赛程。全天赛事保留举办地的比赛日期。"
+      },
+      "tournament": {
+        "title": "{year} {name}赛程与比赛时间",
+        "description": "查看 {year} {name}（{englishName}）的比赛日期（{dates}）、举办城市（{location}）与每日赛程安排，支持一键订阅到 Apple / Google 日历。"
+      },
+      "super1000": {
+        "title": "{year} 世界羽联超级 1000 赛程一览",
+        "description": "查看 {year} 赛季全部 {count} 站世界羽联（BWF）超级 1000 羽毛球公开赛的比赛日期、举办城市及重点大赛安排，支持 ICS 日历订阅。"
+      },
+      "guide": {
+        "title": "羽毛球赛程日历订阅指南与常见问题",
+        "description": "手把手教你将世界羽联 BWF 羽毛球赛程订阅到 Apple 日历、Google 日历与 Outlook，并解答滚动订阅、全天赛事与自动更新常见问题。"
       }
     },
     "races": {
@@ -142,6 +154,16 @@
       "series": "巡回赛",
       "all": "全部"
     },
+    "filters": {
+      "all": "全部",
+      "major": "重点赛事",
+      "championship": "锦标赛",
+      "1000": "1000分",
+      "750": "750分",
+      "500": "500分",
+      "300": "300分",
+      "100": "100分"
+    },
     "options": {
       "calendar": "在你的日历App中添加赛程信息",
       "timezonePicker": {
@@ -193,7 +215,8 @@
       "alarmMinutes": "分钟",
       "button": "生成日历",
       "nonOptionsSelected": "请至少选择一种赛事类型",
-      "includeUnknown": "包含轮次尚未公布的比赛日"
+      "includeUnknown": "包含轮次尚未公布的比赛日",
+      "guideHint": "第一次订阅？查看 Apple / Google / Outlook 订阅指南与常见问题 →"
     },
     "download": {
       "title": "下载日历",
@@ -228,6 +251,80 @@
       "scheduleTitle": "赛事日程",
       "close": "关闭",
       "tbcLocation": "待定"
+    },
+    "footer": {
+      "super1000": "超级 1000 赛程",
+      "guide": "订阅指南与 FAQ"
+    },
+    "tournamentPage": {
+      "home": "首页",
+      "h1": "{year} {name}",
+      "statDates": "比赛日期",
+      "statCity": "举办城市",
+      "statLevel": "赛事级别",
+      "statDuration": "赛程天数",
+      "daysValue": "{days} 天",
+      "cityTbc": "待定",
+      "subscribeCta": "订阅到日历",
+      "viewSuper1000Cta": "查看 {year} 超级 1000",
+      "viewSeasonCta": "返回 {year} 赛程",
+      "dailyTitle": "每日赛程",
+      "colDay": "比赛日",
+      "colDate": "日期",
+      "colStage": "轮次",
+      "pastEditionsTitle": "历年{name}",
+      "currentEdition": "当前",
+      "sameMonthTitle": "{year} 年 {month} 月其他赛事",
+      "noSameMonth": "本月暂无其他赛事。"
+    },
+    "seriesPage": {
+      "breadcrumb": "超级 1000 赛程",
+      "h1": "{year} 超级 1000 赛程",
+      "subtitle": "{year} 赛季共 {count} 站世界羽联超级 1000 公开赛",
+      "colIndex": "站次",
+      "colTournament": "赛事",
+      "colDates": "日期",
+      "colCity": "城市",
+      "colDetails": "详情",
+      "viewDetail": "查看 →",
+      "subscribeCta": "订阅 {year} 超级 1000 到日历",
+      "guideCta": "订阅指南与 FAQ",
+      "flagshipTitle": "{year} 其他重点大赛",
+      "otherSeasonTitle": "查看其他赛季"
+    },
+    "guidePage": {
+      "breadcrumb": "订阅指南与 FAQ",
+      "h1": "日历订阅指南",
+      "subtitle": "将世界羽联羽毛球赛程同步到 Apple 日历、Google 日历或 Outlook，赛程变动会自动更新。",
+      "tabApple": "Apple 日历 (iPhone / Mac)",
+      "tabGoogle": "Google 日历",
+      "tabOutlook": "Outlook / 其他日历",
+      "appleSteps": {
+        "1": "前往日历生成器，勾选你想关注的赛事级别和轮次。",
+        "2": "点击「生成日历」后，在 iPhone、iPad 或 Mac 上直接点「订阅日历」，在弹出的系统窗口中确认即可。",
+        "3": "如果想手动添加，也可以复制订阅链接，在「日历」App 中选择「添加订阅日历」并粘贴。"
+      },
+      "googleSteps": {
+        "1": "前往日历生成器，勾选想关注的赛事后点击「生成日历」，复制生成的订阅链接。",
+        "2": "在电脑浏览器打开 calendar.google.com，点击左侧「其他日历」旁的「+」，选择「通过网址添加」。",
+        "3": "粘贴链接并确认添加，手机端 Google 日历随后会自动同步。"
+      },
+      "outlookSteps": {
+        "1": "前往日历生成器，勾选想关注的赛事后生成订阅链接。",
+        "2": "在 Outlook 日历视图中选择「添加日历」→「从网络订阅」，粘贴链接并命名日历。",
+        "3": "如果只需要一次性导入，也可以直接下载日历文件手动打开导入。"
+      },
+      "openGeneratorCta": "前往日历生成器",
+      "viewSuper1000Cta": "查看 {year} 超级 1000 赛程",
+      "faqTitle": "常见问题",
+      "faq1Q": "订阅日历和下载文件有什么区别？",
+      "faq1A": "订阅日历会随赛程变化自动同步，并且自动涵盖当前和下个赛季，跨年无需重新订阅；下载文件属于一次性导入，后续官方调整日期时不会自动更新。",
+      "faq2Q": "为什么部分未来赛事显示为全天、没有具体开赛时间？",
+      "faq2A": "世界羽联通常会在开赛前才公布每日具体轮次和开球时刻。在此之前，赛程会以全天日程展示，待官方公布后再自动更新。",
+      "faq3Q": "赛程更新后，手机日历里会出现重复事件吗？",
+      "faq3A": "不会。每场比赛都有固定标识，日期或轮次变动时会在原日程上直接更新。",
+      "faq4Q": "「重点赛事」筛选包含哪些比赛？",
+      "faq4A": "包含世界羽联超级 1000 公开赛、世锦赛与苏迪曼杯/汤尤杯等锦标赛、世界羽联年终总决赛以及奥运会羽毛球比赛。"
     }
   }
 }

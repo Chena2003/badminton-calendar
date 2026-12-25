@@ -36,9 +36,11 @@ describe('Footer', () => {
     expect(githubLink).toHaveAttribute('href', 'https://github.com/Chena2003');
   });
 
-  it('renders Years and Timezones links', () => {
+  it('renders Years, Timezones, Super 1000 and Guide links', () => {
     renderFooter();
     expect(screen.getByText('years.title')).toHaveAttribute('href', '/years');
     expect(screen.getByText('timezones.title')).toHaveAttribute('href', '/timezones');
+    expect(screen.getByText('footer.super1000')).toHaveAttribute('href', '/series/super-1000');
+    expect(screen.getByText('footer.guide')).toHaveAttribute('href', '/guide');
   });
 });
