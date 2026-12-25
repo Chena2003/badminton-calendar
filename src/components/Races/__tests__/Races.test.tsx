@@ -150,14 +150,14 @@ describe('Races view switcher & unified filter bar', () => {
   it('renders unified filter tags in the expected order including 300 and 100', () => {
     renderRaces();
     const expectedLabels = [
-      'categories.all',
-      'badges.major',
-      'eventTypes.championship',
-      'categories.1000',
-      'categories.750',
-      'categories.500',
-      'categories.300',
-      'categories.100',
+      'filters.all',
+      'filters.major',
+      'filters.championship',
+      'filters.1000',
+      'filters.750',
+      'filters.500',
+      'filters.300',
+      'filters.100',
     ];
     const buttons = expectedLabels.map((label) =>
       screen.getByRole('button', { name: label }),
@@ -179,13 +179,13 @@ describe('Races view switcher & unified filter bar', () => {
     expect(document.getElementById('events-table')).toBeInTheDocument();
     expect(screen.queryByTestId('year-calendar')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'categories.300' }));
+    await user.click(screen.getByRole('button', { name: 'filters.300' }));
     expect(screen.getByText('races.swiss-open')).toBeInTheDocument();
     expect(
       screen.queryByText('races.ruichang-china-masters'),
     ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'categories.100' }));
+    await user.click(screen.getByRole('button', { name: 'filters.100' }));
     expect(
       screen.getByText('races.ruichang-china-masters'),
     ).toBeInTheDocument();

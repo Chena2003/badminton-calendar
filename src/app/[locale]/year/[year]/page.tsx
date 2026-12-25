@@ -1,9 +1,17 @@
 import { notFound } from 'next/navigation';
-import { pageMetadata } from '../../../../utils/page-metadata';
-import { setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Metadata } from 'next';
+import i18nConfig from '../../../../i18nConfig.js';
+import { pageMetadata } from '../../../../utils/page-metadata';
+import { localizedPath } from '../../../../utils/page-alternates';
 import Schedule from 'components/Schedule/Schedule';
-import { calendarConfig } from '../../../../utils/calendar-data';
+import { calendarConfig, loadCalendarYear } from '../../../../utils/calendar-data';
+import {
+  buildSeasonGraphJsonLd,
+  extractRaceNames,
+  serializeJsonLd,
+  type SeasonDataset,
+} from '../../../../utils/structured-data';
 
 export interface Props {
   params: Promise<{ year: string; locale: string }>;
@@ -15,9 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams(): Promise<{ year: string; locale: string }[]> {
-  // We are not statically generating specific year pages at build time for now.
-  // They will be generated on demand.
-  return [];
+  return i18nConfig.locales.flatMap((locale) =>
+    calendarConfig.availableYears.map((year) => ({
+      locale,
+      year: String(year),
+    })),
+  );
 }
 
 export default async function Year({ params }: Props) {
@@ -29,5 +40,42 @@ export default async function Year({ params }: Props) {
     notFound();
   }
 
-  return <Schedule year={Number(year)} />;
+  const numericYear = Number(year);
+  const [t, messages, seasonData] = await Promise.all([
+    getTranslations('All'),
+    getMessages(),
+    loadCalendarYear(numericYear) as Promise<SeasonDataset>,
+  ]);
+
+  const origin = `https://${calendarConfig.url}`;
+  const jsonLd = buildSeasonGraphJsonLd({
+    locale,
+    year: numericYear,
+    seasonData,
+    siteName: t('badminton.title'),
+    pageTitle: t('share.season.title', { year }),
+    pageDescription: t('share.season.description', { year }),
+    pagePath: `/year/${year}`,
+    raceNames: extractRaceNames(messages),
+    breadcrumbs: [
+      { name: t('badminton.title'), url: `${origin}${localizedPath(locale)}` },
+      { name: t('years.title'), url: `${origin}${localizedPath(locale, '/years')}` },
+      {
+        name: t('share.season.title', { year }),
+        url: `${origin}${localizedPath(locale, `/year/${year}`)}`,
+      },
+    ],
+  });
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      <Schedule year={numericYear} />
+    </>
+  );
 }
+
+export const revalidate = 3600;

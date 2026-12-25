@@ -4,12 +4,17 @@ import TopBar from 'components/TopBar/TopBar';
 import Header, { type HeaderProps } from 'components/Header/Header';
 import Footer from 'components/Footer/Footer';
 
-type Props = PropsWithChildren<HeaderProps>;
+type Props = PropsWithChildren<
+  HeaderProps & {
+    selectedYear?: string | number;
+  }
+>;
 
 const Layout: FunctionComponent<Props> = ({
   showCTABar,
   children,
   year,
+  selectedYear,
 }: Props) => {
   const t = useTranslations('All');
 
@@ -19,7 +24,7 @@ const Layout: FunctionComponent<Props> = ({
         <div className="noscript">{t('javascript')}</div>
       </noscript>
 
-      <TopBar />
+      <TopBar year={selectedYear ?? year} />
 
       <Header showCTABar={showCTABar} year={year} />
 

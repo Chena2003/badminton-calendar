@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { calendarConfig } from '../../../utils/calendar-data';
+import { localizedPath } from '../../../utils/page-alternates';
 import Card from 'components/Card/Card';
 import { usePlausible } from 'next-plausible';
 import { useLocale, useTranslations } from 'next-intl';
@@ -69,7 +71,15 @@ export default function BadmintonForm() {
     <>
       {!form.submitted ? (
         <Card>
-          <h3 className="text-xl mb-4">{t('form.title')}</h3>
+          <h3 className="text-xl mb-2">{t('form.title')}</h3>
+          <p className="text-sm text-muted mb-4">
+            <Link
+              href={localizedPath(locale, '/guide')}
+              className="text-dark-green dark:text-light-green underline underline-offset-4"
+            >
+              {t('form.guideHint')}
+            </Link>
+          </p>
 
           <form onSubmit={handleSubmit}>
             <fieldset className="mb-6">

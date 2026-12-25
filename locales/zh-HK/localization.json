@@ -37,8 +37,6 @@
     "badminton": {
       "title": "羽毛球賽程日曆",
       "subtitle": "世界羽聯巡迴賽及國際羽毛球賽事",
-      "seasonLink": "{year} 年賽程",
-      "seasonSummary": "{year} 賽季共 {count} 站賽事，其中 {major} 站為重點賽事",
       "footnote": "所有時間均為當地時間,可能會有變動。",
       "seo": {
         "description": "查看 {year} 年世界羽聯羽毛球賽程，按賽事級別篩選比賽，查詢日期及舉辦地點。可訂閱至 Apple 日曆、Google 日曆或下載 ICS 檔案。",
@@ -66,6 +64,18 @@
       "timezone": {
         "title": "{timezone} 時區的羽毛球賽程",
         "description": "使用 {timezone} 時區查看羽毛球賽程。全日賽事保留舉辦地的比賽日期。"
+      },
+      "tournament": {
+        "title": "{year} {name}賽程與比賽時間",
+        "description": "查看 {year} {name}（{englishName}）的比賽日期（{dates}）、舉辦城市（{location}）及每日賽程安排，支援一鍵訂閱至 Apple / Google 日曆。"
+      },
+      "super1000": {
+        "title": "{year} 世界羽聯超級 1000 賽程一覽",
+        "description": "查看 {year} 賽季全部 {count} 站世界羽聯（BWF）超級 1000 羽毛球公開賽的比賽日期、舉辦城市及重點大賽安排，支援 ICS 日曆訂閱。"
+      },
+      "guide": {
+        "title": "羽毛球賽程日曆訂閱指南與常見問題",
+        "description": "詳細教你將世界羽聯 BWF 羽毛球賽程訂閱至 Apple 日曆、Google 日曆及 Outlook，並解答滾動訂閱、全日賽事及自動更新常見問題。"
       }
     },
     "races": {
@@ -144,6 +154,16 @@
       "series": "巡迴賽",
       "all": "全部"
     },
+    "filters": {
+      "all": "全部",
+      "major": "重點賽事",
+      "championship": "錦標賽",
+      "1000": "1000分",
+      "750": "750分",
+      "500": "500分",
+      "300": "300分",
+      "100": "100分"
+    },
     "options": {
       "calendar": "在你的日曆App中添加賽程信息",
       "timezonePicker": {
@@ -195,7 +215,8 @@
       "alarmMinutes": "分鐘",
       "button": "生成日曆",
       "nonOptionsSelected": "請至少選擇一種賽事類型",
-      "includeUnknown": "包含輪次尚未公布的比賽日"
+      "includeUnknown": "包含輪次尚未公布的比賽日",
+      "guideHint": "第一次訂閱？查看 Apple / Google / Outlook 訂閱指南與常見問題 →"
     },
     "download": {
       "title": "下載日曆",
@@ -230,6 +251,80 @@
       "scheduleTitle": "賽事日程",
       "close": "關閉",
       "tbcLocation": "待定"
+    },
+    "footer": {
+      "super1000": "超級 1000 賽程",
+      "guide": "訂閱指南與 FAQ"
+    },
+    "tournamentPage": {
+      "home": "首頁",
+      "h1": "{year} {name}",
+      "statDates": "比賽日期",
+      "statCity": "舉辦城市",
+      "statLevel": "賽事級別",
+      "statDuration": "賽程天數",
+      "daysValue": "{days} 天",
+      "cityTbc": "待定",
+      "subscribeCta": "訂閱至日曆",
+      "viewSuper1000Cta": "查看 {year} 超級 1000",
+      "viewSeasonCta": "返回 {year} 賽程",
+      "dailyTitle": "每日賽程",
+      "colDay": "比賽日",
+      "colDate": "日期",
+      "colStage": "輪次",
+      "pastEditionsTitle": "歷年{name}",
+      "currentEdition": "目前",
+      "sameMonthTitle": "{year} 年 {month} 月其他賽事",
+      "noSameMonth": "本月暫無其他賽事。"
+    },
+    "seriesPage": {
+      "breadcrumb": "超級 1000 賽程",
+      "h1": "{year} 超級 1000 賽程",
+      "subtitle": "{year} 賽季共 {count} 站世界羽聯超級 1000 公開賽",
+      "colIndex": "站次",
+      "colTournament": "賽事",
+      "colDates": "日期",
+      "colCity": "城市",
+      "colDetails": "詳情",
+      "viewDetail": "查看 →",
+      "subscribeCta": "訂閱 {year} 超級 1000 至日曆",
+      "guideCta": "訂閱指南與 FAQ",
+      "flagshipTitle": "{year} 其他重點大賽",
+      "otherSeasonTitle": "查看其他賽季"
+    },
+    "guidePage": {
+      "breadcrumb": "訂閱指南與 FAQ",
+      "h1": "日曆訂閱指南",
+      "subtitle": "將世界羽聯羽毛球賽程同步至 Apple 日曆、Google 日曆或 Outlook，賽程變動會自動更新。",
+      "tabApple": "Apple 日曆 (iPhone / Mac)",
+      "tabGoogle": "Google 日曆",
+      "tabOutlook": "Outlook / 其他日曆",
+      "appleSteps": {
+        "1": "前往日曆生成器，勾選你想關注的賽事級別及輪次。",
+        "2": "點擊「生成日曆」後，在 iPhone、iPad 或 Mac 上直接點「訂閱日曆」，於系統彈窗確認即可。",
+        "3": "如果想手動加入，亦可複製訂閱連結，於「日曆」App 選擇「加入訂閱日曆」並貼上。"
+      },
+      "googleSteps": {
+        "1": "前往日曆生成器，勾選想關注的賽事後點擊「生成日曆」，複製產生的訂閱連結。",
+        "2": "在電腦瀏覽器打開 calendar.google.com，點擊左側「其他日曆」旁的「+」，選擇「透過網址加入」。",
+        "3": "貼上連結並確認加入，手機端 Google 日曆隨後會自動同步。"
+      },
+      "outlookSteps": {
+        "1": "前往日曆生成器，勾選想關注的賽事後產生訂閱連結。",
+        "2": "在 Outlook 日曆視圖選擇「新增日曆」→「從網際網路訂閱」，貼上連結並命名日曆。",
+        "3": "如只需一次性匯入，亦可直接下載日曆檔案手動打開匯入。"
+      },
+      "openGeneratorCta": "前往日曆生成器",
+      "viewSuper1000Cta": "查看 {year} 超級 1000 賽程",
+      "faqTitle": "常見問題",
+      "faq1Q": "訂閱日曆和下載檔案有什麼分別？",
+      "faq1A": "訂閱日曆會隨賽程變化自動同步，並自動涵蓋目前與下個賽季，跨年無需重新訂閱；下載檔案屬一次性匯入，後續官方調整日期時不會自動更新。",
+      "faq2Q": "為何部分未來賽事顯示為全日、沒有具體開賽時間？",
+      "faq2A": "世界羽聯通常會在開賽前才公布每日具體輪次和開球時間。在此之前，賽程會以全日日程展示，待官方公布後再自動更新。",
+      "faq3Q": "賽程更新後，手機日曆會出現重複事件嗎？",
+      "faq3A": "不會。每場比賽均有固定識別，日期或輪次變動時會在原日程上直接更新。",
+      "faq4Q": "「重點賽事」篩選包含哪些比賽？",
+      "faq4A": "包含世界羽聯超級 1000 公開賽、世錦賽與蘇迪曼盃／湯尤盃等錦標賽、世界羽聯年終總決賽及奧運會羽毛球比賽。"
     }
   }
 }

@@ -11,9 +11,9 @@ const Footer = () => {
 
   return (
     <footer className="max-w-screen-lg mx-auto mt-2 md:mt-4 px-0 sm:px-2 pb-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-4 px-2 text-center md:text-left">
-        <div>
-          <p className="text-lg text-gray-400 px-2 md:px-0 mb-2 flex items-center justify-center md:justify-start gap-2 font-semibold">
+      <div className="pt-4 px-2 text-center md:text-left">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
+          <p className="text-lg text-gray-400 px-2 md:px-0 flex items-center justify-center md:justify-start gap-2 font-semibold">
             <span>Made by Chena</span>
             <a
               href="https://github.com/Chena2003"
@@ -26,18 +26,43 @@ const Footer = () => {
             </a>
           </p>
 
-          <p className="text-base text-gray-400 text-xsm px-2 md:px-0">
-            {t(`${process.env.NEXT_PUBLIC_SITE_KEY}.footnote`)}
-          </p>
-
-          <p className="text-base text-gray-400 text-xsm px-2 md:px-0">
-            <Link href={localizedPath(locale, '/years')}>{t('years.title')}</Link>
-            {' • '}
-            <Link href={localizedPath(locale, '/timezones')}>{t('timezones.title')}</Link>
-          </p>
+          <nav
+            aria-label="Footer"
+            className="text-sm md:text-base text-gray-400 px-2 md:px-0 flex flex-wrap items-center justify-center md:justify-end gap-x-2 gap-y-1"
+          >
+            <Link
+              href={localizedPath(locale, '/years')}
+              className="hover:text-gray-300 transition-colors"
+            >
+              {t('years.title')}
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link
+              href={localizedPath(locale, '/timezones')}
+              className="hover:text-gray-300 transition-colors"
+            >
+              {t('timezones.title')}
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link
+              href={localizedPath(locale, '/series/super-1000')}
+              className="hover:text-gray-300 transition-colors"
+            >
+              {t('footer.super1000')}
+            </Link>
+            <span aria-hidden="true">•</span>
+            <Link
+              href={localizedPath(locale, '/guide')}
+              className="hover:text-gray-300 transition-colors"
+            >
+              {t('footer.guide')}
+            </Link>
+          </nav>
         </div>
 
-        <div></div>
+        <p className="text-base text-gray-400 text-xsm px-2 md:px-0">
+          {t(`${process.env.NEXT_PUBLIC_SITE_KEY}.footnote`)}
+        </p>
       </div>
     </footer>
   );
