@@ -19,6 +19,7 @@ module.exports = () => {
     withPWA({
       // ESLint has its own CI check and exit status.
       eslint: { ignoreDuringBuilds: true },
+      staticPageGenerationTimeout: 180,
       env: {
         NEXT_PUBLIC_SITE_KEY: calendarConfig.siteKey,
         NEXT_PUBLIC_CURRENT_YEAR: String(calendarConfig.calendarOutputYear),

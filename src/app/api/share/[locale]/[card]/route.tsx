@@ -22,7 +22,7 @@ import {
 } from '../../../../../utils/structured-data';
 
 export const dynamic = 'force-static';
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 // 2x HiDPI OpenGraph resolution (exact 1.905:1 aspect ratio) for razor-sharp rendering.
 const CARD_WIDTH = 2400;
@@ -270,10 +270,9 @@ function resolveTitleFontSize(title: string, locale: string): number {
 }
 
 export function generateStaticParams() {
-  const cards = [
-    'subscribe.png',
-    ...calendarConfig.availableYears.map((year) => `${year}.png`),
-  ];
+  // Pre-render the active output season and subscribe card at build time;
+  // historical year cards render once on demand and cache permanently via force-static.
+  const cards = ['subscribe.png', `${calendarConfig.calendarOutputYear}.png`];
   return LOCALE_CODES.flatMap((locale) =>
     cards.map((card) => ({ locale, card })),
   );
@@ -284,9 +283,18 @@ export async function GET(
   { params }: { params: Promise<{ locale: string; card: string }> },
 ) {
   const { locale, card } = await params;
+  if (!isSupportedLocale(locale) || !card.endsWith('.png')) {
+    return new Response('Not Found', { status: 404 });
+  }
   const subscribe = card === 'subscribe.png';
   const year = card.slice(0, -4);
   const numericYear = Number(year);
+  if (
+    !subscribe &&
+    (!/^\d{4}$/.test(year) || !calendarConfig.availableYears.includes(numericYear))
+  ) {
+    return new Response('Not Found', { status: 404 });
+  }
   const section = subscribe ? 'share.subscribe' : 'share.season';
   const siteUrl = calendarConfig.url;
 
@@ -363,9 +371,7 @@ export async function GET(
   const wordBreakStyle =
     effectiveLocale === 'ko' ? ({ wordBreak: 'keep-all' } as const) : {};
 
-  const bgGradient = subscribe
-    ? 'linear-gradient(135deg, #061b1c 0%, #0b3331 52%, #072221 100%)'
-    : 'linear-gradient(135deg, #071c12 0%, #0e3522 52%, #092317 100%)';
+  const bgColor = subscribe ? '#082524' : '#092618';
 
   const tierPills = subscribe
     ? [
@@ -395,7 +401,7 @@ export async function GET(
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
-        backgroundImage: bgGradient,
+        backgroundColor: bgColor,
         color: '#ffffff',
         overflow: 'hidden',
         ...(activeFontFamily ? { fontFamily: activeFontFamily } : {}),
@@ -408,37 +414,22 @@ export async function GET(
           width: '100%',
           height: 12,
           display: 'flex',
-          backgroundImage: subscribe
-            ? 'linear-gradient(90deg, #00C65E 0%, #2dd4bf 55%, #fbbf24 100%)'
-            : 'linear-gradient(90deg, #00C65E 0%, #218a3d 55%, #fbbf24 100%)',
+          backgroundColor: subscribe ? '#10b981' : '#00C65E',
         }}
       />
 
-      {/* Ambient emerald & warm gold glows */}
+      {/* Crisp right-panel subtle court tint (flat rgba compresses ~5x faster than full-bleed gradients) */}
       <div
         style={{
           position: 'absolute',
-          top: -240,
-          right: -160,
-          width: 1240,
-          height: 1240,
-          borderRadius: 9999,
-          display: 'flex',
-          backgroundImage:
-            'radial-gradient(circle, rgba(0, 198, 94, 0.22) 0%, rgba(0, 166, 81, 0.06) 45%, rgba(0, 0, 0, 0) 72%)',
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: -320,
-          right: 240,
+          top: 12,
+          right: 0,
           width: 960,
-          height: 960,
-          borderRadius: 9999,
+          height: 1248,
           display: 'flex',
-          backgroundImage:
-            'radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, rgba(0, 0, 0, 0) 68%)',
+          backgroundColor: subscribe
+            ? 'rgba(16, 185, 129, 0.06)'
+            : 'rgba(0, 198, 94, 0.06)',
         }}
       />
 
@@ -495,8 +486,7 @@ export async function GET(
                 alignItems: 'center',
                 justifyContent: 'center',
                 backgroundColor: '#218a3d',
-                border: '3px solid rgba(255, 255, 255, 0.28)',
-                boxShadow: '0 20px 48px rgba(0, 0, 0, 0.36)',
+                border: '3px solid rgba(255, 255, 255, 0.3)',
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -600,7 +590,7 @@ export async function GET(
             </div>
           </div>
 
-          {/* Right Glassmorphic Visual Card */}
+          {/* Right Glassmorphic Visual Card (crisp border without expensive feGaussianBlur boxShadow) */}
           <div
             style={{
               width: 852,
@@ -608,9 +598,8 @@ export async function GET(
               flexDirection: 'column',
               borderRadius: 48,
               padding: '52px 56px',
-              backgroundColor: 'rgba(255, 255, 255, 0.07)',
-              border: '2px solid rgba(255, 255, 255, 0.16)',
-              boxShadow: '0 44px 96px rgba(0, 0, 0, 0.36)',
+              backgroundColor: 'rgba(10, 32, 22, 0.72)',
+              border: '2px solid rgba(255, 255, 255, 0.18)',
             }}
           >
             {subscribe ? (
