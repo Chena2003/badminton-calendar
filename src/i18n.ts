@@ -1,18 +1,13 @@
 import { getRequestConfig } from 'next-intl/server';
 import { IntlErrorCode } from 'next-intl';
 import { notFound } from 'next/navigation';
+import { isAppLocale } from './routing';
 
 export default getRequestConfig(async ({ requestLocale }) => {
-  let locale = await requestLocale;
-
-  const locales = [
-    'zh',
-    'zh-HK',
-    'en',
-  ];
+  const locale = await requestLocale;
 
   // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as any)) notFound();
+  if (!isAppLocale(locale)) notFound();
 
   return {
     locale,

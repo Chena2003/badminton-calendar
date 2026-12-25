@@ -1,22 +1,8 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextRequest } from 'next/server';
+import { routing } from './routing';
 
-const intlMiddleware = createMiddleware({
-  // A list of all locales that are supported
-  locales: [
-    "en",
-    "zh",
-    "zh-HK"
-  ],
-
-  // Used when no locale matches
-  defaultLocale: 'en',
-  localePrefix: 'as-needed',
-  // HTML and sitemap hreflang links use the configured public domain.
-  alternateLinks: false,
-  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
-  localeDetection: true
-});
+const intlMiddleware = createMiddleware(routing);
 
 export default function middleware(request: NextRequest) {
   // Get browser language from Accept-Language header

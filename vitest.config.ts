@@ -9,6 +9,11 @@ export default defineConfig({
     globals: true,
     css: false,
     setupFiles: ['./src/__tests__/setup.ts'],
+    server: {
+      deps: {
+        inline: ['next-intl'],
+      },
+    },
   },
   resolve: {
     alias: {

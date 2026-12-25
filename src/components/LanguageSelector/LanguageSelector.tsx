@@ -2,9 +2,10 @@
 
 import React, { FunctionComponent } from "react";
 import i18nConfig from "../../i18nConfig.js";
-import {useLocale, useTranslations} from 'next-intl';
-import { usePathname, useRouter } from 'next/navigation';
-import {usePlausible} from "next-plausible";
+import { useLocale, useTranslations } from 'next-intl';
+import { usePathname, useRouter } from '../../navigation';
+import { isAppLocale } from '../../routing';
+import { usePlausible } from "next-plausible";
 
 const LanguageSelector: FunctionComponent = () => {
 	const t = useTranslations('All');
@@ -15,12 +16,9 @@ const LanguageSelector: FunctionComponent = () => {
 
 	const onChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
 		const language = event.target.value;
-		const segments = pathname ? pathname.split('/').slice(1) : [];
-		if (i18nConfig.locales.includes(segments[0])) {
-			segments.shift();
-		}
-		const targetPath = [language, ...segments].filter(Boolean).join('/');
-		router.push(`/${targetPath}`);
+		if (!isAppLocale(language)) return;
+
+		router.push(pathname || '/', { locale: language });
 
 		plausible("Changed Language", {
 			props: {
