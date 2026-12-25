@@ -14,7 +14,7 @@ A badminton tournament calendar built with Next.js 15, featuring multi-language 
 
 - **Tournament Schedule** — Browse the 2025–2027 BWF seasons as a list or a full-year calendar
 - **Calendar Export** — Generate custom ICS calendar files, subscribe via WebCal, or add to Google Calendar
-- **Multi-language** — Supports Simplified Chinese, Traditional Chinese (HK), and English
+- **Multi-language** — Supports 13 languages (`en`, `zh`, `zh-HK`, `id`, `ja`, `ko`, `ms`, `th`, `hi`, `da`, `de`, `es`, `fr`) with localized tournament names, host cities, dates, ICS feeds, and HiDPI OG share cards
 - **Flexible Filtering** — Filter by event type (Open / Championships / Finals / Olympics / Asian Games), category (1000 / 750 / 500 / 300 / 100), and stage (Group / Semifinal / Final)
 - **Timezone Support** — Auto-detect user timezone with manual override; 12h / 24h format toggle
 - **Pre-match Reminders** — Set reminders 30 / 60 / 90 / 120 minutes before timed matches. Matches with only a published date export as all-day events
@@ -79,43 +79,51 @@ badminton-calendar/
 │       ├── 2025.json           # 2025 tournament data
 │       ├── 2026.json           # 2026 tournament data
 │       └── 2027.json           # Generated from the BWF calendar snapshot
-├── locales/                    # i18n translation files
+├── locales/                    # 13 i18n translation packs (UI, races, 49 canonical host cities)
+│   ├── en/                     # English (default canonical `/`)
 │   ├── zh/                     # Simplified Chinese
-│   ├── zh-HK/                  # Traditional Chinese (HK)
-│   └── en/                     # English
+│   ├── zh-HK/                  # Traditional Chinese
+│   └── {id,ja,ko,ms,th,hi,da,de,es,fr}/
 ├── src/
+│   ├── config/
+│   │   └── locales.json        # Single source of truth for all 13 locales
 │   ├── app/
 │   │   ├── [locale]/           # Locale-based routing
-│   │   │   ├── page.tsx        # Home (list and calendar views)
-│   │   │   ├── generate/       # Calendar generation page
-│   │   │   ├── timezone/       # Timezone picker
-│   │   │   ├── year/           # Year selector
+│   │   │   ├── page.tsx        # Home (list and 12-month calendar views)
+│   │   │   ├── generate/       # Calendar subscription generator
+│   │   │   ├── guide/          # Subscription guide & FAQ
+│   │   │   ├── series/super-1000/  # BWF Super 1000 hub
+│   │   │   ├── tournament/[slug]/  # Individual tournament detail pages
+│   │   │   ├── timezone/       # Timezone views
+│   │   │   ├── year/           # Season pages
 │   │   │   ├── globals.css     # Global styles & theme variables
 │   │   │   └── layout.tsx      # Locale layout
 │   │   ├── api/
-│   │   │   └── badminton-calendar/route.ts  # Calendar generation API
+│   │   │   ├── badminton-calendar/route.ts  # Dynamic ICS API
+│   │   │   └── share/[locale]/[card]/route.tsx  # Static 2400×1260 OG share cards
+│   │   ├── llms.txt/route.ts   # AI discovery summary
+│   │   ├── llms-full.txt/route.ts  # Full Markdown schedule export
 │   │   ├── layout.tsx          # Root layout
-│   │   ├── sitemap.ts          # SEO sitemap
-│   │   └── robots.ts           # SEO robots.txt
+│   │   ├── sitemap.ts          # Multilingual SEO sitemap with hreflang
+│   │   └── robots.ts           # SEO & AI crawler robots.txt
 │   ├── components/             # React components
-│   │   ├── Badges/             # Event status badges
+│   │   ├── Badges/             # Event status & level badges
 │   │   ├── Calendar/           # Full-year calendar view
+│   │   ├── Guide/              # Platform subscription guide tabs
 │   │   ├── Race/               # Tournament row components
 │   │   ├── OptionsBar/         # Settings bar (timezone, format, theme)
 │   │   ├── Layout/             # Page layout
 │   │   ├── Footer/             # Footer
 │   │   ├── Header/             # Header
 │   │   ├── ThemeToggle/        # Dark/light mode toggle
-│   │   └── UserContext.tsx      # User preferences context
+│   │   └── UserContext.tsx     # User preferences context
+│   ├── utils/                  # Locale registry, city i18n, Intl formatters, SEO & JSON-LD
 │   ├── models/                 # Data models
 │   │   ├── RaceModel.ts
 │   │   └── Sessions.ts
-│   ├── __tests__/              # Test setup & helpers
-│   │   ├── setup.ts
-│   │   ├── helpers/
-│   │   └── scroll-behavior.test.tsx
-│   ├── middleware.ts           # i18n routing middleware
-│   └── i18n.ts                 # i18n config
+│   ├── __tests__/              # Unit, API, and SEO/GEO tests
+│   ├── middleware.ts           # Accept-Language routing & crawler passthrough
+│   └── i18n.ts                 # next-intl request config
 ├── vitest.config.ts            # Vitest configuration
 ├── next.config.js              # Next.js configuration
 ├── tsconfig.json               # TypeScript configuration
@@ -147,11 +155,11 @@ GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&sg=1&ss=1&sf=1&a=60&lang=en
 | `su` | Include days with unpublished rounds | `1` (default) / `0` |
 | `year` | Fixed season. Omit for the rolling 2026–2027 feed | `2025` / `2026` / `2027` |
 | `a` | Reminder in minutes before a timed match | Integer from 0 to 10080. `0` disables reminders |
-| `lang` | Language | `en` / `zh` / `zh-HK` |
+| `lang` | Language (13 locales) | `en` / `zh` / `zh-HK` / `id` / `ja` / `ko` / `ms` / `th` / `hi` / `da` / `de` / `es` / `fr` |
 
 ## Adding Tournament Data
 
-For 2027, update the [BWF calendar snapshot](_db/badminton/sources/bwf-calendar-2027.json) and translations in `locales/{en,zh,zh-HK}/`, then regenerate and validate the season. See the [2027 season notes](docs/2027-upgrade.md) for sources and data conventions.
+For 2027, update the [BWF calendar snapshot](_db/badminton/sources/bwf-calendar-2027.json) and translations (`All.races` and `All.locations`) across all 13 packs in `locales/*/localization.json`, then regenerate and validate the season. See the [2027 season notes](docs/2027-upgrade.md) for sources and data conventions.
 
 ```bash
 npm run data:2027

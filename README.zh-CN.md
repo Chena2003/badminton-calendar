@@ -4,7 +4,7 @@
 [![Node.js 22.x](https://img.shields.io/badge/Node.js-22.x-43853d)](package.json)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-一个基于 Next.js 15 的羽毛球赛事日历生成器，支持多语言、自定义筛选、日历导出和 PWA 功能。
+一个基于 Next.js 15 的羽毛球赛事日历生成器，支持 13 种语言、城市本地化、自定义筛选、日历导出和 PWA 功能。
 
 [查看赛程](https://badminton-calendar.com/zh) · [English](README.md)
 
@@ -26,15 +26,16 @@
 
 | 入口 | 数据如何到达用户 |
 | --- | --- |
-| 首页、年份页、时区页 | Next.js 服务端读取赛季数据，共用赛程表。浏览器处理赛事展开、显示格式和用户偏好。 |
-| 日历订阅 `/api/badminton-calendar` | Vercel 按 URL 中的赛事、轮次、语言和提醒参数生成 ICS。 |
+| 首页、年份页、单站赛事页、Super 1000 专题页、指南页 | Next.js 服务端按 13 语种静态生成页面（单站页构建期预渲染当前输出赛季，历史赛季按需生成并永久缓存），浏览器处理筛选、日历视图切换与用户偏好。 |
+| 日历订阅 `/api/badminton-calendar` | Vercel 按 URL 中的赛事、轮次、13 语种和提醒参数实时生成 ICS（含本地化赛事名与举办城市）。 |
+| 社交分享卡 `/api/share/[locale]/[card]` 与 `/llms*.txt` | 构建期静态生成 `2400×1260` 高清多语种 OG 分享图与 AI 检索 Markdown 文档，由 CDN 直接分发。 |
 
 GitHub 管理代码和赛程数据。GitHub Actions 在 PR 中校验数据、运行测试和生产构建。Vercel 部署 Next.js 网站和动态 ICS API。
 
 ## 特性
 
 - 🗓️ **动态日历生成** - 根据用户偏好生成自定义 ICS 日历文件
-- 🌍 **多语言支持** - 支持简体中文、繁体中文（香港）、英语
+- 🌍 **多语言支持** - 支持 13 种语言（英/简中/繁中/印尼/日/韩/马来/泰/印地/丹麦/德/西/法），涵盖赛事名、49 个举办城市、日期格式、ICS 日历与 OG 分享图本地化
 - 🎯 **灵活筛选** - 按赛事类型（公开赛/锦标赛/总决赛/奥运会/亚运会）、级别（1000/750/500/300/100）、阶段（小组赛/半决赛/决赛）筛选比赛
 - ⏰ **时区支持** - 自动检测用户时区，支持手动切换 24 小时制/12 小时制
 - 🔔 **赛前提醒** - 有开赛时间的比赛可提前 30/60/90/120 分钟提醒。仅公布日期的比赛导出为全天事件
@@ -54,8 +55,8 @@ GitHub 管理代码和赛程数据。GitHub Actions 在 PR 中校验数据、运
 
 ### 前端技术
 
-- **国际化**: next-intl
-- **日期处理**: dayjs + utc + timezone 插件
+- **国际化**: next-intl（单一语言源 `src/config/locales.json`）
+- **日期处理**: 原生 `Intl.DateTimeFormat` + dayjs（utc / timezone 插件）
 - **状态管理**: React Context API (UserContext)
 - **字体**: League Spartan (Google Fonts)
 - **PWA**: @ducanh2912/next-pwa
@@ -65,7 +66,7 @@ GitHub 管理代码和赛程数据。GitHub Actions 在 PR 中校验数据、运
 - **路由**: Next.js App Router (Server Components)
 - **日历生成**: ics (iCalendar format)
 - **分析**: Plausible Analytics (next-plausible)
-- **SEO**: Next.js Metadata API、sitemap 和 robots.txt
+- **SEO / GEO**: Next.js Metadata API、多语种 `hreflang` sitemap、JSON-LD、`/llms.txt` 与 `2400×1260` 静态 OG 分享图
 
 ### 测试
 
@@ -126,11 +127,11 @@ GET /api/badminton-calendar?o=1&lc=1000&c=1&f=1&sg=1&ss=1&sf=1&a=60&lang=zh
 | `su` | 包含轮次待公布的比赛日 | `1`（默认）/ `0` |
 | `year` | 固定赛季，省略时使用滚动订阅 | `2025` / `2026` / `2027` |
 | `a` | 有开赛时间的比赛提前提醒分钟数 | 0–10080 的整数，`0` 关闭提醒 |
-| `lang` | 语言 | `zh` / `zh-HK` / `en` |
+| `lang` | 语言（13 种） | `en` / `zh` / `zh-HK` / `id` / `ja` / `ko` / `ms` / `th` / `hi` / `da` / `de` / `es` / `fr` |
 
 ## 添加赛事数据
 
-2027 年赛程从 [BWF 赛历快照](_db/badminton/sources/bwf-calendar-2027.json) 生成。更新快照和三种语言的翻译后，运行以下命令。数据格式和来源见 [2027 赛季说明](docs/2027-upgrade.md)。
+2027 年赛程从 [BWF 赛历快照](_db/badminton/sources/bwf-calendar-2027.json) 生成。更新快照并补齐全部 13 个语言包（`locales/*/localization.json` 中的 `All.races` 与 `All.locations`）后，运行以下命令。数据格式和来源见 [2027 赛季说明](docs/2027-upgrade.md)。
 
 ```bash
 npm run data:2027

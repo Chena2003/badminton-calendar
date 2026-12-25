@@ -93,3 +93,4 @@ nul
 /.edgeone/
 .vercel
 .env*.local
+tsconfig.tsbuildinfo

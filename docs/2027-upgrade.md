@@ -9,7 +9,7 @@
 - `_db/badminton/sources/bwf-calendar-2027.json`：官方赛历快照，包含赛事编号、原文名称、城市、ISO 日期和本地化名称。
 - `_db/badminton/2027.json`：兼容现有应用的赛程文件，每项赛事保留来源。
 - `npm run data:2027`：从已核实的快照重新生成 JSON，**不是在线爬取命令**。
-- `npm run validate:2027`：检查日期连续性、跨月结束日期、唯一标识、级别、重大赛事标记、三语键和配置一致性。
+- `npm run validate:2027`：检查日期连续性、跨月结束日期、唯一标识、级别、重大赛事标记、13 语种全量键与占位符、赛事及 49 个规范城市词典与配置一致性。
 
 ## 不推测比赛细节
 
@@ -36,7 +36,7 @@ Next.js 配置把该默认年份注入现有页面；部署环境遗留的 NEXT_
 - `/api/badminton-calendar?o=1&lc=all&f=1&c=1&sg=1&ss=1&sf=1`：原 URL 继续可用，返回两年。
 - 同一 URL 加 year=2027：仅导出 2027 年。
 - 加 su=0：排除轮次未公布的日期。
-- lang=zh、lang=zh-HK、lang=en：三种语言。
+- `lang` 支持全部 13 种语言：`en`、`zh`、`zh-HK`、`id`、`ja`、`ko`、`ms`、`th`、`hi`、`da`、`de`、`es`、`fr`。
 
 年度参数必须是四位数字且已列入 availableYears，非法参数返回 400。事件 UID 使用 `{year}-{slug}-{dayKey}`。
 
