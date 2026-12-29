@@ -41,7 +41,11 @@
       "seo": {
         "description": "{year}년 BWF 배드민턴 대회 일정을 등급별로 확인하고 Apple 캘린더 또는 Google 캘린더에 간편하게 구독하세요.",
         "keywords": "배드민턴,일정,캘린더,BWF,{year},월드투어,세계선수권",
-        "title": "배드민턴 일정 캘린더 | BWF 대회 날짜 및 캘린더 구독"
+        "title": "{year}년 BWF 배드민턴 캘린더 | 대회 일정 구독"
+      },
+      "seasonSeo": {
+        "title": "{year}년 BWF 배드민턴 대회 일정 및 개최 도시",
+        "description": "{year}년 배드민턴 대회 {count}개의 일정과 개최 도시를 확인하세요. 등급별로 필터링하고 대회 이름을 선택하면 일자별 일정을 볼 수 있습니다."
       }
     },
     "share": {

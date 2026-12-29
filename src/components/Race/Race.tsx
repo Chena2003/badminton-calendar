@@ -1,6 +1,8 @@
 'use client';
 
 import dayjs from 'dayjs';
+import Link from 'next/link';
+import { localizedPath } from '../../utils/page-alternates';
 import { sessionEnd } from '../../utils/calendar-date';
 import { formatShortDate, formatTime } from '../../utils/locale-format';
 import {
@@ -109,18 +111,30 @@ const Race = ({
           className="w-4 lg:w-8"
           headers={`${item.slug}-header toggle_header`}
         >
-          <div className="relative left-2 lg:left-4 w-0">
+          <button
+            type="button"
+            aria-label={`${raceTitle} · ${t('tournamentPage.dailyTitle')}`}
+            aria-expanded={!collapsed}
+            className="flex size-8 cursor-pointer items-center justify-center rounded focus-visible:outline-2"
+          >
             <Toggle collapsed={collapsed} />
-          </div>
+          </button>
         </td>
         <th
-          className="p-4 lg:pr-8 text-left font-normal"
+          className="py-4 pr-4 lg:pr-8 text-left font-normal"
           id={`${item.slug}-header`}
         >
           <div className="flex flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
             <div className={`${titleRowClasses(race)} min-w-0 flex-1`}>
               <div className={titleRowTextClasses(race)}>
-                {raceTitle}
+                <Link
+                  href={localizedPath(locale, `/tournament/${item.slug}`)}
+                  prefetch={false}
+                  onClick={(event) => event.stopPropagation()}
+                  className="no-underline underline-offset-4 hover:underline focus-visible:outline-2 [overflow-wrap:anywhere]"
+                >
+                  {raceTitle}
+                </Link>
                 {raceLocation && (
                   <span className="ml-2 font-normal text-muted text-sm">
                     - {raceLocation}

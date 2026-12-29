@@ -41,7 +41,11 @@
       "seo": {
         "description": "Entdecke den BWF-Badminton-Kalender {year}, filtere Turniere nach Kategorie und abonniere alle Termine für Apple Kalender oder Google Kalender.",
         "keywords": "badminton,kalender,turniere,spielplan,BWF,{year},german open,hylo open,badminton-wm",
-        "title": "BWF Badminton-Kalender | Turniertermine & Kalender-Abo"
+        "title": "BWF-Badmintonkalender {year} | Kalender abonnieren"
+      },
+      "seasonSeo": {
+        "title": "Badminton-Turniere {year} – BWF-Spielplan und Austragungsorte",
+        "description": "Hier findest du Termine und Austragungsorte für {count} Badmintonturniere im Jahr {year}. Filtere nach Kategorie und öffne ein Turnier für den Tagesplan."
       }
     },
     "share": {

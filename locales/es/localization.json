@@ -41,7 +41,11 @@
       "seo": {
         "description": "Consulta el calendario de bádminton BWF {year}, filtra torneos por categoría y suscríbete en Apple Calendar o Google Calendar.",
         "keywords": "bádminton,calendario,horarios,BWF,{year},world tour,campeonato mundial",
-        "title": "Calendario de Bádminton BWF | Fechas de torneos y suscripción"
+        "title": "Calendario BWF de bádminton {year} | Suscripción ICS"
+      },
+      "seasonSeo": {
+        "title": "Bádminton {year} – Calendario BWF, fechas y sedes",
+        "description": "Consulta las fechas y sedes de {count} torneos de bádminton de {year}. Filtra por categoría y selecciona un torneo para ver el programa diario."
       }
     },
     "share": {

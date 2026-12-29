@@ -41,7 +41,11 @@
       "seo": {
         "description": "Se BWF-badmintonkalenderen for {year}, filtrer turneringer efter niveau og abonner direkte i Apple Kalender eller Google Kalender.",
         "keywords": "badminton,kalender,program,BWF,{year},denmark open,all england,VM i badminton",
-        "title": "BWF Badmintonkalender | Turneringer, datoer & kalenderabonnement"
+        "title": "BWF-badmintonkalender {year} | Abonnér på kalenderen"
+      },
+      "seasonSeo": {
+        "title": "BWF-turneringer i badminton {year} – datoer og værtsbyer",
+        "description": "Se datoer og værtsbyer for {count} badmintonturneringer i {year}. Filtrér efter niveau, og vælg en turnering for at se dagsprogrammet."
       }
     },
     "share": {

@@ -41,7 +41,11 @@
       "seo": {
         "description": "Consultez le calendrier de badminton BWF {year}, filtrez les tournois par niveau et abonnez-vous sur Apple Calendrier ou Google Agenda.",
         "keywords": "badminton,calendrier,tournois,BWF,{year},open de france,championnats du monde",
-        "title": "Calendrier de Badminton BWF | Dates des tournois et abonnement"
+        "title": "Calendrier BWF de badminton {year} | Abonnement ICS"
+      },
+      "seasonSeo": {
+        "title": "Badminton {year} – Calendrier BWF, dates et villes hôtes",
+        "description": "Consultez les dates et les villes hôtes de {count} tournois de badminton en {year}. Filtrez par catégorie et sélectionnez un tournoi pour voir le programme jour par jour."
       }
     },
     "share": {

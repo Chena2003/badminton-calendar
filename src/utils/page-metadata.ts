@@ -6,7 +6,7 @@ import { pageAlternates } from './page-alternates';
 
 type CardCopy =
   | 'badminton.seo'
-  | 'share.season'
+  | 'badminton.seasonSeo'
   | 'share.subscribe'
   | 'share.years'
   | 'share.timezones'

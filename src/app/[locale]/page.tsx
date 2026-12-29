@@ -37,13 +37,14 @@ export default async function Page({ params }: Props) {
     loadCalendarYear(year) as Promise<SeasonDataset>,
   ]);
 
+  const description = t('badminton.seo.description', { year: String(year) });
   const jsonLd = buildSeasonGraphJsonLd({
     locale,
     year,
     seasonData,
     siteName: t('badminton.title'),
     pageTitle: t('badminton.seo.title', { year: String(year) }),
-    pageDescription: t('badminton.seo.description', { year: String(year) }),
+    pageDescription: description,
     pagePath: '',
     raceNames: extractRaceNames(messages),
     locations: extractLocations(messages),
@@ -56,7 +57,10 @@ export default async function Page({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <Schedule />
+      <Schedule
+        year={year}
+        scheduleIntro={{ heading: `${t('badminton.title')} ${year}`, description }}
+      />
     </>
   );
 }

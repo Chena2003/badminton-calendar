@@ -41,7 +41,11 @@
       "seo": {
         "description": "Lihat jadwal bulu tangkis BWF {year}, filter turnamen berdasarkan level, dan tambahkan jadwal ke Google Calendar atau Apple Calendar.",
         "keywords": "bulu tangkis,badminton,jadwal,kalender,BWF,{year},open,kejuaraan dunia",
-        "title": "Kalender Bulu Tangkis BWF | Jadwal Turnamen & Langganan Kalender"
+        "title": "Kalender Bulu Tangkis BWF {year} | Langganan ICS"
+      },
+      "seasonSeo": {
+        "title": "Jadwal BWF {year} – Kalender Turnamen Bulu Tangkis",
+        "description": "Lihat tanggal, kota tuan rumah, dan level untuk {count} turnamen bulu tangkis tahun {year}. Pilih nama turnamen untuk melihat jadwal harian."
       }
     },
     "share": {

@@ -52,7 +52,7 @@ vi.mock('next-plausible', () => ({
 vi.mock('next/link', () => {
   const React = require('react');
   return {
-    default: ({ children, href, ...props }: any) =>
+    default: ({ children, href, prefetch: _prefetch, ...props }: any) =>
       React.createElement('a', { href, ...props }, children),
   };
 });

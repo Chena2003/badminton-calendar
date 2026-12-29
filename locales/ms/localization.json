@@ -41,7 +41,11 @@
       "seo": {
         "description": "Semak jadual badminton BWF {year}, tapis kejohanan mengikut peringkat dan langgan ke Apple Calendar atau Google Calendar.",
         "keywords": "badminton,jadual,kalendar,BWF,{year},terbuka,kejohanan dunia",
-        "title": "Kalendar Badminton BWF | Jadual Kejohanan & Langganan Kalendar"
+        "title": "Kalendar Badminton BWF {year} | Langganan ICS"
+      },
+      "seasonSeo": {
+        "title": "Jadual Badminton BWF {year} – Tarikh dan Lokasi Kejohanan",
+        "description": "Semak tarikh, bandar tuan rumah dan peringkat bagi {count} kejohanan badminton pada tahun {year}. Pilih nama kejohanan untuk melihat jadual harian."
       }
     },
     "share": {

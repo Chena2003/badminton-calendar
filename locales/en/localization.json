@@ -41,7 +41,11 @@
       "seo": {
         "description": "Check the {year} badminton schedule, filter BWF tournaments by level and add events to Google Calendar or Apple Calendar with an ICS subscription.",
         "keywords": "badminton,schedule,calendar,BWF,{year},open,world championships",
-        "title": "BWF Badminton Calendar | Tournament Dates & ICS Subscriptions"
+        "title": "BWF Badminton Calendar {year} | ICS Subscriptions"
+      },
+      "seasonSeo": {
+        "title": "{year} BWF Badminton Calendar – Tournament Schedule & ICS",
+        "description": "Browse {count} badminton tournaments in {year} by date, city and level. Open a tournament for its daily schedule or add events to your calendar."
       }
     },
     "share": {

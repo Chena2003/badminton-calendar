@@ -7,9 +7,10 @@ import CTABar from "../CTABar/CTABar";
 export interface HeaderProps {
   year?: string | number;
   showCTABar?: boolean;
+  scheduleIntro?: { heading: string; description: string };
 }
 
-const Header = ({ year, showCTABar }: HeaderProps) => {
+const Header = ({ year, showCTABar, scheduleIntro }: HeaderProps) => {
 	const locale = useLocale();
 	const t = useTranslations('All');
 	const title = t(`${process.env.NEXT_PUBLIC_SITE_KEY}.title`);
@@ -24,21 +25,30 @@ const Header = ({ year, showCTABar }: HeaderProps) => {
 							<Logo />
 						</Link>
 
-						<div className="text-center md:text-left uppercase">
-							<h1 className="mb-1 tracking-wider">
-								<Link href={localizedPath(locale)} title={title} className="text-white hover:text-white font-bold text-2xl md:text-3xl leading-tight">
-									{title}&nbsp;
-									{year && (
-										<span>{year}</span>
-									)}
-								</Link>
-							</h1>
-							<h2 className="text-sm md:text-base font-normal tracking-wider">
-								<Link href={localizedPath(locale)} title={title} className="text-light-green hover:text-light-green">
-									{subtitle}
-								</Link>
-							</h2>
-						</div>
+						{scheduleIntro ? (
+							<div className="text-center md:text-left">
+								<h1 className="mb-1 text-white font-bold text-2xl md:text-3xl leading-tight tracking-wide">
+									{scheduleIntro.heading}
+								</h1>
+								<p className="max-w-3xl text-sm md:text-base text-white">
+									{scheduleIntro.description}
+								</p>
+							</div>
+						) : (
+							<div className="text-center md:text-left uppercase">
+								<h1 className="mb-1 tracking-wider">
+									<Link href={localizedPath(locale)} title={title} className="text-white hover:text-white font-bold text-2xl md:text-3xl leading-tight">
+										{title}&nbsp;
+										{year && <span>{year}</span>}
+									</Link>
+								</h1>
+								<h2 className="text-sm md:text-base font-normal tracking-wider">
+									<Link href={localizedPath(locale)} title={title} className="text-light-green hover:text-light-green">
+										{subtitle}
+									</Link>
+								</h2>
+							</div>
+						)}
 					</div>
 
 					<div className="hidden md:inline-block">

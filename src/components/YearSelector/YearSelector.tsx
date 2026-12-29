@@ -49,7 +49,7 @@ const YearSelector = ({ year: pageYear }: YearSelectorProps) => {
 				{t("years.title")}
 			</label>
 			<select
-				aria-label="Year"
+				id="year"
 				name="year"
 				onChange={onChange}
 				value={currentValue}

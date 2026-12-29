@@ -12,6 +12,7 @@ type Props = PropsWithChildren<
 
 const Layout: FunctionComponent<Props> = ({
   showCTABar,
+  scheduleIntro,
   children,
   year,
   selectedYear,
@@ -26,7 +27,7 @@ const Layout: FunctionComponent<Props> = ({
 
       <TopBar year={selectedYear ?? year} />
 
-      <Header showCTABar={showCTABar} year={year} />
+      <Header showCTABar={showCTABar} year={year} scheduleIntro={scheduleIntro} />
 
       <main className="max-w-screen-lg mx-auto font-sans px-2">{children}</main>
 

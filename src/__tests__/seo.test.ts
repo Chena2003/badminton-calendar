@@ -44,7 +44,13 @@ vi.mock('next-intl/server', async () => {
   const { createTranslator } = await vi.importActual<typeof import('next-intl')>('next-intl');
   const messages = (await import('../../locales/zh/localization.json')).default;
   return {
-    getTranslations: () => createTranslator({ locale: 'zh', messages, namespace: 'All' }),
+    getTranslations: (options?: { locale?: string } | string) => {
+      const locale = typeof options === 'object' && options.locale ? options.locale : 'zh';
+      const bundle = JSON.parse(fs.readFileSync(
+        path.resolve(process.cwd(), 'locales', locale, 'localization.json'), 'utf8',
+      ));
+      return createTranslator({ locale, messages: bundle, namespace: 'All' });
+    },
     getMessages: () => messages,
   };
 });
@@ -52,6 +58,26 @@ vi.mock('next-intl/server', async () => {
 describe('calendar search metadata', () => {
   const home = `https://${calendarConfig.url}/zh`;
   const locale = 'zh';
+
+  test.each(LOCALE_CODES)('keeps %s subscription and season metadata distinct', async (code) => {
+    const current = await homeMetadata({ params: Promise.resolve({ locale: code }) });
+    const origin = `https://${calendarConfig.url}${code === 'en' ? '' : '/' + code}`;
+    expect(current.title).toContain(String(getDefaultDisplayYear()));
+    expect(current.alternates?.canonical).toBe(`${origin}${code === 'en' ? '/' : ''}`);
+    for (const year of calendarConfig.availableYears) {
+      const season = await seasonMetadata({
+        params: Promise.resolve({ locale: code, year: String(year) }),
+      });
+      const { races } = await loadCalendarYear(year);
+      expect(season.title).not.toBe(current.title);
+      expect(season.title).toContain(String(year));
+      expect(season.description).toContain(String(races.length));
+      expect(season.description).toContain(String(year));
+      expect(season.openGraph?.title).toBe(season.title);
+      expect(season.twitter?.description).toBe(season.description);
+      expect(season.alternates?.canonical).toBe(`${origin}/year/${year}`);
+    }
+  });
 
   test('the homepage describes the displayed season and links to distinct season pages', async () => {
     const current = await homeMetadata({ params: Promise.resolve({ locale }) });

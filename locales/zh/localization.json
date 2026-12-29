@@ -41,7 +41,11 @@
       "seo": {
         "description": "查看 {year} 年世界羽联羽毛球赛程，按赛事级别筛选比赛，查询日期和举办地。支持订阅到 Apple 日历、Google 日历或下载 ICS 文件。",
         "keywords": "羽毛球,赛程,日历,世界羽联,BWF,{year},公开赛,世锦赛",
-        "title": "羽毛球赛程日历｜世界羽联 BWF 赛事与日历订阅"
+        "title": "羽毛球赛程日历 {year}｜世界羽联 BWF 赛事与日历订阅"
+      },
+      "seasonSeo": {
+        "title": "{year} 年羽毛球赛程｜世界羽联 BWF 赛事日期与举办城市",
+        "description": "查看 {year} 年收录的 {count} 项羽毛球赛事，按级别筛选比赛，查询举办城市和每日赛程。点击赛事名称可查看详情。"
       }
     },
     "share": {

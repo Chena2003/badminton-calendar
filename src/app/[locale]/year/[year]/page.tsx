@@ -18,9 +18,19 @@ export interface Props {
   params: Promise<{ year: string; locale: string }>;
 }
 
+async function getSeason(year: string) {
+  const numericYear = Number(year);
+  if (!/^\d{4}$/.test(year) || !calendarConfig.availableYears.includes(numericYear)) {
+    notFound();
+  }
+  const seasonData: SeasonDataset = await loadCalendarYear(numericYear);
+  return { numericYear, seasonData, values: { year, count: String(seasonData.races.length) } };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { year, locale } = await params;
-  return pageMetadata(locale, `/year/${year}`, 'share.season', { year });
+  const { values } = await getSeason(year);
+  return pageMetadata(locale, `/year/${year}`, 'badminton.seasonSeo', values);
 }
 
 export async function generateStaticParams(): Promise<{ year: string; locale: string }[]> {
@@ -37,25 +47,22 @@ export default async function Year({ params }: Props) {
 
   setRequestLocale(locale);
 
-  if (!/^\d{4}$/.test(year) || !calendarConfig.availableYears.includes(Number(year))) {
-    notFound();
-  }
-
-  const numericYear = Number(year);
-  const [t, messages, seasonData] = await Promise.all([
+  const [t, messages, { numericYear, seasonData, values }] = await Promise.all([
     getTranslations('All'),
     getMessages(),
-    loadCalendarYear(numericYear) as Promise<SeasonDataset>,
+    getSeason(year),
   ]);
 
   const origin = `https://${calendarConfig.url}`;
+  const description = t('badminton.seasonSeo.description', values);
+  const heading = t('share.season.title', { year });
   const jsonLd = buildSeasonGraphJsonLd({
     locale,
     year: numericYear,
     seasonData,
     siteName: t('badminton.title'),
-    pageTitle: t('share.season.title', { year }),
-    pageDescription: t('share.season.description', { year }),
+    pageTitle: t('badminton.seasonSeo.title', values),
+    pageDescription: description,
     pagePath: `/year/${year}`,
     raceNames: extractRaceNames(messages),
     locations: extractLocations(messages),
@@ -63,7 +70,7 @@ export default async function Year({ params }: Props) {
       { name: t('badminton.title'), url: `${origin}${localizedPath(locale)}` },
       { name: t('years.title'), url: `${origin}${localizedPath(locale, '/years')}` },
       {
-        name: t('share.season.title', { year }),
+        name: heading,
         url: `${origin}${localizedPath(locale, `/year/${year}`)}`,
       },
     ],
@@ -75,7 +82,7 @@ export default async function Year({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <Schedule year={numericYear} />
+      <Schedule year={numericYear} scheduleIntro={{ heading, description }} />
     </>
   );
 }

@@ -32,11 +32,31 @@ function renderRace(overrides: Record<string, any> = {}) {
 }
 
 describe('Race', () => {
-  it('renders race title', () => {
+  it('links to the tournament without toggling the row', async () => {
+    const user = userEvent.setup();
     renderRace();
-    // The mock useTranslations returns the key itself: 'races.futureOpen'
-    // Since 'races.futureOpen' != 'All.races.futureOpen', the component uses the translation
-    expect(screen.getByText('races.futureOpen')).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: 'races.futureOpen' });
+    expect(link).toHaveAttribute('href', '/tournament/future-open');
+    // Prevent jsdom navigation without intercepting click propagation.
+    link.addEventListener('click', (event) => event.preventDefault());
+    await user.click(link);
+    expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'false');
+    await user.click(screen.getByRole('button'));
+    await user.click(link);
+    expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('supports keyboard expansion and collapse independently of the link', async () => {
+    const user = userEvent.setup();
+    renderRace();
+    const toggle = screen.getByRole('button');
+    toggle.focus();
+    await user.keyboard('{Enter}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(document.querySelectorAll('tr.hidden')).toHaveLength(0);
+    await user.keyboard(' ');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(document.querySelectorAll('tr.hidden').length).toBeGreaterThan(0);
   });
 
   it('shows NextBadge when isNextRace is true', () => {

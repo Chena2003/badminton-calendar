@@ -147,6 +147,15 @@ function renderRaces() {
 }
 
 describe('Races view switcher & unified filter bar', () => {
+  // The spring fixtures have finished, but the December finals are still ahead.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-01T12:00:00Z'));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('renders unified filter tags in the expected order including 300 and 100', () => {
     renderRaces();
     const expectedLabels = [
