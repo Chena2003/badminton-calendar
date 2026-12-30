@@ -283,6 +283,7 @@
       "icsButton": "Descargar archivo"
     },
     "calendar": {
+      "sourceRetrieved": "Calendario de la BWF consultado el {date}",
       "title": "Bádminton",
       "event": "Próximo",
       "description": "Torneo",

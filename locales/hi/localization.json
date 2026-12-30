@@ -283,6 +283,7 @@
       "icsButton": "कैलेंडर फ़ाइल डाउनलोड करें"
     },
     "calendar": {
+      "sourceRetrieved": "BWF कैलेंडर से {date} को प्राप्त",
       "title": "बैडमिंटन",
       "event": "आगामी",
       "description": "टूर्नामेंट",

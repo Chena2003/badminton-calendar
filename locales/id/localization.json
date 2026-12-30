@@ -283,6 +283,7 @@
       "icsButton": "Unduh File Kalender"
     },
     "calendar": {
+      "sourceRetrieved": "Kalender BWF diakses pada {date}",
       "title": "Bulu Tangkis",
       "event": "Akan Datang",
       "description": "Turnamen",

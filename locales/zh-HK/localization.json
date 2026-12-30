@@ -283,6 +283,7 @@
       "icsButton": "下載ICS文件"
     },
     "calendar": {
+      "sourceRetrieved": "世界羽聯賽曆，擷取於 {date}",
       "title": "羽毛球",
       "event": "即將開始",
       "description": "賽事",

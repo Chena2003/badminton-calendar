@@ -283,6 +283,7 @@
       "icsButton": "Kalenderdatei herunterladen"
     },
     "calendar": {
+      "sourceRetrieved": "BWF-Kalender, abgerufen am {date}",
       "title": "Badminton",
       "event": "Bevorstehend",
       "description": "Turnier",

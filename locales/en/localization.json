@@ -283,6 +283,7 @@
       "icsButton": "Download ICS File"
     },
     "calendar": {
+      "sourceRetrieved": "BWF calendar retrieved on {date}",
       "title": "Badminton",
       "event": "Upcoming",
       "description": "Event",

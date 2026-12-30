@@ -283,6 +283,7 @@
       "icsButton": "ファイルをダウンロード"
     },
     "calendar": {
+      "sourceRetrieved": "BWF 公式カレンダー（{date} 取得）",
       "title": "バドミントン",
       "event": "開催予定",
       "description": "大会",

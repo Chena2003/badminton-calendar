@@ -283,6 +283,7 @@
       "icsButton": "Hent kalenderfil"
     },
     "calendar": {
+      "sourceRetrieved": "BWF-kalender hentet {date}",
       "title": "Badminton",
       "event": "Kommende",
       "description": "Turnering",

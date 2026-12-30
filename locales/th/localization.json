@@ -283,6 +283,7 @@
       "icsButton": "ดาวน์โหลดไฟล์ปฏิทิน"
     },
     "calendar": {
+      "sourceRetrieved": "ปฏิทิน BWF ดูเมื่อ {date}",
       "title": "แบดมินตัน",
       "event": "กำลังจะเริ่ม",
       "description": "รายการ",

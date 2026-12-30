@@ -1,58 +1,29 @@
 import type { MetadataRoute } from 'next';
-import { calendarConfig } from '../utils/calendar-data';
+import { calendarConfig, getDefaultDisplayYear } from '../utils/calendar-data';
 import { LOCALE_CODES } from '../utils/locale-registry';
 import { pageAlternates } from '../utils/page-alternates';
-import {
-  getLatestDataLastModified,
-  getSeasonLastModified,
-} from '../utils/structured-data';
-import { loadAllTournaments } from '../utils/tournament-pages';
+import { getSuper1000Overview, loadAllTournaments } from '../utils/tournament-pages';
+import { getPageUpdates } from '../utils/page-updates';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [latestModified, allTournaments] = await Promise.all([
-    getLatestDataLastModified(),
+  const [tournaments, series] = await Promise.all([
     loadAllTournaments(),
+    getSuper1000Overview(),
   ]);
-  const seasonLastModified = new Map<number, Date | undefined>(
-    await Promise.all(
-      calendarConfig.availableYears.map(
-        async (year): Promise<[number, Date | undefined]> => [
-          year,
-          await getSeasonLastModified(year),
-        ],
-      ),
-    ),
-  );
-
-  const staticPaths: Array<{ path: string; lastModified?: Date }> = [
-    { path: '', lastModified: latestModified },
-    { path: '/generate', lastModified: latestModified },
-    { path: '/guide', lastModified: latestModified },
-    { path: '/series/super-1000', lastModified: latestModified },
-    { path: '/years', lastModified: latestModified },
-    { path: '/timezones', lastModified: latestModified },
+  const dates = getPageUpdates(tournaments, series, getDefaultDisplayYear());
+  const paths = [
+    '', '/generate', '/guide', '/series/super-1000', '/years', '/timezones',
+    ...calendarConfig.availableYears.map((year) => `/year/${year}`),
+    ...tournaments.map(({ race }) => `/tournament/${race.slug}`),
   ];
 
-  const yearPaths: Array<{ path: string; lastModified?: Date }> =
-    calendarConfig.availableYears.map((year) => ({
-      path: `/year/${year}`,
-      lastModified: seasonLastModified.get(year) ?? latestModified,
-    }));
-
-  const tournamentPaths: Array<{ path: string; lastModified?: Date }> =
-    allTournaments.map(({ year, race }) => ({
-      path: `/tournament/${race.slug}`,
-      lastModified: seasonLastModified.get(year) ?? latestModified,
-    }));
-
-  const paths = [...staticPaths, ...yearPaths, ...tournamentPaths];
-
-  return paths.flatMap(({ path, lastModified }) =>
+  return paths.flatMap((path) =>
     LOCALE_CODES.map((locale) => {
       const { canonical, languages } = pageAlternates(locale, path);
+      const updated = dates.get(path);
       return {
         url: canonical,
-        ...(lastModified ? { lastModified } : {}),
+        ...(updated && { lastModified: new Date(updated) }),
         alternates: { languages },
       };
     }),

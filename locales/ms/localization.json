@@ -283,6 +283,7 @@
       "icsButton": "Muat Turun Fail Kalendar"
     },
     "calendar": {
+      "sourceRetrieved": "Kalendar BWF diakses pada {date}",
       "title": "Badminton",
       "event": "Akan Datang",
       "description": "Kejohanan",

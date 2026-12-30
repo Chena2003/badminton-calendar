@@ -283,6 +283,7 @@
       "icsButton": "캘린더 파일 다운로드"
     },
     "calendar": {
+      "sourceRetrieved": "BWF 대회 일정 ({date} 조회)",
       "title": "배드민턴",
       "event": "예정",
       "description": "대회",

@@ -4,6 +4,8 @@ import { describe, expect, test, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import robots from '../app/robots';
 import sitemap from '../app/sitemap';
+import { getPageUpdates } from '../utils/page-updates';
+import { getSuper1000Overview, loadAllTournaments } from '../utils/tournament-pages';
 import middleware from '../middleware';
 import { GET as getLlmsTxt } from '../app/llms.txt/route';
 import { GET as getLlmsFullTxt } from '../app/llms-full.txt/route';
@@ -36,6 +38,7 @@ import {
 } from '../utils/locale-format';
 import {
   buildSeasonGraphJsonLd,
+  buildTournamentDetailGraphJsonLd,
   serializeJsonLd,
   type SeasonDataset,
 } from '../utils/structured-data';
@@ -293,7 +296,7 @@ describe('13-locale registry, location normalization, and Intl formatting', () =
 });
 
 describe('GEO structured data and AI discovery endpoints', () => {
-  test('season JSON-LD includes Website, Dataset, and SportsEvent ItemList with provenance', async () => {
+  test('season JSON-LD links every tournament and preserves dataset provenance', async () => {
     const season2027 = (await loadCalendarYear(2027)) as SeasonDataset;
     const graphDoc = buildSeasonGraphJsonLd({
       locale: 'zh',
@@ -324,16 +327,71 @@ describe('GEO structured data and AI discovery endpoints', () => {
 
     const itemList = parsed['@graph'].find((node) => node['@type'] === 'ItemList') as {
       numberOfItems: number;
-      itemListElement: Array<{ item: Record<string, unknown> }>;
+      itemListElement: Array<{ name: string; url: string; position: number }>;
     };
     expect(itemList.numberOfItems).toBe(season2027.races.length);
-    const allEngland = itemList.itemListElement.find((entry) =>
-      String(entry.item.url).includes('all-england-open-2027'),
+    expect(serialized).not.toContain('SportsEvent');
+    expect(itemList.itemListElement.map(({ url }) => url)).toEqual(
+      season2027.races.map(({ slug }) => `https://${calendarConfig.url}/zh/tournament/${slug}`),
     );
-    expect(allEngland?.item['@type']).toBe('SportsEvent');
-    expect(allEngland?.item.startDate).toBe('2027-03-04');
-    expect(allEngland?.item.endDate).toBe('2027-03-14');
-    expect(allEngland?.item.alternateName).toBe('All England Open 2027');
+  });
+
+  test('details only mark up events with a date and a known location', async () => {
+    const entries = await loadAllTournaments();
+    for (const { race, year } of entries) {
+      const result = buildTournamentDetailGraphJsonLd({
+        locale: 'zh', year, race, primaryName: race.name,
+        description: race.name, breadcrumbs: [],
+      });
+      const graph = result['@graph'] as Record<string, unknown>[];
+      const page = graph.find((node) => node['@type'] === 'WebPage');
+      expect(page?.url).toBe(`https://${calendarConfig.url}/zh/tournament/${race.slug}`);
+      const events = graph.filter((node) => node['@type'] === 'SportsEvent');
+      if (race.locationTbc) {
+        expect(events).toHaveLength(0);
+        expect(page).not.toHaveProperty('mainEntity');
+        continue;
+      }
+      expect(events).toHaveLength(1);
+      expect(events[0].startDate).toBeTruthy();
+      expect(events[0].location).toMatchObject({ '@type': 'Place', name: race.location });
+      expect(page?.mainEntity).toEqual({ '@id': events[0]['@id'] });
+      if (race.slug === 'all-england-open-2027') {
+        expect(events[0]).toMatchObject({
+          startDate: '2027-03-04', endDate: '2027-03-14',
+          alternateName: 'All England Open 2027',
+          location: { address: { addressLocality: '伯明翰' } },
+        });
+      }
+    }
+  });
+
+  test('sitemap omits unknown dates and isolates single-tournament corrections', async () => {
+    const pages = await sitemap();
+    const date = (path: string) => pages.find((p) => p.url === `https://${calendarConfig.url}${path}`)?.lastModified;
+    expect(date('/zh/guide')).toBeUndefined();
+    expect(date('/tournament/malaysia-open-2025')).toBeUndefined();
+    expect(date('/zh/year/2027')).not.toEqual(new Date('2026-12-05'));
+    const path = '/tournament/all-england-open-2027';
+    const tournaments = await loadAllTournaments();
+    const series = await getSuper1000Overview(2027);
+    const changed = '2027-02-01';
+    const dates = getPageUpdates(tournaments, series, 2027, { [path]: changed });
+    expect(Array.from(dates).filter(([, day]) => day === changed).map(([url]) => url).sort())
+      .toEqual(['', '/series/super-1000', path, '/year/2027']);
+    expect(getPageUpdates(tournaments, series, 2026, { [path]: changed }).get('')).not.toBe(changed);
+  });
+
+  test('Bingbot reaches all eight submitted URLs without locale redirects', () => {
+    const paths = ['/', '/zh', '/year/2027', '/zh/year/2027', '/id/year/2027',
+      '/ja/year/2027', '/zh-HK/year/2027', '/ms/year/2027'];
+    for (const path of paths) {
+      const res = middleware(new NextRequest(`https://${calendarConfig.url}${path}`, {
+        headers: { 'user-agent': 'bingbot/2.0', 'accept-language': 'de-DE' },
+      }));
+      expect(res.status).toBe(200);
+      expect(res.headers.get('location')).toBeNull();
+    }
   });
 
   test('/llms.txt and /llms-full.txt serve valid UTF-8 Markdown listing all 13 locales and 2027 schedule data', async () => {

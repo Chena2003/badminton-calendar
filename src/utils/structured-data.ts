@@ -1,4 +1,4 @@
-import { calendarConfig, loadCalendarYear } from './calendar-data';
+import { calendarConfig } from './calendar-data';
 import {
   extractLocations,
   extractRaceNamesMap,
@@ -194,61 +194,27 @@ export function buildSeasonGraphJsonLd(params: {
   } = params;
 
   const pageUrl = `${SITE_ORIGIN}${localizedPath(locale, pagePath)}`;
-  const seasonUrl = `${SITE_ORIGIN}${localizedPath(locale, `/year/${year}`)}`;
   const icsUrl = `${SITE_ORIGIN}/api/badminton-calendar?year=${year}&o=1&lc=all&c=1&f=1&y=1&g=1&sg=1&ss=1&sf=1&su=1&lang=${encodeURIComponent(locale)}`;
 
-  const sportsEvents: JsonLdNode[] = seasonData.races.map((race, index) => {
-    const primaryName = getLocalizedTournamentName(
-      race,
-      locale,
-      raceNames?.[race.localeKey],
-    );
-    const alternateName = getAlternateTournamentName(race, primaryName, locale);
-    const locationName = getLocalizedLocation(race, locale, locations);
+  // Event rich results require a dedicated URL. Link every tournament here,
+  // including those that do not have an announced location yet.
+  const tournaments = seasonData.races.map((race, index) => {
+    const name = getLocalizedTournamentName(race, locale, raceNames?.[race.localeKey]);
+    const city = getLocalizedLocation(race, locale, locations);
     const { startDate, endDate } = getTournamentDateRange(race);
-
-    const eventNode: JsonLdNode = {
-      '@type': 'SportsEvent',
-      name: `${primaryName} ${year}`,
-      sport: 'Badminton',
-      url: `${SITE_ORIGIN}${localizedPath(locale, `/tournament/${race.slug}`)}`,
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      eventStatus: race.canceled
-        ? 'https://schema.org/EventCancelled'
-        : 'https://schema.org/EventScheduled',
-      organizer: BWF_ORGANIZER,
-      description: `${getEventLevelLabel(race)}${race.isMajor ? ' (Major Event)' : ''}${locationName ? ` in ${locationName}` : ''}`,
-    };
-
-    if (alternateName) {
-      eventNode.alternateName = `${alternateName} ${year}`;
-    }
-    if (startDate) {
-      eventNode.startDate = startDate;
-    }
-    if (endDate) {
-      eventNode.endDate = endDate;
-    }
-    if (locationName) {
-      eventNode.location = {
-        '@type': 'Place',
-        name: locationName,
-      };
-    }
-    if (race.source?.url) {
-      eventNode.sameAs = race.source.url;
-    }
-
+    const dates = startDate === endDate ? startDate : [startDate, endDate].filter(Boolean).join(' – ');
     return {
       '@type': 'ListItem',
       position: index + 1,
-      item: eventNode,
+      name: `${name} ${year}`,
+      url: `${SITE_ORIGIN}${localizedPath(locale, `/tournament/${race.slug}`)}`,
+      description: [dates, city].filter(Boolean).join(' · '),
     };
   });
 
   const datasetNode: JsonLdNode = {
     '@type': 'Dataset',
-    '@id': `${seasonUrl}#dataset`,
+    '@id': `${pageUrl}#dataset`,
     name: pageTitle,
     description: pageDescription,
     url: pageUrl,
@@ -280,9 +246,9 @@ export function buildSeasonGraphJsonLd(params: {
     '@type': 'ItemList',
     '@id': `${pageUrl}#tournaments`,
     name: pageTitle,
-    numberOfItems: sportsEvents.length,
+    numberOfItems: tournaments.length,
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
-    itemListElement: sportsEvents,
+    itemListElement: tournaments,
   };
 
   const graph: JsonLdNode[] = [];
@@ -426,41 +392,48 @@ export function buildTournamentDetailGraphJsonLd(params: {
   const locationName = getLocalizedLocation(race, locale, locations);
   const { startDate, endDate } = getTournamentDateRange(race);
 
-  const eventNode: JsonLdNode = {
-    '@type': 'SportsEvent',
-    '@id': `${pageUrl}#event`,
+  const page: JsonLdNode = {
+    '@type': 'WebPage',
+    '@id': pageUrl,
     name: `${primaryName} ${year}`,
     description,
-    sport: 'Badminton',
     url: pageUrl,
     inLanguage: locale,
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    eventStatus: race.canceled
-      ? 'https://schema.org/EventCancelled'
-      : 'https://schema.org/EventScheduled',
-    organizer: BWF_ORGANIZER,
+    ...(race.source?.url && { isBasedOn: race.source.url }),
   };
 
-  if (alternateName) {
-    eventNode.alternateName = `${alternateName} ${year}`;
+  const graph: JsonLdNode[] = [buildBreadcrumbNode(breadcrumbs), page];
+  // Keep the WebPage even when the event's date or host is still unknown.
+  if (locationName?.trim() && startDate) {
+    const eventId = `${pageUrl}#event`;
+    page.mainEntity = { '@id': eventId };
+    graph.push({
+      '@type': 'SportsEvent',
+      '@id': eventId,
+      name: page.name,
+      ...(alternateName && { alternateName: `${alternateName} ${year}` }),
+      description,
+      sport: 'Badminton',
+      url: pageUrl,
+      startDate,
+      endDate,
+      location: {
+        '@type': 'Place',
+        name: locationName,
+        address: {
+          '@type': 'PostalAddress',
+          ...(race.englishLocation === 'Odisha'
+            ? { addressRegion: locationName }
+            : { addressLocality: locationName }),
+        },
+      },
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: race.canceled
+        ? 'https://schema.org/EventCancelled'
+        : 'https://schema.org/EventScheduled',
+      organizer: BWF_ORGANIZER,
+    });
   }
-  if (startDate) {
-    eventNode.startDate = startDate;
-  }
-  if (endDate) {
-    eventNode.endDate = endDate;
-  }
-  if (locationName) {
-    eventNode.location = {
-      '@type': 'Place',
-      name: locationName,
-    };
-  }
-  if (race.source?.url) {
-    eventNode.sameAs = race.source.url;
-  }
-
-  const graph: JsonLdNode[] = [buildBreadcrumbNode(breadcrumbs), eventNode];
   if (faqs && faqs.length > 0) {
     graph.push(buildFaqNode(faqs));
   }
@@ -502,21 +475,4 @@ export function buildGuideGraphJsonLd(params: {
       buildFaqNode(faqs),
     ],
   };
-}
-
-export async function getSeasonLastModified(year: number): Promise<Date | undefined> {
-  const data = (await loadCalendarYear(year)) as SeasonDataset;
-  const retrievedOn = data.source?.retrievedOn;
-  if (!retrievedOn) return undefined;
-  const parsed = new Date(`${retrievedOn}T00:00:00Z`);
-  return Number.isNaN(parsed.getTime()) ? undefined : parsed;
-}
-
-export async function getLatestDataLastModified(): Promise<Date | undefined> {
-  const dates = await Promise.all(
-    calendarConfig.availableYears.map((year) => getSeasonLastModified(year)),
-  );
-  const valid = dates.filter((date): date is Date => Boolean(date));
-  if (valid.length === 0) return undefined;
-  return valid.sort((a, b) => b.getTime() - a.getTime())[0];
 }
