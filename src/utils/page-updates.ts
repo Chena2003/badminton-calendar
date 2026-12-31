@@ -6,6 +6,8 @@ import type { TournamentRecord } from './structured-data';
 // Reading a source or rebuilding the app does not change the page date.
 const pageEdits: Record<string, string> = {
   '': '2026-12-30',
+  '/tournament/european-mixed-team-championships-2027': '2026-12-31',
+  '/tournament/asian-mixed-team-championships-2027': '2026-12-31',
   '/year/2025': '2026-12-30',
   '/year/2026': '2026-12-30',
   '/year/2027': '2026-12-30',
