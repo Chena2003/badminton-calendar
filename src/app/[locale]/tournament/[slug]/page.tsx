@@ -8,6 +8,7 @@ import EventLevelBadge from 'components/Badges/EventLevelBadge';
 import MajorEventBadge from 'components/Badges/MajorEventBadge';
 import CanceledBadge from 'components/Badges/CanceledBadge';
 import TBCBadge from 'components/Badges/TBCBadge';
+import { getTournamentTimetable } from '../../../../utils/tournament-timetables';
 import { calendarConfig } from '../../../../utils/calendar-data';
 import {
   formatMonthTitle,
@@ -145,6 +146,7 @@ export default async function TournamentDetailPage({ params }: Props) {
     locations,
   });
 
+  const timetable = getTournamentTimetable(race);
   const sessions = Object.entries(race.sessions ?? {});
   const monthNumber = startDate ? Number(startDate.slice(5, 7)) : undefined;
   const showPastEditions = pastEditions.length > 1;
@@ -247,7 +249,9 @@ export default async function TournamentDetailPage({ params }: Props) {
           </div>
           <CalendarSource
             source={race.source}
-            datesOnly={!!race.dateOnly && race.stageStatus === 'unpublished'}
+            datesOnly={
+              !timetable && !!race.dateOnly && race.stageStatus === 'unpublished'
+            }
           />
         </article>
 
@@ -256,27 +260,53 @@ export default async function TournamentDetailPage({ params }: Props) {
             <h3 className="text-lg font-bold normal-case mb-3">
               {t('tournamentPage.dailyTitle')}
             </h3>
+            {timetable && (
+              <div className="mb-3 text-sm text-muted">
+                <p className="font-semibold text-primary">
+                  {t('tournamentPage.localStarts', {
+                    city: displayLocation,
+                    offset: timetable.offset,
+                  })}
+                  {timetable.tentative && (
+                    <span className="ml-2 rounded bg-input px-2 py-1 text-xs">
+                      {t('tournamentPage.tentative')}
+                    </span>
+                  )}
+                </p>
+                <p className="mt-1">{t('tournamentPage.allDaySubscription')}</p>
+                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                  {timetable.sources.map(({ label, url }) => (
+                    <a key={url} href={url} className="underline underline-offset-4">
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-themed text-left text-xs text-muted uppercase">
-                    <th className="py-2.5 pr-4">{t('tournamentPage.colDay')}</th>
+                    {!timetable && (
+                      <th className="py-2.5 pr-4">{t('tournamentPage.colDay')}</th>
+                    )}
                     <th className="py-2.5 pr-4">{t('tournamentPage.colDate')}</th>
                     <th className="py-2.5">{t('tournamentPage.colStage')}</th>
+                    {timetable && <th className="py-2.5 pl-3">{t('time')}</th>}
                   </tr>
                 </thead>
                 <tbody>
                   {sessions.map(([dayKey, dateStr]) => {
-                    const dayLabel =
-                      t(`schedule.${dayKey}`) !== `All.schedule.${dayKey}`
-                        ? t(`schedule.${dayKey}`)
-                        : dayKey;
-                    const stageKey = race.sessionTypes?.[dayKey] || 'unknown';
+                    const day = timetable?.days[dateStr];
+                    const stageKey = day?.round ?? race.sessionTypes?.[dayKey] ?? 'unknown';
                     const stageLabel =
-                      t(`sessionTypes.${stageKey}`) !==
-                      `All.sessionTypes.${stageKey}`
-                        ? t(`sessionTypes.${stageKey}`)
-                        : stageKey;
+                      day?.round === 'group'
+                        ? t('tournamentPage.groupStage')
+                        : day?.round === 'quarterfinal'
+                          ? t('tournamentPage.quarterfinal')
+                          : t.has(`sessionTypes.${stageKey}`)
+                            ? t(`sessionTypes.${stageKey}`)
+                            : stageKey;
                     const weekday = formatWeekdayShort(dateStr, locale);
 
                     return (
@@ -284,9 +314,11 @@ export default async function TournamentDetailPage({ params }: Props) {
                         key={dayKey}
                         className="border-b border-themed/60 last:border-b-0"
                       >
-                        <td className="py-2.5 pr-4 font-semibold whitespace-nowrap">
-                          {dayLabel}
-                        </td>
+                        {!timetable && (
+                          <td className="py-2.5 pr-4 font-semibold whitespace-nowrap">
+                            {t.has(`schedule.${dayKey}`) ? t(`schedule.${dayKey}`) : dayKey}
+                          </td>
+                        )}
                         <td className="py-2.5 pr-4 whitespace-nowrap">
                           {dateStr}
                           {weekday ? (
@@ -296,6 +328,22 @@ export default async function TournamentDetailPage({ params }: Props) {
                           ) : null}
                         </td>
                         <td className="py-2.5 text-muted">{stageLabel}</td>
+                        {day && (
+                          <td className="py-2.5 pl-3">
+                            <div className="flex flex-wrap gap-x-3 gap-y-1 tabular-nums">
+                              {day.daytimeTbc && (
+                                <span className="text-muted">
+                                  {t('tournamentPage.daytimeTbc')}
+                                </span>
+                              )}
+                              {day.starts.map((start) => (
+                                <time key={start} dateTime={start} className="font-semibold">
+                                  {start}
+                                </time>
+                              ))}
+                            </div>
+                          </td>
+                        )}
                       </tr>
                     );
                   })}
