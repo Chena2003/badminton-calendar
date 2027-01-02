@@ -35,7 +35,6 @@ export default async function SubscriptionGuidePage({ params }: Props) {
 
   const faqs = [
     { question: t('guidePage.faq1Q'), answer: t('guidePage.faq1A') },
-    { question: t('guidePage.faq2Q'), answer: t('guidePage.faq2A') },
     { question: t('guidePage.faq3Q'), answer: t('guidePage.faq3A') },
     { question: t('guidePage.faq4Q'), answer: t('guidePage.faq4A') },
   ];

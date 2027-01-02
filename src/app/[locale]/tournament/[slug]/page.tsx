@@ -253,29 +253,6 @@ export default async function TournamentDetailPage({ params }: Props) {
             <h3 className="text-lg font-bold normal-case mb-3">
               {t('tournamentPage.dailyTitle')}
             </h3>
-            {timetable && (
-              <div className="mb-3 text-sm text-muted">
-                <p className="font-semibold text-primary">
-                  {t('tournamentPage.localStarts', {
-                    city: displayLocation,
-                    offset: timetable.offset,
-                  })}
-                  {timetable.tentative && (
-                    <span className="ml-2 rounded bg-input px-2 py-1 text-xs">
-                      {t('tournamentPage.tentative')}
-                    </span>
-                  )}
-                </p>
-                <p className="mt-1">{t('tournamentPage.allDaySubscription')}</p>
-                <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                  {timetable.sources.map(({ label, url }) => (
-                    <a key={url} href={url} className="underline underline-offset-4">
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
             <div className="overflow-x-auto">
               <table className="w-full text-sm border-collapse">
                 <thead>

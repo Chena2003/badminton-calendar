@@ -12,7 +12,7 @@ const Footer = () => {
   return (
     <footer className="max-w-screen-lg mx-auto mt-2 md:mt-4 px-0 sm:px-2 pb-8">
       <div className="pt-4 px-2 text-center md:text-left">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
           <p className="text-lg text-gray-400 px-2 md:px-0 flex items-center justify-center md:justify-start gap-2 font-semibold">
             <span>Made by Chena</span>
             <a
@@ -59,10 +59,6 @@ const Footer = () => {
             </Link>
           </nav>
         </div>
-
-        <p className="text-base text-gray-400 text-xsm px-2 md:px-0">
-          {t(`${process.env.NEXT_PUBLIC_SITE_KEY}.footnote`)}
-        </p>
       </div>
     </footer>
   );

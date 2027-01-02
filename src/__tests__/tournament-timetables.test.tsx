@@ -57,16 +57,9 @@ test('Tallinn leaves the disputed daytime session open on all three group days',
     expect(row).toHaveTextContent('Daytime TBC');
     expect(row).toHaveTextContent('Group stage');
   }
-  expect(view.getByText(/UTC\+2/)).toBeVisible();
-  expect(view.getByText('EMTC 2027 (Eesti)')).toHaveAttribute(
-    'href',
-    'https://emtc2027.ee/',
-  );
-  expect(view.getByText('EMTC 2027 (English)')).toHaveAttribute(
-    'href',
-    'https://emtc2027.ee/?lang=en',
-  );
-  expect(view.queryByText(messages.All.calendar.dateOnlyNotice)).toBeNull();
+  expect(rows[3]).toHaveTextContent('Semifinals');
+  expect(rows[4]).toHaveTextContent('Finals');
+  expect(view.queryByText(/EMTC 2027/)).toBeNull();
 });
 
 test('Qingdao shows all provisional sessions from the prospectus, not the draw or meetings', async () => {
@@ -83,16 +76,16 @@ test('Qingdao shows all provisional sessions from the prospectus, not the draw o
   expect(rows[3]).toHaveTextContent('Quarterfinals');
   expect(rows[4]).toHaveTextContent('Semifinals');
   expect(rows[5]).toHaveTextContent('Finals');
-  expect(view.getByText(/UTC\+8/)).toBeVisible();
-  expect(view.getByText('Provisional schedule')).toBeVisible();
-  expect(view.getByText('Badminton Asia (PDF)')).toHaveAttribute(
-    'href',
-    expect.stringContaining('22nd-Dec.pdf#page=6'),
-  );
-  expect(
-    view.getByText(messages.All.tournamentPage.allDaySubscription),
-  ).toBeVisible();
+  expect(view.queryByText('Badminton Asia (PDF)')).toBeNull();
+});
+
+test.each([tallinn, qingdao])('%s omits timetable notes and source links', async (slug) => {
+  const { view } = await detail(slug);
+  expect(view.queryByText(/UTC\+[28]/)).toBeNull();
+  expect(view.queryByText(messages.All.tournamentPage.tentative)).toBeNull();
+  expect(view.queryByText(messages.All.tournamentPage.allDaySubscription)).toBeNull();
   expect(view.queryByText(messages.All.calendar.dateOnlyNotice)).toBeNull();
+  expect(view.container.querySelector('a[href*="emtc2027.ee"], a[href*="badmintonasia.org"]')).toBeNull();
 });
 
 test('other tournaments omit the date-only notice and rescheduled fixtures ignore stale starts', async () => {
