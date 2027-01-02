@@ -95,11 +95,11 @@ test('Qingdao shows all provisional sessions from the prospectus, not the draw o
   expect(view.queryByText(messages.All.calendar.dateOnlyNotice)).toBeNull();
 });
 
-test('other tournaments retain their original notices and rescheduled fixtures ignore stale starts', async () => {
+test('other tournaments omit the date-only notice and rescheduled fixtures ignore stale starts', async () => {
   const { view, starts } = await detail(
     'african-mixed-team-championships-2027',
   );
-  expect(view.getByText(messages.All.calendar.dateOnlyNotice)).toBeVisible();
+  expect(view.queryByText(messages.All.calendar.dateOnlyNotice)).toBeNull();
   expect(starts.flat()).toEqual([]);
   const { race } = (await getTournamentBySlug(tallinn))!;
   expect(

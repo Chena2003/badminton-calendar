@@ -82,7 +82,7 @@ export default async function Year({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <Schedule year={numericYear} scheduleIntro={{ heading, description }} />
+      <Schedule year={numericYear} />
     </>
   );
 }

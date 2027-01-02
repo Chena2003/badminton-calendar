@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import Layout from 'components/Layout/Layout';
-import CalendarSource from 'components/Schedule/CalendarSource';
 import EventLevelBadge from 'components/Badges/EventLevelBadge';
 import MajorEventBadge from 'components/Badges/MajorEventBadge';
 import CanceledBadge from 'components/Badges/CanceledBadge';
@@ -247,12 +246,6 @@ export default async function TournamentDetailPage({ params }: Props) {
               {t('tournamentPage.viewSeasonCta', { year: String(year) })}
             </Link>
           </div>
-          <CalendarSource
-            source={race.source}
-            datesOnly={
-              !timetable && !!race.dateOnly && race.stageStatus === 'unpublished'
-            }
-          />
         </article>
 
         {sessions.length > 0 && (
